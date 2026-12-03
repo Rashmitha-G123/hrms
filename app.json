@@ -3,7 +3,7 @@
     "name": "MetroMindz HRMS",
     "slug": "hrms-mobile",
     "owner": "rashmithag123",
-    "version": "2.0.1",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -15,14 +15,15 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.metromindz.hrms"
+      "bundleIdentifier": "in.genmindz.workspace"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.metromindz.hrms"
+      "package": "in.genmindz.workspace",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png",

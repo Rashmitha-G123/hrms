@@ -59,7 +59,7 @@ export default function SplashScreen() {
         <View style={styles.loadingBar}>
           <Animated.View style={[styles.loadingFill, { transform: [{ scaleX: opacityAnim }] }]} />
         </View>
-        <Text style={styles.version}>v2.0.1</Text>
+        <Text style={styles.version}>v1.0.0</Text>
       </View>
     </View>
   );

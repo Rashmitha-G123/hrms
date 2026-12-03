@@ -52,7 +52,7 @@ const SETTING_SECTIONS: {
     items: [
       { iconName: 'chatbubble-ellipses-outline', iconColor: Colors.primary, label: 'Contact IT Support', route: '/support' },
       { iconName: 'help-circle-outline',         iconColor: Colors.accent,  label: 'Help & FAQ',         route: '/help' },
-      { iconName: 'information-circle-outline',  iconColor: Colors.gray600, label: 'About App',          value: 'v2.0.1', route: '/about' },
+      { iconName: 'information-circle-outline',  iconColor: Colors.gray600, label: 'About App',          value: 'v1.0.0', route: '/about' },
     ],
   },
 ];
@@ -117,7 +117,7 @@ export default function SettingsScreen() {
             <Image source={require('../../../assets/logo.png')} style={styles.appLogoImage} resizeMode="contain" />
           </View>
           <Text style={styles.appName}>MetroMindz HRMS</Text>
-          <Text style={styles.appVersion}>Version 2.0.1 (Build 201)</Text>
+          <Text style={styles.appVersion}>Version 1.0.0 (Build 1)</Text>
           <Text style={styles.appCopyright}>© 2025 MetroMindz. All rights reserved.</Text>
         </View>
         <View style={{ height: 100 }} />

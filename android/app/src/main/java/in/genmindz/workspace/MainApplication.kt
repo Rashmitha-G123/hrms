@@ -1,4 +1,4 @@
-package com.metromindz.hrms
+package `in`.genmindz.workspace
 
 import android.app.Application
 import android.content.res.Configuration

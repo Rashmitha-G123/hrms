@@ -2,8 +2,13 @@ node_modules/
 .git/
 .expo/
 .gradle/
+android/build/
 android/app/build/
 android/.gradle/
+android/app/.gradle/
+android/.cxx/
+android/app/.cxx/
+android/local.properties
 web/
 __MACOSX/
 *.apk
