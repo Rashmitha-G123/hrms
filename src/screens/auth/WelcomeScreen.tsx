@@ -96,11 +96,11 @@ export default function WelcomeScreen() {
             <Text style={styles.badgeText}>{'Enterprise HR Platform'}</Text>
           </View>
 
-          <View style={[styles.glassCard, S.lg, isSmall && { width: 110, height: 48, borderRadius: 10 }]}>
-            <Image source={require('../../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+          <View style={[styles.glassCard, S.lg, isSmall && { width: 140, height: 50, borderRadius: 10 }]}>
+            <Image source={require('../../../assets/genmindz_logo.png')} style={styles.logo} resizeMode="contain" />
           </View>
 
-          <Text style={[styles.heroTitle, { fontSize: heroTitle }]}>{'MetroMindz HRMS'}</Text>
+          <Text style={[styles.heroTitle, { fontSize: heroTitle }]}>{'Genmindz HRMS'}</Text>
           <Text style={[styles.heroSubtitle, isSmall && { fontSize: 12 }]}>{'Smart Workforce Management Platform'}</Text>
         </Animated.View>
 
@@ -127,7 +127,7 @@ export default function WelcomeScreen() {
           </Animated.View>
         </View>
 
-        <Text style={styles.footer}>{'Powered by MetroMindz © 2025'}</Text>
+        <Text style={styles.footer}>{'Powered by Genmindz © 2026'}</Text>
       </ScrollView>
     </View>
   );
@@ -147,10 +147,10 @@ const styles = StyleSheet.create({
   badgeText:{ fontSize: 11, fontWeight: '600', color: '#fff', letterSpacing: 0.4 },
 
   glassCard: {
-    width: 144, height: 58, borderRadius: 12,
+    width: 170, height: 60, borderRadius: 12,
     backgroundColor: '#fff',
     alignItems: 'center', justifyContent: 'center', marginBottom: 16,
-    paddingHorizontal: 12, paddingVertical: 8,
+    paddingHorizontal: 14, paddingVertical: 10,
   },
   logo: { width: '100%', height: '100%' },
 

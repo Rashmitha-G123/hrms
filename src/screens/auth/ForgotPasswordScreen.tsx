@@ -37,7 +37,7 @@ export default function ForgotPasswordScreen() {
             <Text style={styles.subtitle}>{"No worries! Enter your registered work email and we'll send you a reset link."}</Text>
             <Input
               label="Work Email" value={email} onChangeText={setEmail}
-              placeholder="you@metromindz.com" keyboardType="email-address"
+              placeholder="you@genmindz.in" keyboardType="email-address"
               leftIcon={<Ionicons name="mail-outline" size={18} color={'#A4A4AD'} />}
             />
             <Button title="Send Reset Link" onPress={handleSend} loading={loading} size="lg" fullWidth style={{ marginTop: 8 }} />
@@ -57,7 +57,7 @@ export default function ForgotPasswordScreen() {
               <Text style={styles.emailText}>{email}</Text>
             </Text>
             <View style={styles.steps}>
-              {['Open the email from MetroMindz HR', 'Click on "Reset Password" link', 'Create your new secure password'].map((step, i) => (
+              {['Open the email from Genmindz HR', 'Click on "Reset Password" link', 'Create your new secure password'].map((step, i) => (
                 <View key={i} style={styles.step}>
                   <View style={styles.stepNum}><Text style={styles.stepNumText}>{i + 1}</Text></View>
                   <Text style={styles.stepText}>{step}</Text>

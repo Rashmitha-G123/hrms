@@ -22808,3 +22808,215 @@
 {"_e":"metro:client_log","_t":1796273756435,"level":"warn","data":["Failed to fetch admin dashboard summary:","[Error: Failed to fetch admin dashboard summary]"]}
 {"_e":"metro:client_log","_t":1796273763167,"level":"log","data":["[DEBUG] AnnouncementCard keys:","{\"json\": \"{\\\"targetAudience\\\":{\\\"type\\\":\\\"All\\\",\\\"department\\\":null,\\\"role\\\":null},\\\"_id\\\":\\\"6adb4984e405c5674478df37\\\",\\\"title\\\":\\\"Subject: 🌼 Dasara Holiday Announcement 🎉\\\",\\\"description\\\":\\\"<p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Hi&nbsp;Everyone,</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">🌼✨&nbsp;Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;very&nbsp;Happy&nbsp;Navaratri&nbsp;and&nbsp;Dasara!&nbsp;May&nbsp;this&nbsp;festive&nbsp;season&nbsp;bring&nbsp;happiness,&nbsp;prosperity,&nbsp;and&nbsp;success&nbsp;to&nbsp;you&nbsp;and&nbsp;your&nbsp;families.&nbsp;🌸🪔</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">We’re&nbsp;happy&nbsp;to&nbsp;announce&nbsp;that&nbsp;the&nbsp;Dasara&nbsp;holidays&nbsp;will&nbsp;be&nbsp;from&nbsp;17th&nbsp;to&nbsp;21st&nbsp;October&nbsp;2026.&nbsp;🎉&nbsp;As&nbsp;many&nbsp;team&nbsp;members&nbsp;will&nbsp;be&nbsp;travelling&nbsp;to&nbsp;their&nbsp;hometowns,&nbsp;19th&nbsp;October&nbsp;(Monday)&nbsp;will&nbsp;be&nbsp;a&nbsp;holiday,&nbsp;and&nbsp;the&nbsp;working&nbsp;day&nbsp;will&nbsp;be&nbsp;adjusted&nbsp;to&nbsp;Saturday,&nbsp;24th&nbsp;October&nbsp;2026.</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Kindly&nbsp;note&nbsp;that&nbsp;&nbsp;attendance&nbsp;is&nbsp;mandatory&nbsp;on&nbsp;the&nbsp;remaining&nbsp;working&nbsp;days.&nbsp;Casual&nbsp;leave&nbsp;and&nbsp;work-from-home&nbsp;requests&nbsp;will&nbsp;not&nbsp;be&nbsp;&nbsp;entertained&nbsp;&nbsp;&amp;&nbsp;any&nbsp;absence&nbsp;will&nbsp;be&nbsp;treated&nbsp;as&nbsp;Loss&nbsp;of&nbsp;Pay&nbsp;(LOP).</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Plan&nbsp;your&nbsp;schedules&nbsp;accordingly&nbsp;and&nbsp;enjoy&nbsp;a&nbsp;wonderful&nbsp;festive&nbsp;break&nbsp;with&nbsp;your&nbsp;loved&nbsp;ones!&nbsp;❤️🌸</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;joyful&nbsp;and&nbsp;memorable&nbsp;Dasara!&nbsp;🪔✨</span></p><p></p>\\\",\\\"category\\\":\\\"General\\\",\\\"priority\\\":\\\"Medium\\\",\\\"publishDate\\\":\\\"2026-10-22T18:30:00.000Z\\\",\\\"attachments\\\":[],\\\"company\\\":\\\"6abe2db0ae8c492f8ff37b32\\\",\\\"createdBy\\\":{\\\"_id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"name\\\":\\\"Ashirbad\\\",\\\"displayName\\\":\\\"Ashirbad\\\",\\\"id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\"},\\\"acknowledgments\\\":[{\\\"user\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"_id\\\":\\\"6ae17f186ae46645de4aa4a8\\\",\\\"acknowledgedAt\\\":\\\"2026-10-28T04:50:32.305Z\\\"}],\\\"createdAt\\\":\\\"2026-10-23T11:48:20.314Z\\\",\\\"updatedAt\\\":\\\"2026-10-28T04:50:32.306Z\\\",\\\"__v\\\":1}\", \"keys\": [\"targetAudience\", \"_id\", \"title\", \"description\", \"category\", \"priority\", \"publishDate\", \"attachments\", \"company\", \"createdBy\", \"acknowledgments\", \"createdAt\", \"updatedAt\", \"__v\"], \"title\": \"Subject: 🌼 Dasara Holiday Announcement 🎉\"}"]}
 {"_e":"metro:client_log","_t":1796273774145,"level":"warn","data":["Failed to fetch admin dashboard summary:","[Error: Failed to fetch admin dashboard summary]"]}
+{"_e":"metro:bundling:started","_t":1796274569864,"id":"h","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796274569864,"id":"h","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796274570017,"id":"h","total":1,"ms":153.441}
+{"_e":"metro:client_log","_t":1796274576291,"level":"log","data":["✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)"]}
+{"_e":"metro:client_log","_t":1796274576574,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"root:init","_t":1796295540583,"format":"v0-jsonl","version":"56.1.14"}
+{"_e":"env:mode","_t":1796295540587,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796295540596,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796295542073,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796295544270,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1796295578754,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"root:init","_t":1796296103285,"format":"v0-jsonl","version":"56.1.14"}
+{"_e":"env:mode","_t":1796296103287,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796296103293,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796296103975,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796296104907,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1796296120061,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1796296175424,"id":"4","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796296175424,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796296175430,"id":"4","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796296175532,"id":"4","progress":0.14619377162629757,"total":34,"current":13}
+{"_e":"metro:bundling:progress","_t":1796296175631,"id":"4","progress":0.14619377162629757,"total":170,"current":32}
+{"_e":"metro:bundling:progress","_t":1796296175731,"id":"4","progress":0.14993781446096444,"total":266,"current":103}
+{"_e":"metro:bundling:progress","_t":1796296175831,"id":"4","progress":0.14993781446096444,"total":410,"current":156}
+{"_e":"metro:bundling:progress","_t":1796296175931,"id":"4","progress":0.20548759254492877,"total":514,"current":233}
+{"_e":"metro:bundling:progress","_t":1796296176034,"id":"4","progress":0.2722117202268431,"total":598,"current":312}
+{"_e":"metro:bundling:progress","_t":1796296176133,"id":"4","progress":0.31898631223963503,"total":710,"current":401}
+{"_e":"metro:bundling:progress","_t":1796296176233,"id":"4","progress":0.36029709097147333,"total":808,"current":485}
+{"_e":"metro:bundling:progress","_t":1796296176340,"id":"4","progress":0.47116026660515486,"total":861,"current":591}
+{"_e":"metro:bundling:progress","_t":1796296176439,"id":"4","progress":0.47116026660515486,"total":939,"current":628}
+{"_e":"metro:bundling:progress","_t":1796296176540,"id":"4","progress":0.4921562130177515,"total":975,"current":684}
+{"_e":"metro:bundling:progress","_t":1796296176643,"id":"4","progress":0.5234303259871442,"total":1056,"current":764}
+{"_e":"metro:bundling:progress","_t":1796296176753,"id":"4","progress":0.5604147376609608,"total":1078,"current":807}
+{"_e":"metro:bundling:progress","_t":1796296176853,"id":"4","progress":0.6175506668291606,"total":1102,"current":866}
+{"_e":"metro:bundling:progress","_t":1796296176953,"id":"4","progress":0.647124757792394,"total":1171,"current":942}
+{"_e":"metro:bundling:progress","_t":1796296177059,"id":"4","progress":0.6968004883654122,"total":1180,"current":985}
+{"_e":"metro:bundling:progress","_t":1796296177159,"id":"4","progress":0.7514014797606121,"total":1194,"current":1035}
+{"_e":"metro:bundling:progress","_t":1796296177270,"id":"4","progress":0.7540027777777777,"total":1200,"current":1042}
+{"_e":"metro:bundling:progress","_t":1796296177381,"id":"4","progress":0.7598412624446296,"total":1208,"current":1053}
+{"_e":"metro:bundling:progress","_t":1796296177481,"id":"4","progress":0.7864281053379876,"total":1228,"current":1089}
+{"_e":"metro:bundling:progress","_t":1796296177582,"id":"4","progress":0.8699291423040442,"total":1263,"current":1178}
+{"_e":"metro:bundling:progress","_t":1796296177682,"id":"4","progress":0.8961972867281878,"total":1294,"current":1225}
+{"_e":"metro:bundling:progress","_t":1796296177783,"id":"4","progress":0.8961972867281878,"total":1408,"current":1262}
+{"_e":"metro:bundling:progress","_t":1796296177898,"id":"4","progress":0.8961972867281878,"total":1425,"current":1306}
+{"_e":"metro:bundling:progress","_t":1796296178002,"id":"4","progress":0.9068466188287663,"total":1488,"current":1417}
+{"_e":"metro:bundling:progress","_t":1796296178102,"id":"4","progress":0.9068466188287663,"total":1563,"current":1452}
+{"_e":"metro:bundling:progress","_t":1796296178202,"id":"4","progress":0.9490293225640668,"total":1588,"current":1547}
+{"_e":"metro:bundling:progress","_t":1796296178304,"id":"4","progress":0.9600404006396769,"total":1635,"current":1602}
+{"_e":"metro:bundling:progress","_t":1796296178404,"id":"4","progress":0.9600404006396769,"total":1748,"current":1658}
+{"_e":"metro:bundling:progress","_t":1796296178504,"id":"4","progress":0.9600404006396769,"total":1834,"current":1778}
+{"_e":"metro:bundling:progress","_t":1796296178604,"id":"4","progress":0.9600404006396769,"total":1942,"current":1893}
+{"_e":"metro:bundling:progress","_t":1796296178706,"id":"4","progress":0.9929167943620015,"total":1973,"current":1966}
+{"_e":"metro:bundling:progress","_t":1796296180864,"id":"4","progress":0.9939271395465751,"total":1973,"current":1967}
+{"_e":"metro:bundling:progress","_t":1796296180983,"id":"4","progress":0.9949405595948958,"total":1974,"current":1969}
+{"_e":"metro:bundling:progress","_t":1796296181098,"id":"4","progress":0.9969627959830377,"total":1974,"current":1971}
+{"_e":"metro:bundling:progress","_t":1796296181199,"id":"4","progress":0.9989870854030461,"total":1974,"current":1973}
+{"_e":"metro:bundling:progress","_t":1796296181303,"id":"4","progress":0.999,"total":1974,"current":1974}
+{"_e":"metro:bundling:done","_t":1796296181415,"id":"4","total":1974,"ms":5991.3654}
+{"_e":"metro:client_log","_t":1796296186965,"level":"log","data":["✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)"]}
+{"_e":"metro:client_log","_t":1796296187256,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796296225522,"level":"warn","data":["Failed to fetch admin dashboard summary:","[Error: Failed to fetch admin dashboard summary]"]}
+{"_e":"metro:client_log","_t":1796296226840,"level":"warn","data":["Failed to fetch admin dashboard summary:","[Error: Failed to fetch admin dashboard summary]"]}
+{"_e":"metro:bundling:started","_t":1796296760048,"id":"a","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796296760049,"id":"a","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796296760241,"id":"a","total":1,"ms":192.3631}
+{"_e":"metro:client_log","_t":1796296766801,"level":"log","data":["✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)"]}
+{"_e":"metro:client_log","_t":1796296767282,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:bundling:started","_t":1796297039440,"id":"b","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796297039440,"id":"b","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796297039663,"id":"b","total":1,"ms":222.9422}
+{"_e":"metro:client_log","_t":1796297045008,"level":"log","data":["✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)"]}
+{"_e":"metro:client_log","_t":1796297045603,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:bundling:started","_t":1796298485147,"id":"f","platform":"android","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796298485148,"id":"f","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796298485153,"id":"f","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796298485597,"id":"f","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796298485828,"id":"f","total":1,"ms":679.6508}
+{"_e":"metro:client_log","_t":1796298490933,"level":"log","data":["✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)"]}
+{"_e":"metro:client_log","_t":1796298491352,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"root:init","_t":1796358709635,"format":"v0-jsonl","version":"56.1.14"}
+{"_e":"env:mode","_t":1796358709637,"nodeEnv":"development","babelEnv":"development","mode":"development"}
+{"_e":"env:load","_t":1796358709644,"mode":"development","files":[],"env":{}}
+{"_e":"devserver:start","_t":1796358712652,"mode":"development","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../..\\..\\app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":false}
+{"_e":"metro:config","_t":1796358718806,"serverRoot":"../..\\..","projectRoot":"../..\\..","exporting":false,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1796358748959,"atlas":false,"workers":6,"host":"::","port":8081}
+{"_e":"metro:bundling:started","_t":1796358783538,"id":"1","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358783539,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358783547,"id":"1","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358783739,"id":"1","progress":0.15668402777777776,"total":48,"current":19}
+{"_e":"metro:bundling:progress","_t":1796358783839,"id":"1","progress":0.15668402777777776,"total":127,"current":29}
+{"_e":"metro:bundling:progress","_t":1796358783940,"id":"1","progress":0.15668402777777776,"total":207,"current":41}
+{"_e":"metro:bundling:progress","_t":1796358784039,"id":"1","progress":0.15668402777777776,"total":228,"current":55}
+{"_e":"metro:bundling:progress","_t":1796358784156,"id":"1","progress":0.15668402777777776,"total":240,"current":73}
+{"_e":"metro:bundling:progress","_t":1796358784256,"id":"1","progress":0.15668402777777776,"total":268,"current":91}
+{"_e":"metro:bundling:progress","_t":1796358784383,"id":"1","progress":0.1610372744315623,"total":309,"current":124}
+{"_e":"metro:bundling:progress","_t":1796358784483,"id":"1","progress":0.21201602349261064,"total":354,"current":163}
+{"_e":"metro:bundling:progress","_t":1796358784583,"id":"1","progress":0.23165778670626255,"total":428,"current":206}
+{"_e":"metro:bundling:progress","_t":1796358784700,"id":"1","progress":0.23165778670626255,"total":450,"current":216}
+{"_e":"metro:bundling:progress","_t":1796358784809,"id":"1","progress":0.2563155406943156,"total":478,"current":242}
+{"_e":"metro:bundling:progress","_t":1796358784912,"id":"1","progress":0.3103762635491424,"total":499,"current":278}
+{"_e":"metro:bundling:progress","_t":1796358785020,"id":"1","progress":0.3490708480636422,"total":523,"current":309}
+{"_e":"metro:bundling:progress","_t":1796358785124,"id":"1","progress":0.3543083900226757,"total":546,"current":325}
+{"_e":"metro:bundling:progress","_t":1796358785230,"id":"1","progress":0.3556886616346076,"total":555,"current":331}
+{"_e":"metro:bundling:progress","_t":1796358785332,"id":"1","progress":0.3556886616346076,"total":598,"current":337}
+{"_e":"metro:bundling:progress","_t":1796358785434,"id":"1","progress":0.3556886616346076,"total":604,"current":356}
+{"_e":"metro:bundling:progress","_t":1796358785534,"id":"1","progress":0.3810394756896814,"total":648,"current":400}
+{"_e":"metro:bundling:progress","_t":1796358785635,"id":"1","progress":0.43920030811246114,"total":676,"current":448}
+{"_e":"metro:bundling:progress","_t":1796358785734,"id":"1","progress":0.4835954743201131,"total":719,"current":500}
+{"_e":"metro:bundling:progress","_t":1796358785837,"id":"1","progress":0.5088053048221722,"total":729,"current":520}
+{"_e":"metro:bundling:progress","_t":1796358785937,"id":"1","progress":0.5205896490946963,"total":790,"current":570}
+{"_e":"metro:bundling:progress","_t":1796358786038,"id":"1","progress":0.6686888786430149,"total":812,"current":664}
+{"_e":"metro:bundling:progress","_t":1796358786138,"id":"1","progress":0.6796192742415228,"total":820,"current":676}
+{"_e":"metro:bundling:progress","_t":1796358786241,"id":"1","progress":0.715516955017301,"total":850,"current":719}
+{"_e":"metro:bundling:progress","_t":1796358786342,"id":"1","progress":0.8336483931947068,"total":874,"current":798}
+{"_e":"metro:bundling:progress","_t":1796358786464,"id":"1","progress":0.8573388203017833,"total":891,"current":825}
+{"_e":"metro:bundling:progress","_t":1796358786565,"id":"1","progress":0.8751300728407907,"total":899,"current":841}
+{"_e":"metro:bundling:progress","_t":1796358786666,"id":"1","progress":0.8751300728407907,"total":929,"current":865}
+{"_e":"metro:bundling:progress","_t":1796358786774,"id":"1","progress":0.8979335983299495,"total":935,"current":886}
+{"_e":"metro:bundling:progress","_t":1796358786880,"id":"1","progress":0.8979335983299495,"total":985,"current":916}
+{"_e":"metro:bundling:progress","_t":1796358786981,"id":"1","progress":0.9191267371094135,"total":993,"current":952}
+{"_e":"metro:bundling:progress","_t":1796358787081,"id":"1","progress":0.9191267371094135,"total":1044,"current":975}
+{"_e":"metro:bundling:progress","_t":1796358787181,"id":"1","progress":0.9191267371094135,"total":1060,"current":1009}
+{"_e":"metro:bundling:progress","_t":1796358787282,"id":"1","progress":0.9575890123500755,"total":1073,"current":1050}
+{"_e":"metro:bundling:progress","_t":1796358787392,"id":"1","progress":0.9853481833910035,"total":1088,"current":1080}
+{"_e":"metro:bundling:progress","_t":1796358787499,"id":"1","progress":0.987173747026384,"total":1088,"current":1081}
+{"_e":"metro:bundling:progress","_t":1796358790662,"id":"1","progress":0.989001000216263,"total":1088,"current":1082}
+{"_e":"metro:bundling:progress","_t":1796358790770,"id":"1","progress":0.9890110724070155,"total":1089,"current":1083}
+{"_e":"metro:bundling:progress","_t":1796358790933,"id":"1","progress":0.9926673024594388,"total":1089,"current":1085}
+{"_e":"metro:bundling:progress","_t":1796358791016,"id":"1","progress":0.9944979471651146,"total":1089,"current":1086}
+{"_e":"metro:bundling:progress","_t":1796358791171,"id":"1","progress":0.996330278323767,"total":1089,"current":1087}
+{"_e":"metro:bundling:progress","_t":1796358791275,"id":"1","progress":0.9981642959353952,"total":1089,"current":1088}
+{"_e":"metro:bundling:progress","_t":1796358791461,"id":"1","progress":0.999,"total":1089,"current":1089}
+{"_e":"metro:bundling:done","_t":1796358791779,"id":"1","total":1089,"ms":8239.8866}
+{"_e":"metro:client_log","_t":1796358792376,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796358792377,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358792465,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358792465,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796358794242,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796358794287,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:client_log","_t":1796358797646,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":877,\"pageY\":89,\"timestamp\":14199.900000095367}\n","Touch Bank: []"]}
+{"_e":"metro:bundling:started","_t":1796358800292,"id":"9","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:client_log","_t":1796358877734,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":1166,\"pageY\":197,\"timestamp\":94291.80000019073}\n","Touch Bank: []"]}
+{"_e":"metro:bundling:started","_t":1796358881683,"id":"d","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358881684,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358881687,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358881840,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882123,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882224,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882327,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882427,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882527,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882627,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882728,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882828,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358882928,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883030,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883130,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883231,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883335,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883435,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883536,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:progress","_t":1796358883650,"id":"d","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796358883786,"id":"d","total":1,"ms":2102.2904}
+{"_e":"metro:client_log","_t":1796358884248,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358884278,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358884312,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796358884375,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796358884435,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:bundling:started","_t":1796358894778,"id":"g","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358894778,"id":"g","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796358894852,"id":"g","total":1,"ms":73.4418}
+{"_e":"metro:client_log","_t":1796358895498,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358895510,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358895532,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796358895862,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796358895934,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:bundling:started","_t":1796358924872,"id":"q","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358924873,"id":"q","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796358924989,"id":"q","total":1,"ms":116.7437}
+{"_e":"metro:client_log","_t":1796358925606,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796358925606,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358925620,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358925645,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796358925715,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796358925858,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:client_log","_t":1796358926011,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":1332,\"pageY\":213,\"timestamp\":1159.3999998569489}\n","Touch Bank: []"]}
+{"_e":"metro:bundling:started","_t":1796358928212,"id":"z","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:started","_t":1796358932603,"id":"11","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358932603,"id":"11","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796358932671,"id":"11","total":1,"ms":67.6111}
+{"_e":"metro:bundling:started","_t":1796358933404,"id":"13","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:client_log","_t":1796358933623,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796358933624,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358933677,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358933879,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:bundling:started","_t":1796358937741,"id":"1b","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:progress","_t":1796358937741,"id":"1b","progress":0,"total":1,"current":0}
+{"_e":"metro:bundling:done","_t":1796358937841,"id":"1b","total":1,"ms":99.9925}
+{"_e":"metro:client_log","_t":1796358938409,"level":"info","data":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"]}
+{"_e":"metro:client_log","_t":1796358938409,"level":"log","data":["Running application \"main\" with appParams:\n","{\"hydrate\": undefined, \"rootTag\": \"#root\"}","\nDevelopment-level warnings: ON.\nPerformance optimizations: OFF."]}
+{"_e":"metro:client_log","_t":1796358938442,"level":"log","data":["✅ Web: Poppins applied via CSS"]}
+{"_e":"metro:client_log","_t":1796358938475,"level":"warn","data":["\"shadow*\" style props are deprecated. Use \"boxShadow\"."]}
+{"_e":"metro:client_log","_t":1796358938654,"level":"log","data":["🎉 Poppins fonts loaded successfully!"]}
+{"_e":"metro:client_log","_t":1796358938700,"level":"warn","data":["props.pointerEvents is deprecated. Use style.pointerEvents"]}
+{"_e":"metro:client_log","_t":1796358939832,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":872,\"pageY\":92,\"timestamp\":2132.5}\n","Touch Bank: []"]}
+{"_e":"metro:client_log","_t":1796358940927,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":934,\"pageY\":674,\"timestamp\":3227.2999999523163}\n","Touch Bank: []"]}
+{"_e":"metro:client_log","_t":1796358941610,"level":"warn","data":["Cannot record touch end without a touch start.\n","Touch End: {\"identifier\":0,\"pageX\":975,\"pageY\":355,\"timestamp\":3910}\n","Touch Bank: []"]}
+{"_e":"metro:bundling:started","_t":1796358943688,"id":"1l","platform":"web","environment":null,"entry":"index.ts"}
+{"_e":"metro:client_log","_t":1796359119053,"level":"log","data":["[DEBUG] AnnouncementCard keys:","{\"json\": \"{\\\"targetAudience\\\":{\\\"type\\\":\\\"All\\\",\\\"department\\\":null,\\\"role\\\":null},\\\"_id\\\":\\\"6adb4984e405c5674478df37\\\",\\\"title\\\":\\\"Subject: 🌼 Dasara Holiday Announcement 🎉\\\",\\\"description\\\":\\\"<p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Hi&nbsp;Everyone,</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">🌼✨&nbsp;Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;very&nbsp;Happy&nbsp;Navaratri&nbsp;and&nbsp;Dasara!&nbsp;May&nbsp;this&nbsp;festive&nbsp;season&nbsp;bring&nbsp;happiness,&nbsp;prosperity,&nbsp;and&nbsp;success&nbsp;to&nbsp;you&nbsp;and&nbsp;your&nbsp;families.&nbsp;🌸🪔</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">We’re&nbsp;happy&nbsp;to&nbsp;announce&nbsp;that&nbsp;the&nbsp;Dasara&nbsp;holidays&nbsp;will&nbsp;be&nbsp;from&nbsp;17th&nbsp;to&nbsp;21st&nbsp;October&nbsp;2026.&nbsp;🎉&nbsp;As&nbsp;many&nbsp;team&nbsp;members&nbsp;will&nbsp;be&nbsp;travelling&nbsp;to&nbsp;their&nbsp;hometowns,&nbsp;19th&nbsp;October&nbsp;(Monday)&nbsp;will&nbsp;be&nbsp;a&nbsp;holiday,&nbsp;and&nbsp;the&nbsp;working&nbsp;day&nbsp;will&nbsp;be&nbsp;adjusted&nbsp;to&nbsp;Saturday,&nbsp;24th&nbsp;October&nbsp;2026.</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Kindly&nbsp;note&nbsp;that&nbsp;&nbsp;attendance&nbsp;is&nbsp;mandatory&nbsp;on&nbsp;the&nbsp;remaining&nbsp;working&nbsp;days.&nbsp;Casual&nbsp;leave&nbsp;and&nbsp;work-from-home&nbsp;requests&nbsp;will&nbsp;not&nbsp;be&nbsp;&nbsp;entertained&nbsp;&nbsp;&amp;&nbsp;any&nbsp;absence&nbsp;will&nbsp;be&nbsp;treated&nbsp;as&nbsp;Loss&nbsp;of&nbsp;Pay&nbsp;(LOP).</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Plan&nbsp;your&nbsp;schedules&nbsp;accordingly&nbsp;and&nbsp;enjoy&nbsp;a&nbsp;wonderful&nbsp;festive&nbsp;break&nbsp;with&nbsp;your&nbsp;loved&nbsp;ones!&nbsp;❤️🌸</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;joyful&nbsp;and&nbsp;memorable&nbsp;Dasara!&nbsp;🪔✨</span></p><p></p>\\\",\\\"category\\\":\\\"General\\\",\\\"priority\\\":\\\"Medium\\\",\\\"publishDate\\\":\\\"2026-10-22T18:30:00.000Z\\\",\\\"attachments\\\":[],\\\"company\\\":\\\"6abe2db0ae8c492f8ff37b32\\\",\\\"createdBy\\\":{\\\"_id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"name\\\":\\\"Ashirbad\\\",\\\"displayName\\\":\\\"Ashirbad\\\",\\\"id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\"},\\\"acknowledgments\\\":[{\\\"user\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"_id\\\":\\\"6ae17f186ae46645de4aa4a8\\\",\\\"acknowledgedAt\\\":\\\"2026-10-28T04:50:32.305Z\\\"}],\\\"createdAt\\\":\\\"2026-10-23T11:48:20.314Z\\\",\\\"updatedAt\\\":\\\"2026-10-28T04:50:32.306Z\\\",\\\"__v\\\":1}\", \"keys\": [\"targetAudience\", \"_id\", \"title\", \"description\", \"category\", \"priority\", \"publishDate\", \"attachments\", \"company\", \"createdBy\", \"acknowledgments\", \"createdAt\", \"updatedAt\", \"__v\"], \"title\": \"Subject: 🌼 Dasara Holiday Announcement 🎉\"}"]}
+{"_e":"metro:client_log","_t":1796359161003,"level":"warn","data":["Failed to fetch tasks from API:","[Error: Failed to fetch all tasks]"]}
+{"_e":"metro:client_log","_t":1796359306751,"level":"log","data":["[DEBUG] AnnouncementCard keys:","{\"json\": \"{\\\"targetAudience\\\":{\\\"type\\\":\\\"All\\\",\\\"department\\\":null,\\\"role\\\":null},\\\"_id\\\":\\\"6adb4984e405c5674478df37\\\",\\\"title\\\":\\\"Subject: 🌼 Dasara Holiday Announcement 🎉\\\",\\\"description\\\":\\\"<p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Hi&nbsp;Everyone,</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">🌼✨&nbsp;Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;very&nbsp;Happy&nbsp;Navaratri&nbsp;and&nbsp;Dasara!&nbsp;May&nbsp;this&nbsp;festive&nbsp;season&nbsp;bring&nbsp;happiness,&nbsp;prosperity,&nbsp;and&nbsp;success&nbsp;to&nbsp;you&nbsp;and&nbsp;your&nbsp;families.&nbsp;🌸🪔</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">We’re&nbsp;happy&nbsp;to&nbsp;announce&nbsp;that&nbsp;the&nbsp;Dasara&nbsp;holidays&nbsp;will&nbsp;be&nbsp;from&nbsp;17th&nbsp;to&nbsp;21st&nbsp;October&nbsp;2026.&nbsp;🎉&nbsp;As&nbsp;many&nbsp;team&nbsp;members&nbsp;will&nbsp;be&nbsp;travelling&nbsp;to&nbsp;their&nbsp;hometowns,&nbsp;19th&nbsp;October&nbsp;(Monday)&nbsp;will&nbsp;be&nbsp;a&nbsp;holiday,&nbsp;and&nbsp;the&nbsp;working&nbsp;day&nbsp;will&nbsp;be&nbsp;adjusted&nbsp;to&nbsp;Saturday,&nbsp;24th&nbsp;October&nbsp;2026.</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Kindly&nbsp;note&nbsp;that&nbsp;&nbsp;attendance&nbsp;is&nbsp;mandatory&nbsp;on&nbsp;the&nbsp;remaining&nbsp;working&nbsp;days.&nbsp;Casual&nbsp;leave&nbsp;and&nbsp;work-from-home&nbsp;requests&nbsp;will&nbsp;not&nbsp;be&nbsp;&nbsp;entertained&nbsp;&nbsp;&amp;&nbsp;any&nbsp;absence&nbsp;will&nbsp;be&nbsp;treated&nbsp;as&nbsp;Loss&nbsp;of&nbsp;Pay&nbsp;(LOP).</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Plan&nbsp;your&nbsp;schedules&nbsp;accordingly&nbsp;and&nbsp;enjoy&nbsp;a&nbsp;wonderful&nbsp;festive&nbsp;break&nbsp;with&nbsp;your&nbsp;loved&nbsp;ones!&nbsp;❤️🌸</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;joyful&nbsp;and&nbsp;memorable&nbsp;Dasara!&nbsp;🪔✨</span></p><p></p>\\\",\\\"category\\\":\\\"General\\\",\\\"priority\\\":\\\"Medium\\\",\\\"publishDate\\\":\\\"2026-10-22T18:30:00.000Z\\\",\\\"attachments\\\":[],\\\"company\\\":\\\"6abe2db0ae8c492f8ff37b32\\\",\\\"createdBy\\\":{\\\"_id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"name\\\":\\\"Ashirbad\\\",\\\"displayName\\\":\\\"Ashirbad\\\",\\\"id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\"},\\\"acknowledgments\\\":[{\\\"user\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"_id\\\":\\\"6ae17f186ae46645de4aa4a8\\\",\\\"acknowledgedAt\\\":\\\"2026-10-28T04:50:32.305Z\\\"}],\\\"createdAt\\\":\\\"2026-10-23T11:48:20.314Z\\\",\\\"updatedAt\\\":\\\"2026-10-28T04:50:32.306Z\\\",\\\"__v\\\":1}\", \"keys\": [\"targetAudience\", \"_id\", \"title\", \"description\", \"category\", \"priority\", \"publishDate\", \"attachments\", \"company\", \"createdBy\", \"acknowledgments\", \"createdAt\", \"updatedAt\", \"__v\"], \"title\": \"Subject: 🌼 Dasara Holiday Announcement 🎉\"}"]}
+{"_e":"metro:client_log","_t":1796359306798,"level":"log","data":["[DEBUG] AnnouncementCard keys:","{\"json\": \"{\\\"targetAudience\\\":{\\\"type\\\":\\\"All\\\",\\\"department\\\":null,\\\"role\\\":null},\\\"_id\\\":\\\"6adb4984e405c5674478df37\\\",\\\"title\\\":\\\"Subject: 🌼 Dasara Holiday Announcement 🎉\\\",\\\"description\\\":\\\"<p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Hi&nbsp;Everyone,</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">🌼✨&nbsp;Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;very&nbsp;Happy&nbsp;Navaratri&nbsp;and&nbsp;Dasara!&nbsp;May&nbsp;this&nbsp;festive&nbsp;season&nbsp;bring&nbsp;happiness,&nbsp;prosperity,&nbsp;and&nbsp;success&nbsp;to&nbsp;you&nbsp;and&nbsp;your&nbsp;families.&nbsp;🌸🪔</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">We’re&nbsp;happy&nbsp;to&nbsp;announce&nbsp;that&nbsp;the&nbsp;Dasara&nbsp;holidays&nbsp;will&nbsp;be&nbsp;from&nbsp;17th&nbsp;to&nbsp;21st&nbsp;October&nbsp;2026.&nbsp;🎉&nbsp;As&nbsp;many&nbsp;team&nbsp;members&nbsp;will&nbsp;be&nbsp;travelling&nbsp;to&nbsp;their&nbsp;hometowns,&nbsp;19th&nbsp;October&nbsp;(Monday)&nbsp;will&nbsp;be&nbsp;a&nbsp;holiday,&nbsp;and&nbsp;the&nbsp;working&nbsp;day&nbsp;will&nbsp;be&nbsp;adjusted&nbsp;to&nbsp;Saturday,&nbsp;24th&nbsp;October&nbsp;2026.</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Kindly&nbsp;note&nbsp;that&nbsp;&nbsp;attendance&nbsp;is&nbsp;mandatory&nbsp;on&nbsp;the&nbsp;remaining&nbsp;working&nbsp;days.&nbsp;Casual&nbsp;leave&nbsp;and&nbsp;work-from-home&nbsp;requests&nbsp;will&nbsp;not&nbsp;be&nbsp;&nbsp;entertained&nbsp;&nbsp;&amp;&nbsp;any&nbsp;absence&nbsp;will&nbsp;be&nbsp;treated&nbsp;as&nbsp;Loss&nbsp;of&nbsp;Pay&nbsp;(LOP).</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Plan&nbsp;your&nbsp;schedules&nbsp;accordingly&nbsp;and&nbsp;enjoy&nbsp;a&nbsp;wonderful&nbsp;festive&nbsp;break&nbsp;with&nbsp;your&nbsp;loved&nbsp;ones!&nbsp;❤️🌸</span></p><p></p><p><span style=\\\\\\\"background-color: rgb(255, 255, 255); color: oklch(0.442 0.017 285.786);\\\\\\\">Wishing&nbsp;you&nbsp;all&nbsp;a&nbsp;joyful&nbsp;and&nbsp;memorable&nbsp;Dasara!&nbsp;🪔✨</span></p><p></p>\\\",\\\"category\\\":\\\"General\\\",\\\"priority\\\":\\\"Medium\\\",\\\"publishDate\\\":\\\"2026-10-22T18:30:00.000Z\\\",\\\"attachments\\\":[],\\\"company\\\":\\\"6abe2db0ae8c492f8ff37b32\\\",\\\"createdBy\\\":{\\\"_id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"name\\\":\\\"Ashirbad\\\",\\\"displayName\\\":\\\"Ashirbad\\\",\\\"id\\\":\\\"6abe2db1ae8c492f8ff37b36\\\"},\\\"acknowledgments\\\":[{\\\"user\\\":\\\"6abe2db1ae8c492f8ff37b36\\\",\\\"_id\\\":\\\"6ae17f186ae46645de4aa4a8\\\",\\\"acknowledgedAt\\\":\\\"2026-10-28T04:50:32.305Z\\\"}],\\\"createdAt\\\":\\\"2026-10-23T11:48:20.314Z\\\",\\\"updatedAt\\\":\\\"2026-10-28T04:50:32.306Z\\\",\\\"__v\\\":1}\", \"keys\": [\"targetAudience\", \"_id\", \"title\", \"description\", \"category\", \"priority\", \"publishDate\", \"attachments\", \"company\", \"createdBy\", \"acknowledgments\", \"createdAt\", \"updatedAt\", \"__v\"], \"title\": \"Subject: 🌼 Dasara Holiday Announcement 🎉\"}"]}

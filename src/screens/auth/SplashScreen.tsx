@@ -42,9 +42,9 @@ export default function SplashScreen() {
       {/* Logo */}
       <Animated.View style={[styles.logoWrap, { opacity: opacityAnim, transform: [{ scale: scaleAnim }] }]}>
         <View style={styles.logoBox}>
-          <Image source={require('../../../assets/logo.png')} style={styles.logoImage} resizeMode="contain" />
+          <Image source={require('../../../assets/genmindz_logo.png')} style={styles.logoImage} resizeMode="contain" />
         </View>
-        <Text style={styles.brandName}>MetroMindz</Text>
+        <Text style={styles.brandName}>Genmindz</Text>
         <Text style={styles.brandSub}>HRMS Platform</Text>
       </Animated.View>
 
@@ -103,19 +103,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logoBox: {
-    width: 96,
-    height: 96,
-    borderRadius: 28,
+    width: 190,
+    height: 74,
+    borderRadius: 20,
     backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     marginBottom: 20,
     ...(Platform.OS === 'web'
       ? { boxShadow: '0px 0px 30px rgba(255,255,255,0.3)' }
       : { shadowColor: Colors.white, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.3, shadowRadius: 30, elevation: 20 }
     ),
   },
-  logoImage: { width: 74, height: 74 },
+  logoImage: { width: '100%', height: '100%' },
   brandName: {
     fontSize: Typography.fontSize['3xl'],
     fontWeight: '800',

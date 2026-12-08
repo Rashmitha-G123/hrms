@@ -114,11 +114,11 @@ export default function SettingsScreen() {
 
         <View style={styles.appInfo}>
           <View style={styles.appLogo}>
-            <Image source={require('../../../assets/logo.png')} style={styles.appLogoImage} resizeMode="contain" />
+            <Image source={require('../../../assets/genmindz_logo.png')} style={styles.appLogoImage} resizeMode="contain" />
           </View>
-          <Text style={styles.appName}>MetroMindz HRMS</Text>
+          <Text style={styles.appName}>Genmindz HRMS</Text>
           <Text style={styles.appVersion}>Version 1.0.0 (Build 1)</Text>
-          <Text style={styles.appCopyright}>© 2025 MetroMindz. All rights reserved.</Text>
+          <Text style={styles.appCopyright}>© 2026 Genmindz. All rights reserved.</Text>
         </View>
         <View style={{ height: 100 }} />
       </ScrollView>
@@ -143,8 +143,8 @@ const styles = StyleSheet.create({
   settingRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   settingValue: { fontSize: Typography.fontSize.sm, color: Colors.gray400 },
   appInfo: { alignItems: 'center', paddingVertical: Spacing[6] },
-  appLogo: { width: 60, height: 60, borderRadius: 18, backgroundColor: Colors.white, alignItems: 'center', justifyContent: 'center', marginBottom: 12, borderWidth: 1, borderColor: Colors.gray100 },
-  appLogoImage: { width: 46, height: 46 },
+  appLogo: { width: 132, height: 50, borderRadius: 14, backgroundColor: Colors.white, alignItems: 'center', justifyContent: 'center', marginBottom: 12, paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, borderColor: Colors.gray100 },
+  appLogoImage: { width: '100%', height: '100%' },
   appName: { fontSize: Typography.fontSize.md, fontWeight: '700', color: Colors.gray900, marginBottom: 4 },
   appVersion: { fontSize: Typography.fontSize.sm, color: Colors.gray500, marginBottom: 4 },
   appCopyright: { fontSize: Typography.fontSize.xs, color: Colors.gray400 },

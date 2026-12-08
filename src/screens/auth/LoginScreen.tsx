@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, ScrollView,
-  KeyboardAvoidingView, Platform, StatusBar, Image,
+  KeyboardAvoidingView, Platform, StatusBar,
   ActivityIndicator, Modal, TextInput,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -224,11 +224,8 @@ export default function LoginScreen() {
         <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/auth/welcome')} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={24} color={Colors.white} />
         </TouchableOpacity>
-        <View style={styles.logoBox}>
-          <Image source={require('../../../assets/logo.png')} style={styles.logoImage} resizeMode="contain" />
-        </View>
         <Text style={styles.headerTitle}>Welcome back</Text>
-        <Text style={styles.headerSub}>Sign in to your MetroMindz account</Text>
+        <Text style={styles.headerSub}>Sign in to your Genmindz account</Text>
       </View>
 
       <ScrollView
@@ -258,7 +255,7 @@ export default function LoginScreen() {
           label={mode === 'superadmin' ? 'Email' : 'Employee ID or Email'}
           value={identifier}
           onChangeText={setIdentifier}
-          placeholder={mode === 'superadmin' ? 'admin@metromindz.com' : 'e.g. EMP-001 or you@company.com'}
+          placeholder={mode === 'superadmin' ? 'admin@genmindz.in' : 'e.g. EMP-001 or you@company.com'}
           keyboardType="email-address"
           autoCapitalize="none"
           autoCorrect={false}
@@ -502,18 +499,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.12)', top: -90, right: -70,
   },
   backBtn: {
-    position: 'absolute',
-    top: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52,
-    left: Spacing[5], zIndex: 10, padding: 4,
+    alignSelf: 'flex-start',
+    marginLeft: -4,
+    marginBottom: 10,
+    padding: 4,
     minWidth: 36, minHeight: 36, alignItems: 'center', justifyContent: 'center',
   },
-  logoBox: {
-    width: 110, height: 46, borderRadius: 10,
-    backgroundColor: Colors.white,
-    alignItems: 'center', justifyContent: 'center',
-    marginBottom: 14, paddingHorizontal: 8, paddingVertical: 6,
-  },
-  logoImage: { width: '100%', height: '100%' },
   headerTitle: { fontSize: Typography.fontSize['2xl'], fontWeight: '800', color: Colors.white, marginBottom: 5, letterSpacing: -0.3 },
   headerSub: { fontSize: Typography.fontSize.sm, color: 'rgba(255,255,255,0.7)', lineHeight: 20 },
 

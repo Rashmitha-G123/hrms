@@ -196,7 +196,7 @@ export default function ProfileScreen() {
           <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>MetroMindz HRMS v1.0.0</Text>
+        <Text style={styles.version}>Genmindz HRMS v1.0.0</Text>
         <View style={{ height: 100 }} />
       </ScrollView>
     </View>

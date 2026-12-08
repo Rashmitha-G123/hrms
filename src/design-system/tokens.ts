@@ -1,4 +1,4 @@
-// MetroMindz HRMS — Design Tokens
+// Genmindz HRMS — Design Tokens
 export const Colors = {
   // Primary Brand — smooth sky blue
   primary: '#2b7eff',
