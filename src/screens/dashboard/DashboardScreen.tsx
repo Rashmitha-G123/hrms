@@ -32,6 +32,7 @@ const ALL_QUICK_ACTIONS = [
   { icon: 'briefcase-outline' as const, label: 'Projects', color: '#0EA5E9', route: '/projects', module: 'projects' },
   { icon: 'cash-outline' as const, label: 'Payroll', color: '#10B981', route: '/payroll', module: 'payroll' },
   { icon: 'chatbubbles-outline' as const, label: 'Chat', color: '#6366F1', route: '/(tabs)/chat', module: 'chat' },
+  { icon: 'business-outline' as const, label: 'Companies', color: '#0284C7', route: '/(tabs)/companies', module: 'companies' },
 ];
 
 const ALL_STATS = (pendingTasks: number, activeProjects: number, leaveBalance: number, attendance: string) => [

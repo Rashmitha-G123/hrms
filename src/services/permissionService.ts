@@ -73,6 +73,13 @@ export const PERMISSIONS = {
   COMPANY_DELETE: 'company.delete',
   COMPANY_OVERVIEW: 'company.overview',
 
+  // ── Quotations ──
+  QUOTATION_VIEW: 'quotation.view',
+  QUOTATION_VIEW_ALL: 'quotation.view_all',
+  QUOTATION_CREATE: 'quotation.create',
+  QUOTATION_EDIT: 'quotation.edit',
+  QUOTATION_STATUS: 'quotation.status',
+
   // ── Work & Fund Vouchers ──
   WORK_APPROVAL_VIEW: 'work_approval.view',
   WORK_APPROVAL_CREATE: 'work_approval.create',
@@ -213,8 +220,8 @@ export const MODULE_VIEW_PERMISSIONS: Record<string, string[]> = {
   ],
   announcements: [PERMISSIONS.ANNOUNCEMENT_VIEW, 'announcement.view', 'announcements.view', 'announcement', 'announcements'],
   announcement: [PERMISSIONS.ANNOUNCEMENT_VIEW, 'announcement.view', 'announcements.view', 'announcement', 'announcements'],
-  companies: [PERMISSIONS.COMPANY_VIEW, 'company.view', 'companies.view', 'company', 'companies'],
-  company: [PERMISSIONS.COMPANY_VIEW, 'company.view', 'companies.view', 'company', 'companies'],
+  companies: [PERMISSIONS.COMPANY_VIEW, PERMISSIONS.COMPANY_OVERVIEW, 'company.view', 'company.overview', 'companies.view', 'company', 'companies'],
+  company: [PERMISSIONS.COMPANY_VIEW, PERMISSIONS.COMPANY_OVERVIEW, 'company.view', 'company.overview', 'companies.view', 'company', 'companies'],
   work_approval: [PERMISSIONS.WORK_APPROVAL_VIEW, 'work_approval'],
   receipt_voucher: [
     PERMISSIONS.RECEIPT_VOUCHER_VIEW,

@@ -162,6 +162,17 @@ const ALL_MODULES: ModuleItem[] = [
     category: 'Communication',
     origin: 'Quick Action',
   },
+  {
+    id: 'companies',
+    label: 'Companies',
+    subtitle: 'Client companies, projects, financials & quotations',
+    icon: 'business-outline',
+    color: '#0284C7',
+    route: '/(tabs)/companies',
+    module: 'companies',
+    category: 'CRM',
+    origin: 'Quick Action',
+  },
 ];
 
 export default function MoreScreen() {

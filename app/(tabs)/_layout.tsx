@@ -130,6 +130,24 @@ export default function TabsLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="companies"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="companies-form"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="company-detail"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
