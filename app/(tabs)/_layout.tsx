@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../../src/design-system/tokens';
 import { useAuth } from '../../src/context/AuthContext';
+import { ensureLocationAndGpsEnabled } from '../../src/services/locationService';
 
 interface TabIconProps {
   name: React.ComponentProps<typeof Ionicons>['name'];
@@ -16,9 +17,9 @@ interface TabIconProps {
 const TabIcon: React.FC<TabIconProps> = ({ name, label, focused, color }) => (
   <View style={styles.tabItem}>
     <View style={focused ? styles.activeIconBg : styles.iconBg}>
-      <View><Ionicons name={name} size={20} color={focused ? '#fff' : color} /></View>
+      <View><Ionicons name={name} size={20} color={focused ? '#7C3AED' : color} /></View>
     </View>
-    <Text style={[styles.tabLabel, { color: focused ? Colors.primary : color, fontWeight: focused ? '700' : '500' }]}>{label}</Text>
+    <Text style={[styles.tabLabel, { color: focused ? '#7C3AED' : color, fontWeight: focused ? '700' : '500' }]}>{label}</Text>
   </View>
 );
 
@@ -26,6 +27,10 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const bottomPad = Math.max(insets.bottom, Platform.OS === 'android' ? 12 : 0);
   const { canViewModule } = useAuth();
+
+  useEffect(() => {
+    ensureLocationAndGpsEnabled({ promptSettingsOnDenied: true }).catch(() => {});
+  }, []);
 
   return (
     <Tabs
@@ -36,8 +41,8 @@ export default function TabsLayout() {
           paddingBottom: bottomPad,
         }],
         tabBarItemStyle: { paddingTop: 8 },
-        tabBarActiveTintColor: Colors.primary,
-        tabBarInactiveTintColor: Colors.gray400,
+        tabBarActiveTintColor: '#7C3AED',
+        tabBarInactiveTintColor: '#64748B',
         tabBarShowLabel: false,
       }}
     >
@@ -148,6 +153,42 @@ export default function TabsLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="projects"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="projects-form"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="project-detail"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="employees"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="employees-form"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="employee-detail"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
@@ -156,29 +197,30 @@ const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute',
     bottom: 0, left: 0, right: 0,
-    backgroundColor: '#fff',
-    borderTopWidth: 0,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#ECEBF5',
     paddingTop: 8,
     ...(Platform.OS === 'web'
-      ? { boxShadow: '0px -4px 16px rgba(77,168,218,0.10)' }
-      : { shadowColor: '#4DA8DA', shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.10, shadowRadius: 16, elevation: 20 }
+      ? { boxShadow: '0px -4px 18px rgba(15, 23, 42, 0.05)' }
+      : { shadowColor: '#0F172A', shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.06, shadowRadius: 14, elevation: 18 }
     ),
   },
   tabItem: {
     alignItems: 'center', justifyContent: 'center',
-    minWidth: 38, minHeight: 44, gap: 2,
+    minWidth: 44, minHeight: 44, gap: 2,
   },
   tabItemFocused: {},
   iconBg: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
     marginBottom: 2,
   },
   activeIconBg: {
-    backgroundColor: Colors.primary,
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    backgroundColor: '#F3EEFF',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
     marginBottom: 2,
   },
   tabLabel: { fontSize: 10, letterSpacing: 0.1 },

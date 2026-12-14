@@ -7,6 +7,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { Badge } from '../../design-system/components/Badge';
 import {
   applyLeaveApi,
@@ -363,16 +365,16 @@ export default function LeavesManagementScreen() {
         toDate: selectedRequest.to,
         status: status,
       });
-      
+
       if (status === 'approved' && res.data) {
         Alert.alert(
-          'Approved Successfully', 
+          'Approved Successfully',
           `Approved: ${res.data.approvedDays} day(s)\nLOP: ${res.data.lopDays} day(s)\nYearly Balance: ${res.data.yearlyBalance}`
         );
       } else {
         Alert.alert('Success', res.message || `Leave request ${status} successfully.`);
       }
-      
+
       // Update local state list
       setLeavesList(prev =>
         prev.map(l => l.id === selectedRequest.id ? { ...l, status } : l)
@@ -399,10 +401,10 @@ export default function LeavesManagementScreen() {
         toDate: leave.to,
         status: status,
       });
-      
+
       if (status === 'approved' && res.data) {
         Alert.alert(
-          'Approved Successfully', 
+          'Approved Successfully',
           `Approved: ${res.data.approvedDays} day(s)\nLOP: ${res.data.lopDays} day(s)\nYearly Balance: ${res.data.yearlyBalance}`
         );
       } else {
@@ -495,46 +497,48 @@ export default function LeavesManagementScreen() {
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
-
-      {/* Header */}
-      <View style={[s.header, { paddingHorizontal: isMobile ? 16 : 24 }]}>
-        <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)')} style={s.backBtn} activeOpacity={0.7}>
-          <Ionicons name="arrow-back" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text style={s.pageTitle}>Leave Management</Text>
-      </View>
+      <AppTopHeader showBack={false} />
 
       <ScrollView style={s.scroll} contentContainerStyle={[s.scrollContent, { paddingHorizontal: isMobile ? 16 : 24 }]} showsVerticalScrollIndicator={false}>
 
-        {/* Summary Cards */}
+        {/* Page Heading matching Screenshot 2 */}
+        <View style={{ marginBottom: 12 }}>
+          <Text style={s.pageTitle}>Leave Overview</Text>
+          <Text style={s.pageSubtitle}>Your leave statistics at a glance</Text>
+        </View>
+
+        {/* Summary Cards matching Screenshot 2 */}
         <View style={[s.statsGrid, isMobile && { gap: 10 }]}>
           {stats.map((item, i) => (
-            <View key={i} style={[s.statCard, Shadow.sm]}>
-              <View style={[s.statIconBox, { backgroundColor: item.bg }]}>
-                <Ionicons name={item.icon} size={20} color={item.color} />
-              </View>
-              <View style={s.statContent}>
-                <Text style={s.statLabel}>{item.label.toUpperCase()}</Text>
-                <Text style={s.statValue}>{item.value}</Text>
-              </View>
-            </View>
+            <KpiStatCard
+              key={i}
+              label={item.label}
+              value={item.value}
+              icon={item.icon}
+              color={item.color}
+              bgColor={item.bg}
+              width="48%"
+              valueFirst
+              showChevron
+            />
           ))}
         </View>
 
-        {/* Navigation Tabs */}
-        <View style={s.tabsRow}>
+        {/* Navigation Tabs matching Screenshot 2 */}
+        <View style={[s.tabsRow, Shadow.sm]}>
           <TouchableOpacity
             style={[s.tab, activeTab === 'requests' && s.tabActive]}
             onPress={() => setActiveTab('requests')}
           >
-            <Text style={[s.tabText, activeTab === 'requests' && s.tabTextActive]}>Requests & Approvals</Text>
+            <Ionicons name="document-text-outline" size={14} color={activeTab === 'requests' ? '#FFFFFF' : '#64748B'} />
+            <Text style={[s.tabText, activeTab === 'requests' && s.tabTextActive]}>LEAVE REQUESTS</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[s.tab, activeTab === 'holidays' && s.tabActive]}
             onPress={() => setActiveTab('holidays')}
           >
-            <Text style={[s.tabText, activeTab === 'holidays' && s.tabTextActive]}>Holidays Calendar</Text>
+            <Ionicons name="calendar-outline" size={14} color={activeTab === 'holidays' ? '#FFFFFF' : '#64748B'} />
+            <Text style={[s.tabText, activeTab === 'holidays' && s.tabTextActive]}>HOLIDAYS</Text>
           </TouchableOpacity>
         </View>
 
@@ -987,7 +991,7 @@ export default function LeavesManagementScreen() {
                       );
                     }
                   }
-                } catch (e) {}
+                } catch (e) { }
                 return null;
               })()}
 
@@ -1063,47 +1067,49 @@ export default function LeavesManagementScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
-  header: { backgroundColor: Colors.white, paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 16 : 56, paddingHorizontal: 24, paddingBottom: 20, flexDirection: 'row', alignItems: 'center', ...Shadow.sm },
-  backBtn: { marginRight: 16, width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center' },
-  pageTitle: { fontSize: 20, fontWeight: '800', color: Colors.gray900, letterSpacing: -0.5 },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
+  header: { backgroundColor: '#F7F7FC', paddingHorizontal: 16, paddingBottom: 8, flexDirection: 'row', alignItems: 'center' },
+  backBtn: { marginRight: 16, width: 36, height: 36, borderRadius: 10 },
+  pageTitle: { fontSize: 18, fontWeight: '700', color: '#0F172A', letterSpacing: -0.3 },
+  pageSubtitle: { fontSize: 12, fontWeight: '400', color: '#64748B', marginTop: 2 },
   scroll: { flex: 1 },
-  scrollContent: { paddingTop: 24 },
+  scrollContent: { paddingTop: 6 },
 
-  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginBottom: 24 },
-  statCard: { flex: 1, minWidth: '45%', backgroundColor: Colors.white, borderRadius: 16, padding: 10, flexDirection: 'row', alignItems: 'center' },
-  statIconBox: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginRight: 8, ...IconBox.shadow as any },
+  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 14 },
+  statCard: { flex: 1, minWidth: '45%', backgroundColor: '#FFFFFF', borderRadius: 16, padding: 12, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#ECEBF5' },
+  statIconBox: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
   statContent: { flex: 1 },
-  statLabel: { fontSize: 9, fontWeight: '600', color: '#45556C', marginBottom: 2 },
-  statValue: { fontSize: 24, fontWeight: '600', color: Colors.gray900 },
+  statLabel: { fontSize: 9, fontWeight: '600', color: '#64748B', marginTop: 2 },
+  statValue: { fontSize: 19, fontWeight: '700', color: '#0F172A' },
+  statArrow: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginLeft: 4 },
 
-  tabsRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  tab: { flex: 1, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: Colors.white, borderWidth: 1.5, borderColor: '#E4E4E7', alignItems: 'center' },
-  tabActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  tabText: { fontSize: 12, fontWeight: '700', color: Colors.gray600 },
-  tabTextActive: { color: Colors.white },
+  tabsRow: { flexDirection: 'row', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 4, gap: 6, marginBottom: 14, borderWidth: 1, borderColor: '#ECEBF5' },
+  tab: { flex: 1, flexDirection: 'row', gap: 6, paddingVertical: 10, paddingHorizontal: 10, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  tabActive: { backgroundColor: '#7C3AED' },
+  tabText: { fontSize: 11, fontWeight: '700', color: '#64748B' },
+  tabTextActive: { color: '#FFFFFF' },
 
-  contentCard: { backgroundColor: Colors.white, borderRadius: 16, padding: 20, marginBottom: 24 },
-  contentCardMobile: { paddingHorizontal: 0, paddingVertical: 8, marginBottom: 24 },
-  contentHeader: { marginBottom: 20 },
-  contentTitle: { fontSize: 18, fontWeight: '800', color: Colors.gray900, marginBottom: 4 },
-  contentSubtitle: { fontSize: 13, color: Colors.gray500 },
+  contentCard: { backgroundColor: '#FFFFFF', borderRadius: 18, padding: 16, marginBottom: 24, borderWidth: 1, borderColor: '#ECEBF5' },
+  contentCardMobile: { backgroundColor: '#FFFFFF', borderRadius: 18, padding: 14, marginBottom: 24, borderWidth: 1, borderColor: '#ECEBF5', ...Shadow.sm },
+  contentHeader: { marginBottom: 14 },
+  contentTitle: { fontSize: 15, fontWeight: '700', color: '#0F172A', marginBottom: 2 },
+  contentSubtitle: { fontSize: 11, color: '#64748B' },
 
-  toolbar: { flexDirection: 'row', gap: 10, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' },
+  toolbar: { flexDirection: 'row', gap: 10, marginBottom: 12, flexWrap: 'wrap', alignItems: 'center' },
   toolbarMobile: { flexDirection: 'column' },
   toolbarRow: { flexDirection: 'row', gap: 10, flex: 1 },
   toolbarRowFull: { width: '100%' },
-  searchBox: { flex: 1, minWidth: 180, flexDirection: 'row', alignItems: 'center', backgroundColor: '#F9FAFB', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4, gap: 8, borderWidth: 1, borderColor: '#E4E4E7', height: 42 },
+  searchBox: { flex: 1, minWidth: 180, flexDirection: 'row', alignItems: 'center', backgroundColor: '#F8FAFC', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4, gap: 8, borderWidth: 1, borderColor: '#E2E8F0', height: 42 },
   searchBoxFull: { width: '100%', minWidth: 0 },
-  searchInput: { flex: 1, fontSize: 13, color: Colors.gray900, height: 40 },
-  toolBtn: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 14, height: 42, gap: 6, ...Shadow.sm },
-  toolBtnText: { fontSize: 12, fontWeight: '700', color: Colors.white },
+  searchInput: { flex: 1, fontSize: 13, color: '#0F172A', height: 40 },
+  toolBtn: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 16, height: 42, gap: 6, backgroundColor: '#7C3AED', ...Shadow.sm },
+  toolBtnText: { fontSize: 12, fontWeight: '700', color: '#FFFFFF' },
 
-  filterPills: { marginBottom: 20, flexGrow: 0 },
-  filterPill: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999, backgroundColor: '#F9FAFB', marginRight: 8, borderWidth: 1, borderColor: '#E4E4E7' },
-  filterPillActive: { backgroundColor: Colors.overlayLight, borderColor: Colors.primary },
-  filterPillText: { fontSize: 12, fontWeight: '600', color: '#A4A4AD' },
-  filterPillTextActive: { color: Colors.primary },
+  filterPills: { marginBottom: 14, flexGrow: 0 },
+  filterPill: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999, backgroundColor: '#F8FAFC', marginRight: 8, borderWidth: 1, borderColor: '#E2E8F0' },
+  filterPillActive: { backgroundColor: '#F3EEFF', borderColor: '#7C3AED' },
+  filterPillText: { fontSize: 12, fontWeight: '600', color: '#64748B' },
+  filterPillTextActive: { color: '#7C3AED', fontWeight: '700' },
 
   table: { borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: Colors.gray200 },
   tableHeader: { flexDirection: 'row', backgroundColor: Colors.gray50, paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: Colors.gray200 },

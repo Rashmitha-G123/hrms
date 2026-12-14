@@ -6,6 +6,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../design-system/components/Button';
 import { Input } from '../../design-system/components/Input';
 import { ScreenHeader } from '../../design-system/components/Header';
@@ -45,6 +47,7 @@ const parseDateToIso = (dateStr: string) => {
 
 export default function PersonalScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -172,14 +175,12 @@ export default function PersonalScreen() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/profile'))}
+      />
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/profile')}
-          style={styles.backBtn}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color={Colors.gray900} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Personal Information</Text>
       </View>
 
@@ -352,26 +353,16 @@ export default function PersonalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFBFD',
+    backgroundColor: Colors.background,
   },
   header: {
-    backgroundColor: Colors.white,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
     paddingHorizontal: Spacing[4],
-    paddingBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: '#E8EDF2',
-    ...Shadow.sm,
-  },
-  backBtn: {
-    marginRight: Spacing[3],
-    padding: 4,
+    paddingTop: 10,
+    paddingBottom: 6,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: Colors.gray900,
   },
   scroll: {

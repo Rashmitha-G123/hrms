@@ -6,6 +6,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import {
   fetchRecentNotificationsApi,
   markNotificationReadApi,
@@ -22,9 +24,9 @@ const isNotificationRead = (n: any, currentUserId?: string) => {
     if (isReadArray) return false;
     return !!n.read || !!n.isRead;
   }
-  
+
   if (n.isRead === true || n.read === true) return true;
-  
+
   if (Array.isArray(readList) && readList.length > 0) {
     return readList.some((u: any) => {
       let targetId = u;
@@ -97,6 +99,7 @@ function SectionLabel({ icon, label }: { icon: IoniconName; label: string }) {
 
 export default function NotificationsScreen() {
   const router = useRouter();
+  const { user: authUser } = useAuth();
   const [notifications, setNotifications] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<any>(null);
@@ -182,13 +185,10 @@ export default function NotificationsScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
+      <AppTopHeader user={user || authUser} showBack onBack={() => router.back()} />
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-          <Ionicons name="arrow-back" size={22} color={Colors.gray900} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Notifications</Text>
         <TouchableOpacity onPress={handleMarkAllRead} disabled={unread.length === 0} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           <Text style={[styles.markAll, unread.length === 0 && styles.markAllDisabled]}>
@@ -263,27 +263,21 @@ export default function NotificationsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fafafa' },
+  container: { flex: 1, backgroundColor: Colors.background },
 
   // Header
   header: {
-    backgroundColor: Colors.white,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 56,
     paddingHorizontal: Spacing[4],
-    paddingBottom: Spacing[4],
+    paddingTop: 10,
+    paddingBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.gray100,
   },
-  backBtn: { padding: 4 },
   headerTitle: {
-    fontSize: Typography.fontSize.md,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: Colors.gray900,
-    flex: 1,
-    textAlign: 'center',
   },
   markAll: {
     fontSize: Typography.fontSize.sm,

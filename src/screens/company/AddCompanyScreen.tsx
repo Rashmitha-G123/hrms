@@ -16,9 +16,10 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import * as ImagePicker from 'expo-image-picker';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import {
   ClientCompany,
   UploadFileAsset,
@@ -43,6 +44,7 @@ const INDUSTRIES = [
 
 export default function AddCompanyScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const params = useLocalSearchParams<{ id?: string; companyData?: string }>();
   const companyIdParam = params.id && params.id.trim() !== '' ? params.id.trim() : undefined;
   const isEdit = Boolean(companyIdParam);
@@ -278,23 +280,14 @@ export default function AddCompanyScreen() {
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => router.replace('/(tabs)/companies' as any)}
+      />
 
-      <LinearGradient
-        colors={['#2b7eff', '#2b7eff']}
-        style={s.header}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
-        <View style={s.blob} />
-        <View style={s.headerTop}>
-          <TouchableOpacity
-            onPress={() => router.replace('/(tabs)/companies' as any)}
-            style={s.backBtn}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="arrow-back" size={20} color={Colors.white} />
-          </TouchableOpacity>
+      <View style={s.pageTitleHeader}>
+        <View style={s.pageTitleRow}>
           <Text style={s.headerTitle} numberOfLines={1}>
             {isEdit ? 'Edit Company' : 'Add Company'}
           </Text>
@@ -302,8 +295,7 @@ export default function AddCompanyScreen() {
             <Text style={s.badgeSmallTxt}>{companyType}</Text>
           </View>
         </View>
-        <View style={s.curve} />
-      </LinearGradient>
+      </View>
 
       {loadingInitial ? (
         <View style={s.centerLoading}>
@@ -733,67 +725,38 @@ export default function AddCompanyScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
-  header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52,
+  root: { flex: 1, backgroundColor: Colors.background },
+  pageTitleHeader: {
     paddingHorizontal: Spacing[4],
-    paddingBottom: 46,
-    overflow: 'hidden',
+    paddingTop: 10,
+    paddingBottom: 6,
   },
-  blob: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    top: -70,
-    right: -40,
-  },
-  headerTop: {
+  pageTitleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  backBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   headerTitle: {
-    fontSize: Typography.fontSize.lg,
+    fontSize: 22,
     fontWeight: '800',
-    color: Colors.white,
-    letterSpacing: -0.2,
+    color: Colors.gray900,
+    letterSpacing: -0.3,
     flex: 1,
-    textAlign: 'center',
-    marginHorizontal: 8,
+    marginRight: 8,
   },
   badgeSmall: {
-    backgroundColor: 'rgba(255,255,255,0.22)',
+    backgroundColor: '#EDE9FE',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
+    borderColor: '#DDD6FE',
   },
-  badgeSmallTxt: { fontSize: 11, fontWeight: '700', color: Colors.white },
-  curve: {
-    position: 'absolute',
-    bottom: -1,
-    left: 0,
-    right: 0,
-    height: 36,
-    backgroundColor: '#F3F4F6',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-  },
+  badgeSmallTxt: { fontSize: 11, fontWeight: '700', color: Colors.primary },
 
   centerLoading: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  scroll: { flex: 1, marginTop: -24 },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 12 },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: 16, paddingTop: 10 },
 
   logoPickerRow: {
     flexDirection: 'row',
@@ -801,21 +764,21 @@ const s = StyleSheet.create({
     gap: 14,
     backgroundColor: Colors.white,
     padding: 14,
-    borderRadius: 16,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     marginBottom: 12,
   },
   logoPreviewBox: {
     width: 62,
     height: 62,
     borderRadius: 14,
-    backgroundColor: '#EAF2FF',
+    backgroundColor: '#F3EEFF',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#DBEAFE',
+    borderColor: '#DDD6FE',
   },
   logoImg: { width: '100%', height: '100%' },
   sectionTitle: { fontSize: 14, fontWeight: '700', color: Colors.gray900 },
@@ -829,9 +792,9 @@ const s = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#F3EEFF',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#DDD6FE',
   },
   uploadBtnTxt: { fontSize: 12, fontWeight: '700', color: Colors.primary },
 

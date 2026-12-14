@@ -8,6 +8,8 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import {
   fetchDailyAttendance,
   fetchMonthlyAttendance,
@@ -142,37 +144,35 @@ function SummaryCard({ icon, iconBg, count, label, iconColor }: {
   icon: string; iconBg: string; count: number | string; label: string; iconColor: string;
 }) {
   return (
-    <View style={[summaryStyles.card, Shadow.sm]}>
-      <View style={[summaryStyles.iconBox, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon as any} size={isSmall ? 15 : 18} color={iconColor} />
-      </View>
-      <View style={summaryStyles.content}>
-        <Text style={summaryStyles.label}>{label}</Text>
-        <Text style={summaryStyles.count}>{count}</Text>
-      </View>
-    </View>
+    <KpiStatCard
+      label={label}
+      value={count}
+      icon={icon as any}
+      color={iconColor}
+      bgColor={iconBg}
+      width="48%"
+    />
   );
 }
 
 const summaryStyles = StyleSheet.create({
   card: {
     width: '48%',
-    backgroundColor: Colors.white,
-    borderRadius: Radius.md,
-    padding: 10,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   iconBox: {
-    width: 42, height: 42, borderRadius: 12,
-    alignItems: 'center', justifyContent: 'center', marginRight: 12,
-    ...IconBox.shadow as any,
+    width: 40, height: 40, borderRadius: 12,
+    alignItems: 'center', justifyContent: 'center', marginRight: 11,
   },
   content: { flex: 1 },
-  label: { fontSize: 9, fontWeight: '600', color: '#45556C', textTransform: 'uppercase', marginBottom: 2 },
-  count: { fontSize: 24, fontWeight: '600', color: Colors.gray900 },
+  label: { fontSize: 9, fontWeight: '600', color: '#64748B', textTransform: 'uppercase', marginBottom: 2 },
+  count: { fontSize: 20, fontWeight: '700', color: '#0F172A' },
 });
 
 function StatusCell({ status }: { status: AttendanceStatus | 'future' }) {
@@ -1143,33 +1143,53 @@ export default function AttendanceScreen() {
   if (role === 'employee') {
     return (
       <View style={styles.root}>
-        <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
-        {/* Header */}
-        <LinearGradient colors={['#2b7eff', '#2b7eff']} style={styles.header} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-          <View style={styles.blob} />
-          <View style={styles.headerTop}>
-            <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)')} style={styles.backBtn}>
-              <Ionicons name="arrow-back" size={20} color={Colors.white} />
-            </TouchableOpacity>
-            <Text style={styles.headerTitle}>My Attendance</Text>
-            <TouchableOpacity
-              style={styles.monthBtn}
-              onPress={() => setShowMonthDrop(true)}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.monthBtnText}>{MONTHS[selectedMonth].slice(0, 3)} {selectedYear}</Text>
-              <Ionicons name="chevron-down" size={13} color={Colors.white} />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.curve} />
-        </LinearGradient>
+        <AppTopHeader showBack={false} />
 
         <ScrollView
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
+          {/* Clean Month Switcher Pill Bar */}
+          <View style={[styles.monthSwitcherCard, Shadow.sm]}>
+            <TouchableOpacity
+              style={styles.monthArrowBtn}
+              onPress={() => {
+                if (selectedMonth === 0) {
+                  setSelectedMonth(11);
+                  setSelectedYear(y => y - 1);
+                } else {
+                  setSelectedMonth(m => m - 1);
+                }
+              }}
+            >
+              <Ionicons name="chevron-back" size={16} color="#475569" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.monthCenterPill}
+              onPress={() => setShowMonthDrop(true)}
+              activeOpacity={0.8}
+            >
+              <Ionicons name="calendar-outline" size={15} color="#7C3AED" />
+              <Text style={styles.monthCenterTxt}>{MONTHS[selectedMonth]} {selectedYear}</Text>
+              <Ionicons name="chevron-down" size={13} color="#64748B" />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.monthArrowBtn}
+              onPress={() => {
+                if (selectedMonth === 11) {
+                  setSelectedMonth(0);
+                  setSelectedYear(y => y + 1);
+                } else {
+                  setSelectedMonth(m => m + 1);
+                }
+              }}
+            >
+              <Ionicons name="chevron-forward" size={16} color="#475569" />
+            </TouchableOpacity>
+          </View>
           {/* Summary Cards */}
           <View style={styles.summaryGrid}>
             <SummaryCard icon="checkbox-outline" iconColor="#10B981" iconBg="#D1FAE5" count={employeeStats.present} label="Present Days" />
@@ -1342,8 +1362,6 @@ export default function AttendanceScreen() {
   // Render Admin View
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
       {/* Web file input */}
       {Platform.OS === 'web' && (
         <input
@@ -1355,31 +1373,53 @@ export default function AttendanceScreen() {
         />
       )}
 
-      {/* Header */}
-      <LinearGradient colors={['#2b7eff', '#2b7eff']} style={styles.header} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-        <View style={styles.blob} />
-        <View style={styles.headerTop}>
-          <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)')} style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={20} color={Colors.white} />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Attendance</Text>
-          <TouchableOpacity
-            style={styles.monthBtn}
-            onPress={() => setShowMonthDrop(true)}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.monthBtnText}>{MONTHS[selectedMonth].slice(0, 3)} {selectedYear}</Text>
-            <Ionicons name="chevron-down" size={13} color={Colors.white} />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.curve} />
-      </LinearGradient>
+      <AppTopHeader showBack={false} />
 
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        {/* Clean Month Switcher Pill Bar */}
+        <View style={[styles.monthSwitcherCard, Shadow.sm]}>
+          <TouchableOpacity
+            style={styles.monthArrowBtn}
+            onPress={() => {
+              if (selectedMonth === 0) {
+                setSelectedMonth(11);
+                setSelectedYear(y => y - 1);
+              } else {
+                setSelectedMonth(m => m - 1);
+              }
+            }}
+          >
+            <Ionicons name="chevron-back" size={16} color="#475569" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.monthCenterPill}
+            onPress={() => setShowMonthDrop(true)}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="calendar-outline" size={15} color="#7C3AED" />
+            <Text style={styles.monthCenterTxt}>{MONTHS[selectedMonth]} {selectedYear}</Text>
+            <Ionicons name="chevron-down" size={13} color="#64748B" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.monthArrowBtn}
+            onPress={() => {
+              if (selectedMonth === 11) {
+                setSelectedMonth(0);
+                setSelectedYear(y => y + 1);
+              } else {
+                setSelectedMonth(m => m + 1);
+              }
+            }}
+          >
+            <Ionicons name="chevron-forward" size={16} color="#475569" />
+          </TouchableOpacity>
+        </View>
         {/* Quick Actions Row */}
         {/* <View style={styles.actionRow}>
           <TouchableOpacity style={[styles.actionBtn, { flex: 0, width: 160 }]} onPress={() => setShowMarkModal(true)} activeOpacity={0.8}>
@@ -1574,28 +1614,62 @@ export default function AttendanceScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
-  header: { paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52, paddingHorizontal: Spacing[4], paddingBottom: 46, overflow: 'hidden' },
-  blob: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.10)', top: -70, right: -40 },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
+  header: { paddingTop: 12, paddingHorizontal: Spacing[4], paddingBottom: 12 },
+  blob: { position: 'absolute', width: 220, height: 220 },
   headerTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  backBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 34, height: 34, borderRadius: 17 },
   headerTitle: { fontSize: Typography.fontSize.lg, fontWeight: '800', color: Colors.white },
-  monthBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(255,255,255,0.2)', paddingVertical: 6, paddingHorizontal: isSmall ? 8 : 12, borderRadius: Radius.full, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)' },
-  monthBtnText: { fontSize: isSmall ? 11 : Typography.fontSize.sm, fontWeight: '700', color: Colors.white },
-  curve: { position: 'absolute', bottom: -1, left: 0, right: 0, height: 36, backgroundColor: Colors.background, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
-  scroll: { flex: 1, marginTop: -24 },
-  scrollContent: { paddingHorizontal: isSmall ? 12 : Spacing[4], paddingTop: 16, paddingBottom: 40 },
+  monthBtn: { flexDirection: 'row' },
+  monthBtnText: { fontSize: Typography.fontSize.sm },
+  curve: { height: 0 },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: isSmall ? 12 : Spacing[4], paddingTop: 6, paddingBottom: 40 },
+
+  monthSwitcherCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 6,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+  },
+  monthArrowBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  monthCenterPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  monthCenterTxt: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#0F172A',
+  },
 
   actionRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  actionBtn: { flex: 1, height: 40, borderRadius: Radius.md, backgroundColor: Colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, ...Shadow.sm },
-  actionBtnSecondary: { backgroundColor: Colors.white, borderWidth: 1.5, borderColor: Colors.primary },
+  actionBtn: { flex: 1, height: 40, borderRadius: Radius.md, backgroundColor: '#7C3AED', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, ...Shadow.sm },
+  actionBtnSecondary: { backgroundColor: Colors.white, borderWidth: 1.5, borderColor: '#7C3AED' },
   actionBtnTxt: { fontSize: 13, fontWeight: '700', color: Colors.white },
 
-  tabBar: { flexDirection: 'row', backgroundColor: Colors.white, borderRadius: Radius.lg, padding: 4, marginBottom: 14, borderWidth: 1, borderColor: Colors.gray100, ...Shadow.sm as any },
-  tab: { flex: 1, paddingVertical: 9, alignItems: 'center', borderRadius: Radius.md },
-  tabActive: { borderBottomWidth: 3, borderBottomColor: Colors.primary, backgroundColor: Colors.overlayLight },
-  tabText: { fontSize: isSmall ? 11 : Typography.fontSize.sm, fontWeight: '600', color: Colors.gray500 },
-  tabTextActive: { color: Colors.primary },
+  tabBar: { flexDirection: 'row', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 4, marginBottom: 14, borderWidth: 1, borderColor: '#ECEBF5', ...Shadow.sm as any },
+  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 11 },
+  tabActive: { backgroundColor: '#7C3AED' },
+  tabText: { fontSize: isSmall ? 11 : Typography.fontSize.sm, fontWeight: '600', color: '#64748B' },
+  tabTextActive: { color: '#FFFFFF', fontWeight: '700' },
   summaryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 14 },
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },

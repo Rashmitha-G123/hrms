@@ -1,0 +1,53 @@
+diff --git a/node_modules/react-native/Libraries/Components/TextInput/TextInput.js b/node_modules/react-native/Libraries/Components/TextInput/TextInput.js
+index e1d5ca1..9180894 100644
+--- a/node_modules/react-native/Libraries/Components/TextInput/TextInput.js
++++ b/node_modules/react-native/Libraries/Components/TextInput/TextInput.js
+@@ -920,6 +920,18 @@ const TextInput: component(
+   ref?: React.RefSetter<TextInputInstance>,
+   ...React.ElementConfig<typeof InternalTextInput>,
+ }) {
++  let _inputStyle = restProps.style;
++  const resolveDefaultFont =
++    typeof globalThis !== 'undefined' &&
++    // $FlowFixMe[prop-missing]
++    globalThis.__HRMS_RESOLVE_FONT_STYLE__;
++  if (typeof resolveDefaultFont === 'function') {
++    const resolvedFontStyle = resolveDefaultFont(StyleSheet.flatten(_inputStyle));
++    if (resolvedFontStyle != null) {
++      _inputStyle = [_inputStyle, resolvedFontStyle];
++    }
++  }
++
+   return (
+     <InternalTextInput
+       allowFontScaling={allowFontScaling}
+@@ -954,6 +966,7 @@ const TextInput: component(
+             : textContentType
+       }
+       {...restProps}
++      style={_inputStyle}
+       forwardedRef={forwardedRef}
+     />
+   );
+diff --git a/node_modules/react-native/Libraries/Text/Text.js b/node_modules/react-native/Libraries/Text/Text.js
+index 5a1e760..2198d3e 100644
+--- a/node_modules/react-native/Libraries/Text/Text.js
++++ b/node_modules/react-native/Libraries/Text/Text.js
+@@ -187,6 +187,17 @@ const TextImpl: component(
+   let _selectable = selectable;
+ 
+   let processedStyle = flattenStyle<TextStyleProp>(_style);
++  const resolveDefaultFont =
++    typeof globalThis !== 'undefined' &&
++    // $FlowFixMe[prop-missing]
++    globalThis.__HRMS_RESOLVE_FONT_STYLE__;
++  if (typeof resolveDefaultFont === 'function') {
++    const resolvedFontStyle = resolveDefaultFont(processedStyle);
++    if (resolvedFontStyle != null) {
++      _style = [_style, resolvedFontStyle];
++      processedStyle = flattenStyle<TextStyleProp>(_style);
++    }
++  }
+   if (processedStyle != null) {
+     let overrides: ?{...TextStyleInternal} = null;
+     if (typeof processedStyle.fontWeight === 'number') {

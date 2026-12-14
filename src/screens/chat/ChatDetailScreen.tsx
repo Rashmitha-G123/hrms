@@ -19,8 +19,8 @@ import {
 import { fetchProfile } from '../../services/authService';
 import * as ImagePicker from 'expo-image-picker';
 
-const PRIMARY = '#3B82F6';
-const PRIMARY_LIGHT = '#EFF6FF';
+const PRIMARY = '#7C3AED';
+const PRIMARY_LIGHT = '#F3EEFF';
 
 type Message = {
   id: string;
@@ -150,7 +150,7 @@ function MessageBubble({ item, prevMine, onLongPress }: MessageBubbleProps) {
         ]}
       >
         {item.attachment && (
-          <TouchableOpacity 
+          <TouchableOpacity
             activeOpacity={0.8}
             onPress={async () => {
               if (item.attachment?.url) {
@@ -275,7 +275,7 @@ export default function ChatDetailScreen() {
     title: '',
     message: '',
     type: 'confirm',
-    onConfirm: () => {},
+    onConfirm: () => { },
   });
 
   const listRef = useRef<FlatList>(null);
@@ -315,9 +315,9 @@ export default function ChatDetailScreen() {
       } else if (res && res.success && res.conversation && Array.isArray(res.conversation.messages)) {
         list = res.conversation.messages;
       } else if (res && res.messages) {
-         list = res.messages; // fallback
+        list = res.messages; // fallback
       }
-      
+
       // Also fallback to fetchConversations if somehow fetchMessages is empty, though it shouldn't be
       if (list.length === 0) {
         const convRes = await fetchConversations();
@@ -328,7 +328,7 @@ export default function ChatDetailScreen() {
           }
         }
       }
-      
+
       setMessages(list.map(m => normalizeMessage(m, selfId)));
     } catch (err) {
       console.warn('Failed to load messages from API:', err);
@@ -390,7 +390,7 @@ export default function ChatDetailScreen() {
         title: 'Error',
         message: err.message || 'Failed to send message.',
         type: 'alert',
-        onConfirm: () => {}
+        onConfirm: () => { }
       });
       setMessages(prev => prev.filter(m => m.id !== tempId));
     }
@@ -413,7 +413,7 @@ export default function ChatDetailScreen() {
             title: 'Success',
             message: 'Conversation history cleared.',
             type: 'alert',
-            onConfirm: () => {}
+            onConfirm: () => { }
           });
         } catch (err: any) {
           setConfirmModal({
@@ -421,7 +421,7 @@ export default function ChatDetailScreen() {
             title: 'Error',
             message: err.message || 'Failed to clear conversation history.',
             type: 'alert',
-            onConfirm: () => {}
+            onConfirm: () => { }
           });
         }
       }
@@ -445,7 +445,7 @@ export default function ChatDetailScreen() {
           title: 'Error',
           message: 'Failed to add reaction.',
           type: 'alert',
-          onConfirm: () => {}
+          onConfirm: () => { }
         });
       }
     } catch (err: any) {
@@ -454,7 +454,7 @@ export default function ChatDetailScreen() {
         title: 'Error',
         message: err.message || 'Failed to add reaction.',
         type: 'alert',
-        onConfirm: () => {}
+        onConfirm: () => { }
       });
     }
   };
@@ -480,7 +480,7 @@ export default function ChatDetailScreen() {
             title: 'Success',
             message: 'Message deleted locally.',
             type: 'alert',
-            onConfirm: () => {}
+            onConfirm: () => { }
           });
         }
       }
@@ -504,7 +504,7 @@ export default function ChatDetailScreen() {
         title: 'Error',
         message: err.message || 'Failed to upload file.',
         type: 'alert',
-        onConfirm: () => {}
+        onConfirm: () => { }
       });
     } finally {
       setLoading(false);
@@ -533,7 +533,7 @@ export default function ChatDetailScreen() {
         const uri = asset.uri;
         const name = uri.substring(uri.lastIndexOf('/') + 1) || 'upload.jpg';
         const type = asset.mimeType || 'image/jpeg';
-        
+
         await performFileUpload({
           uri,
           name,
@@ -657,8 +657,8 @@ export default function ChatDetailScreen() {
             returnKeyType="default"
           />
         </View>
-        <TouchableOpacity 
-          style={[styles.sendBtn, !input.trim() && { backgroundColor: '#CBD5E1' }]} 
+        <TouchableOpacity
+          style={[styles.sendBtn, !input.trim() && { backgroundColor: '#CBD5E1' }]}
           onPress={send}
           disabled={!input.trim()}
         >
@@ -726,18 +726,18 @@ export default function ChatDetailScreen() {
 const ptop = Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52;
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F8FAFF' },
+  root: { flex: 1, backgroundColor: Colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 
   header: {
     flexDirection: 'row', alignItems: 'center',
     backgroundColor: '#fff',
     paddingTop: ptop, paddingHorizontal: 12, paddingBottom: 12,
-    borderBottomWidth: 1, borderBottomColor: '#F1F5F9',
+    borderBottomWidth: 1, borderBottomColor: '#ECEBF5',
     gap: 8, zIndex: 20,
     ...Shadow.sm,
   },
-  backBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F8FAFF', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3EEFF', alignItems: 'center', justifyContent: 'center' },
   headerAvatarWrap: { position: 'relative' },
   headerGroupBadge: { position: 'absolute', bottom: 0, right: -2, width: 16, height: 16, borderRadius: 8, backgroundColor: '#8B5CF6', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
   headerInfo: { flex: 1 },

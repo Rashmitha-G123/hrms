@@ -3,6 +3,8 @@ import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Platform, Status
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { ScreenHeader } from '../../design-system/components/Header';
 import { fetchProfile } from '../../services/authService';
 
@@ -10,6 +12,7 @@ type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function EmploymentScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -59,30 +62,30 @@ export default function EmploymentScreen() {
   }
 
   const details = profile?.employmentDetails || {};
-  
+
   // Format variables
   const employeeId = profile?.employeeId || details.employeeId || '-';
-  
+
   const rawJoinDate = details.dateOfJoining || details.joiningDate || profile?.dateOfJoining || '';
   const dateOfJoining = formatDateDisplay(rawJoinDate);
-  
+
   const department = details.department?.name || profile?.department || '-';
   const designation = details.designation?.name || profile?.designation || '-';
   const employmentType = details.employmentType || '-';
   const workLocation = details.workLocation || '-';
-  
+
   const manager = details.reportingManager && typeof details.reportingManager === 'object'
     ? details.reportingManager.name
     : details.reportingManager || '-';
-    
+
   const probationPeriod = details.probationPeriod || '-';
-  
+
   const confirmationDate = formatDateDisplay(details.confirmationDate || '');
-  
+
   const shift = details.shift && typeof details.shift === 'object'
     ? details.shift.name
     : details.shift || '-';
-    
+
   const weekOff = Array.isArray(details.weekOff)
     ? details.weekOff.join(', ')
     : details.weekOff || '-';
@@ -103,15 +106,12 @@ export default function EmploymentScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/profile'))}
+      />
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/profile')}
-          style={styles.backBtn}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color={Colors.gray900} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Employment Details</Text>
       </View>
 
@@ -144,26 +144,16 @@ export default function EmploymentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFBFD',
+    backgroundColor: Colors.background,
   },
   header: {
-    backgroundColor: Colors.white,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
     paddingHorizontal: Spacing[4],
-    paddingBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: '#E8EDF2',
-    ...Shadow.sm,
-  },
-  backBtn: {
-    marginRight: Spacing[3],
-    padding: 4,
+    paddingTop: 10,
+    paddingBottom: 6,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: Colors.gray900,
   },
   scroll: {

@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, StatusBar, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, StatusBar, ActivityIndicator, Image } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
-import { Card, Divider } from '../../design-system/components/Card';
-import { Avatar } from '../../design-system/components/Avatar';
-import { Badge } from '../../design-system/components/Badge';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { Card } from '../../design-system/components/Card';
 import { fetchProfile, logoutApi } from '../../services/authService';
 
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -112,91 +112,148 @@ export default function ProfileScreen() {
     ? allInfoRows.filter(r => !SUPERADMIN_HIDDEN_LABELS.includes(r.label))
     : allInfoRows;
 
+  const rawPhoto = profile?.employeePersonal?.profilePhoto || profile?.profilePhoto;
+  const photoUrl = rawPhoto
+    ? (String(rawPhoto).startsWith('http') ? rawPhoto : `https://workspace-api.genmindz.in/${String(rawPhoto).replace(/^\//, '')}`)
+    : undefined;
+  const workLocation = profile?.employmentDetails?.workLocation || profile?.location || '-';
+  const emailAddr = profile?.email || profile?.employeePersonal?.emailAddress || '-';
+
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-      <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.hero}>
-          <View style={styles.heroBg} />
-          <View style={styles.heroCircle1} />
-          <View style={styles.heroCircle2} />
-          <TouchableOpacity onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)')} style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={24} color={Colors.white} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.editBtn} onPress={() => router.push('/profile/personal')}>
-            <Ionicons name="create-outline" size={20} color={Colors.white} />
-            {/* <Text style={styles.editText}> Edit</Text> */}
-          </TouchableOpacity>
-          <View style={styles.avatarWrap}>
-            <Avatar name={name} initials={initials} size={90} />
-            <TouchableOpacity style={styles.cameraBtn}>
-              <Ionicons name="camera-outline" size={14} color={Colors.primary} />
-            </TouchableOpacity>
+      <AppTopHeader showBack={false} />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        {/* Hero Card matching Screenshot 13 */}
+        <View style={[styles.profileHeroCard, Shadow.sm]}>
+          <LinearGradient
+            colors={['#3B82F6', '#7C3AED']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.heroBanner}
+          >
+            <View style={styles.heroCircle1} />
+            <View style={styles.heroCircle2} />
+
+            <View style={styles.heroTopActions}>
+              <View style={styles.heroAvatarWrap}>
+                {photoUrl ? (
+                  <Image source={{ uri: photoUrl }} style={styles.heroAvatarImg} />
+                ) : (
+                  <View style={styles.heroAvatarFallback}>
+                    <Text style={styles.heroAvatarTxt}>{initials}</Text>
+                  </View>
+                )}
+                <TouchableOpacity style={styles.cameraBtn} onPress={() => router.push('/profile/personal')}>
+                  <Ionicons name="camera-outline" size={13} color="#7C3AED" />
+                </TouchableOpacity>
+              </View>
+
+              <View style={styles.heroInfoCol}>
+                <View style={styles.heroNameRow}>
+                  <Text style={styles.heroName} numberOfLines={1}>{name}</Text>
+                  <TouchableOpacity
+                    style={styles.editProfileBtn}
+                    onPress={() => router.push('/profile/personal')}
+                    activeOpacity={0.85}
+                  >
+                    <Ionicons name="create-outline" size={14} color="#7C3AED" />
+                    <Text style={styles.editProfileTxt}>Edit</Text>
+                  </TouchableOpacity>
+                </View>
+                {!isSuperAdmin && <Text style={styles.heroDesignation} numberOfLines={1}>{designation}</Text>}
+                <View style={styles.heroPillRow}>
+                  {employeeId ? (
+                    <View style={styles.empCodePill}>
+                      <Text style={styles.empCodeTxt}>{employeeId}</Text>
+                    </View>
+                  ) : null}
+                  <View style={styles.activePill}>
+                    <View style={styles.activeDot} />
+                    <Text style={styles.activePillTxt}>Active</Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </LinearGradient>
+
+          {/* 4-column summary tray matching Screenshot 13 */}
+          <View style={styles.summaryTray}>
+            <View style={styles.trayItem}>
+              <View style={[styles.trayIcon, { backgroundColor: '#EFF6FF' }]}>
+                <Ionicons name="business-outline" size={14} color="#3B82F6" />
+              </View>
+              <Text style={styles.trayLabel}>Department</Text>
+              <Text style={styles.trayVal} numberOfLines={1}>{isSuperAdmin ? 'Admin' : department}</Text>
+            </View>
+            <View style={styles.trayItem}>
+              <View style={[styles.trayIcon, { backgroundColor: '#F3EEFF' }]}>
+                <Ionicons name="location-outline" size={14} color="#7C3AED" />
+              </View>
+              <Text style={styles.trayLabel}>Location</Text>
+              <Text style={styles.trayVal} numberOfLines={1}>{workLocation}</Text>
+            </View>
+            <View style={styles.trayItem}>
+              <View style={[styles.trayIcon, { backgroundColor: '#ECFDF5' }]}>
+                <Ionicons name="calendar-outline" size={14} color="#10B981" />
+              </View>
+              <Text style={styles.trayLabel}>Joined</Text>
+              <Text style={styles.trayVal} numberOfLines={1}>{joinedDate || '-'}</Text>
+            </View>
           </View>
-          <Text style={styles.heroName}>{name}</Text>
-          {!isSuperAdmin && <Text style={styles.heroDesignation}>{designation}</Text>}
-          <View style={styles.heroBadges}>
-            {!isSuperAdmin && <Badge label={department} variant="danger" />}
-            <Badge label="Active" variant="success" dot />
-          </View>
-          <Text style={styles.heroId}>ID: {employeeId}</Text>
         </View>
 
-        {/* <View style={styles.statsRow}>
-          {[
-            { label: 'Tasks', value: '6', iconName: 'list-outline' as IoniconName, color: '#428DFF' },
-            { label: 'Leave Days', value: `${profile?.leaveBalance?.remaining?.annual || 0}`, iconName: 'calendar-outline' as IoniconName, color: '#10C185' },
-            { label: 'Attendance', value: '96%', iconName: 'checkmark-circle-outline' as IoniconName, color: '#FF2056', },
-          ].map(stat => (
-            <View key={stat.label} style={[styles.statBox, Shadow.sm]}>
-              <Ionicons name={stat.iconName} size={18} color={stat.color} />
-              <View style={styles.statTexts}>
-                <Text style={styles.statLabel} numberOfLines={1}>{stat.label}</Text>
-                <Text style={styles.statValue}>{stat.value}</Text>
-              </View>
-            </View>
-          ))}
-        </View> */}
-
         <Card style={styles.infoCard}>
-          <Text style={styles.sectionLabel}>Employee Information</Text>
-          {infoRows.map((row, i) => (
-            <View key={row.label}>
-              <View style={styles.infoRow}>
-                <View style={styles.infoIconBox}>
-                  <Ionicons name={row.iconName} size={16} color={Colors.primary} />
+          <Text style={styles.sectionHeading}>Personal & Work Info</Text>
+          <Text style={styles.sectionSub}>View your core workspace and contact details</Text>
+          {infoRows.map((row, i) => {
+            const tintPalette = [
+              { bg: '#EFF6FF', color: '#3B82F6' },
+              { bg: '#FFF1F2', color: '#E11D48' },
+              { bg: '#F3EEFF', color: '#7C3AED' },
+              { bg: '#ECFDF5', color: '#10B981' },
+              { bg: '#FFFBEB', color: '#D97706' },
+            ][i % 5];
+            return (
+              <View key={row.label} style={[styles.infoRow, i < infoRows.length - 1 && styles.infoRowBorder]}>
+                <View style={[styles.infoIconBox, { backgroundColor: tintPalette.bg }]}>
+                  <Ionicons name={row.iconName} size={15} color={tintPalette.color} />
                 </View>
-                <View style={styles.infoContent}>
-                  <Text style={styles.infoLabel}>{row.label}</Text>
-                  <Text style={styles.infoValue}>{row.value || 'N/A'}</Text>
+                <Text style={styles.infoLabel}>{row.label}</Text>
+                <View style={styles.infoPill}>
+                  <Text style={styles.infoValue} numberOfLines={1}>{row.value || '-'}</Text>
                 </View>
               </View>
-              {i < infoRows.length - 1 && <Divider />}
-            </View>
-          ))}
+            );
+          })}
         </Card>
 
         {!isSuperAdmin && (
           <Card style={styles.menuCard}>
-            <Text style={styles.sectionLabel}>Profile Settings</Text>
+            <Text style={styles.sectionHeading}>Profile Sections</Text>
+            <Text style={styles.sectionSub}>Manage your employment, bank and statutory details</Text>
             {MENU_ITEMS.map((item, i) => (
-              <TouchableOpacity key={item.label} style={styles.menuItem} onPress={() => router.push(item.route as any)} activeOpacity={0.7}>
-                <View style={styles.menuIconBox}>
-                  <Ionicons name={item.iconName} size={18} color={item.color} />
+              <TouchableOpacity
+                key={item.label}
+                style={[styles.menuItem, i < MENU_ITEMS.length - 1 && styles.infoRowBorder]}
+                onPress={() => router.push(item.route as any)}
+                activeOpacity={0.75}
+              >
+                <View style={[styles.menuIconBox, { backgroundColor: `${item.color}18` }]}>
+                  <Ionicons name={item.iconName} size={17} color={item.color} />
                 </View>
                 <Text style={styles.menuLabel}>{item.label}</Text>
-                <Ionicons name="chevron-forward" size={18} color={Colors.gray400} />
+                <Ionicons name="chevron-forward" size={17} color="#94A3B8" />
               </TouchableOpacity>
             ))}
           </Card>
         )}
 
-        <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
-          <Ionicons name="log-out-outline" size={20} color={Colors.danger} />
+        <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout} activeOpacity={0.85}>
+          <Ionicons name="log-out-outline" size={19} color="#EF4444" />
           <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>Genmindz HRMS v1.0.0</Text>
+        <Text style={styles.version}>Genmindz HRMS • {emailAddr}</Text>
         <View style={{ height: 100 }} />
       </ScrollView>
     </View>
@@ -204,38 +261,170 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fafafa', },
+  container: { flex: 1, backgroundColor: '#F7F7FC' },
   scroll: { flex: 1 },
-  hero: { backgroundColor: Colors.primary, paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56, paddingHorizontal: Spacing[4], paddingBottom: 40, alignItems: 'center', overflow: 'hidden' },
-  heroBg: { ...StyleSheet.absoluteFill, backgroundColor: Colors.primary },
-  heroCircle1: { position: 'absolute', width: 300, height: 300, borderRadius: 150, backgroundColor: 'rgba(255,255,255,0.10)', top: -100, right: -80 },
-  heroCircle2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255,255,255,0.07)', bottom: -60, left: -40 },
-  backBtn: { position: 'absolute', top: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 16 : 60, left: Spacing[4] },
-  editBtn: { position: 'absolute', top: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 16 : 60, right: Spacing[4], width: 40, height: 40, alignItems: 'center', borderRadius: 20, justifyContent: 'center', ...Shadow.sm, },
-  editText: { fontSize: Typography.fontSize.xs, color: Colors.white, fontWeight: '600' },
-  avatarWrap: { position: 'relative', marginBottom: 16 },
-  cameraBtn: { position: 'absolute', bottom: 0, right: 0, backgroundColor: Colors.white, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: Colors.primary },
-  heroName: { fontSize: Typography.fontSize['2xl'], fontWeight: '800', color: Colors.white, marginBottom: 4 },
-  heroDesignation: { fontSize: Typography.fontSize.sm, color: 'rgba(255,255,255,0.8)', marginBottom: 12 },
-  heroBadges: { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  heroId: { fontSize: Typography.fontSize.xs, color: 'rgba(255,255,255,0.5)' },
-  statsRow: { flexDirection: 'row', paddingHorizontal: Spacing[4], marginTop: -20, gap: 8, marginBottom: Spacing[4] },
-  statBox: { flex: 1, backgroundColor: Colors.white, borderRadius: Radius.md, paddingVertical: 8, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  statTexts: { flex: 1 },
-  statValue: { fontSize: 16, fontWeight: '800', color: Colors.gray900, marginTop: 1 },
-  statLabel: { fontSize: 10, color: '#45556C', fontWeight: '600' },
-  infoCard: { marginHorizontal: Spacing[4], marginBottom: Spacing[3] },
-  menuCard: { marginHorizontal: Spacing[4], marginBottom: Spacing[3] },
-  sectionLabel: { fontSize: Typography.fontSize.sm, fontWeight: '700', color: Colors.gray500, marginBottom: 16, textTransform: 'uppercase', letterSpacing: 0.5 },
-  infoRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
-  infoIconBox: { width: 40, height: 40, borderRadius: 12, backgroundColor: IconBox.bg, alignItems: 'center', justifyContent: 'center', marginRight: 12, ...IconBox.shadow as any },
-  infoContent: { flex: 1 },
-  infoLabel: { fontSize: Typography.fontSize.xs, color: Colors.gray400, marginBottom: 1 },
-  infoValue: { fontSize: Typography.fontSize.sm, color: Colors.gray800, fontWeight: '600' },
-  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
-  menuIconBox: { width: 40, height: 40, borderRadius: 12, backgroundColor: IconBox.bg, alignItems: 'center', justifyContent: 'center', marginRight: 12, ...IconBox.shadow as any },
-  menuLabel: { flex: 1, fontSize: Typography.fontSize.base, color: Colors.gray800, fontWeight: '500' },
-  logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: 200, alignSelf: 'center', marginHorizontal: Spacing[4], marginBottom: Spacing[3], backgroundColor: Colors.dangerLight, borderRadius: Radius.lg, paddingVertical: 14, gap: 8 },
-  logoutText: { fontSize: Typography.fontSize.base, fontWeight: '700', color: Colors.danger },
-  version: { textAlign: 'center', fontSize: Typography.fontSize.xs, color: Colors.gray400, marginBottom: Spacing[3] },
+  scrollContent: { paddingHorizontal: 16, paddingTop: 6 },
+
+  profileHeroCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    marginBottom: 14,
+  },
+  heroBanner: {
+    padding: 16,
+    overflow: 'hidden',
+  },
+  heroCircle1: { position: 'absolute', width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.12)', top: -80, right: -50 },
+  heroCircle2: { position: 'absolute', width: 130, height: 130, borderRadius: 65, backgroundColor: 'rgba(255,255,255,0.08)', bottom: -50, left: -30 },
+  heroTopActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  heroInfoCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  heroNameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  heroAvatarWrap: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+    backgroundColor: '#F3EEFF',
+    position: 'relative',
+  },
+  heroAvatarImg: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 31,
+  },
+  heroAvatarFallback: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 31,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroAvatarTxt: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#7C3AED',
+  },
+  cameraBtn: {
+    position: 'absolute',
+    bottom: -2,
+    right: -2,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: '#DDD6FE',
+  },
+  heroName: { flex: 1, minWidth: 0, fontSize: 18, fontWeight: '700', color: '#FFFFFF' },
+  heroDesignation: { fontSize: 12, color: 'rgba(255,255,255,0.88)', marginTop: 2 },
+  heroPillRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginTop: 8 },
+  empCodePill: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  empCodeTxt: { fontSize: 10, fontWeight: '700', color: '#FFFFFF' },
+  activePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(16,185,129,0.22)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  activeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#34D399' },
+  activePillTxt: { fontSize: 10, fontWeight: '700', color: '#ECFDF5' },
+  editProfileBtn: {
+    flexShrink: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
+  editProfileTxt: { fontSize: 11, fontWeight: '700', color: '#7C3AED' },
+
+  summaryTray: {
+    flexDirection: 'row',
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    backgroundColor: '#FFFFFF',
+  },
+  trayItem: { flex: 1, alignItems: 'center', paddingHorizontal: 4 },
+  trayIcon: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
+  trayLabel: { fontSize: 10, fontWeight: '500', color: '#64748B' },
+  trayVal: { fontSize: 11, fontWeight: '700', color: '#0F172A', marginTop: 1 },
+
+  infoCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    marginBottom: 14,
+  },
+  menuCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    marginBottom: 16,
+  },
+  sectionHeading: { fontSize: 15, fontWeight: '700', color: '#0F172A' },
+  sectionSub: { fontSize: 11, color: '#64748B', marginTop: 2, marginBottom: 12 },
+
+  infoRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, gap: 10 },
+  infoRowBorder: { borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
+  infoIconBox: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  infoLabel: { fontSize: 12, fontWeight: '500', color: '#64748B', flex: 0.85 },
+  infoPill: {
+    flex: 1.25,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderWidth: 1,
+    borderColor: '#F1F5F9',
+  },
+  infoValue: { fontSize: 12, color: '#0F172A', fontWeight: '600' },
+
+  menuItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
+  menuIconBox: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  menuLabel: { flex: 1, fontSize: 14, color: '#0F172A', fontWeight: '600' },
+
+  logoutBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    borderRadius: 14,
+    paddingVertical: 13,
+    gap: 8,
+    marginBottom: 12,
+  },
+  logoutText: { fontSize: 14, fontWeight: '700', color: '#EF4444' },
+  version: { textAlign: 'center', fontSize: 11, color: '#94A3B8', marginBottom: Spacing[3] },
 });

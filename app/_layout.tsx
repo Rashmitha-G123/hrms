@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { Text, TextInput, StyleSheet, Platform } from 'react-native';
 import { AuthProvider } from '../src/context/AuthContext';
+import { ensureLocationAndGpsEnabled } from '../src/services/locationService';
 import {
   useFonts,
-  Poppins_400Regular,
-  Poppins_500Medium,
-  Poppins_600SemiBold,
-  Poppins_700Bold,
-  Poppins_800ExtraBold,
-} from '@expo-google-fonts/poppins';
+  DMSans_400Regular,
+  DMSans_500Medium,
+  DMSans_600SemiBold,
+  DMSans_700Bold,
+  DMSans_800ExtraBold,
+  DMSans_900Black,
+} from '@expo-google-fonts/dm-sans';
 
 // ─── Icon font guard ──────────────────────────────────────────────────────────
 const ICON_FONT_FAMILIES = [
@@ -28,13 +30,14 @@ const isIconFont = (fontFamily: string): boolean => {
   );
 };
 
-const getPoppinsFontFamily = (fontWeight?: string | number): string => {
+const getDMSansFontFamily = (fontWeight?: string | number): string => {
   const fw = String(fontWeight ?? '400');
-  if (fw === 'bold' || fw === '700') return 'Poppins_700Bold';
-  if (fw === '800' || fw === '900') return 'Poppins_800ExtraBold';
-  if (fw === '600') return 'Poppins_600SemiBold';
-  if (fw === '500') return 'Poppins_500Medium';
-  return 'Poppins_400Regular';
+  if (fw === '900') return 'DMSans_900Black';
+  if (fw === '800') return 'DMSans_800ExtraBold';
+  if (fw === 'bold' || fw === '700') return 'DMSans_700Bold';
+  if (fw === '600') return 'DMSans_600SemiBold';
+  if (fw === '500') return 'DMSans_500Medium';
+  return 'DMSans_400Regular';
 };
 
 // ─── Web CSS injection (browser only) ────────────────────────────────────────
@@ -44,100 +47,81 @@ if (Platform.OS === 'web') {
     styleEl.type = 'text/css';
     styleEl.appendChild(
       document.createTextNode(`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900&display=swap');
         body, p, span, h1, h2, h3, h4, h5, h6,
         label, button, input, textarea, select,
         div[class*="css-"] {
-          font-family: 'Poppins', sans-serif;
+          font-family: 'DM Sans', sans-serif;
         }
       `)
     );
     document.head.appendChild(styleEl);
-    console.log('✅ Web: Poppins applied via CSS');
+    console.log('✅ Web: DM Sans applied via CSS');
   } catch (err) {
     console.error('Failed to inject Web font CSS:', err);
   }
 }
 
-// ─── Mobile font injection via defaultProps ───────────────────────────────────
-//
-// WHY NOT Text.render patching?
-// Expo Go's Fast Refresh re-initialises React Native internals on every reload,
-// silently breaking the render patch. The result: Poppins never applies after
-// the first hot reload, and there is no error shown.
-//
-// WHY defaultProps?
-// defaultProps are merged into every instance at render time, AFTER Fast
-// Refresh re-mounts components. They survive reloads reliably.
-//
-// HOW it works:
-// React Native's Text/TextInput merge `defaultProps.style` with the instance
-// style. We set a base style with fontFamily. If the component later sets its
-// own fontFamily (e.g. an icon library), that overrides defaultProps — so
-// icon fonts are naturally preserved without any extra guard needed.
+// ─── Mobile font injection (React 19 + RN 0.85 safe) ─────────────────────────
+// React 19 ignores FunctionComponent.defaultProps and RN 0.85 Text/TextInput
+// are function components (no .render). We expose a global resolver consumed by
+// patches/react-native+0.85.3.patch inside Text.js & TextInput.js, and keep
+// defaultProps as a fallback.
+
+const resolveMobileFontStyle = (flatStyle: any) => {
+  const existingFamily: string = flatStyle?.fontFamily ?? '';
+
+  if (existingFamily && isIconFont(existingFamily)) {
+    return null;
+  }
+
+  if (existingFamily && existingFamily.startsWith('DMSans_')) {
+    return flatStyle?.fontWeight != null ? { fontWeight: undefined } : null;
+  }
+
+  if (existingFamily && !existingFamily.toLowerCase().includes('system')) {
+    return null;
+  }
+
+  const fontFamily = getDMSansFontFamily(flatStyle?.fontWeight);
+  return { fontFamily, fontWeight: undefined };
+};
 
 if (Platform.OS !== 'web') {
-  // ── Text ──────────────────────────────────────────────────────────────────
-  const OriginalTextRender = (Text as any).render;
+  (globalThis as any).__HRMS_RESOLVE_FONT_STYLE__ = resolveMobileFontStyle;
 
-  // Fallback: use defaultProps if render patching isn't available
-  const applyMobileFont = () => {
-    try {
-      // Try render patch first (works on fresh launch)
-      const TargetText = Text as any;
-      if (TargetText?.render) {
-        const originalRender = TargetText.render;
-        TargetText.render = function (...args: any[]) {
-          const origin = originalRender.apply(this, args);
-          if (!origin?.props) return origin;
+  try {
+    (Text as any).defaultProps = (Text as any).defaultProps || {};
+    (Text as any).defaultProps.style = { fontFamily: 'DMSans_400Regular' };
 
-          const flatStyle = StyleSheet.flatten(origin.props.style) || {};
-          const existingFamily: string = flatStyle.fontFamily ?? '';
-
-          if (existingFamily && isIconFont(existingFamily)) return origin;
-          if (existingFamily && existingFamily.startsWith('Poppins_')) return origin;
-
-          const fontFamily = getPoppinsFontFamily(flatStyle.fontWeight);
-          return React.cloneElement(origin, {
-            style: [origin.props.style, { fontFamily }],
-          });
-        };
-      }
-    } catch (err) {
-      console.warn('Text render patch failed, falling back to defaultProps', err);
-    }
-
-    // defaultProps approach — survives Fast Refresh reloads in Expo Go
-    try {
-      (Text as any).defaultProps = (Text as any).defaultProps || {};
-      (Text as any).defaultProps.style = { fontFamily: 'Poppins_400Regular' };
-
-      (TextInput as any).defaultProps = (TextInput as any).defaultProps || {};
-      (TextInput as any).defaultProps.style = { fontFamily: 'Poppins_400Regular' };
-
-      console.log('✅ Mobile: Poppins set via defaultProps (Fast Refresh safe)');
-    } catch (err) {
-      console.error('Failed to set defaultProps font:', err);
-    }
-  };
-
-  applyMobileFont();
+    (TextInput as any).defaultProps = (TextInput as any).defaultProps || {};
+    (TextInput as any).defaultProps.style = { fontFamily: 'DMSans_400Regular' };
+  } catch (err) {
+    console.error('Failed to set defaultProps font:', err);
+  }
 }
 
 // ─── Root Layout ─────────────────────────────────────────────────────────────
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold,
-    Poppins_700Bold,
-    Poppins_800ExtraBold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_600SemiBold,
+    DMSans_700Bold,
+    DMSans_800ExtraBold,
+    DMSans_900Black,
   });
 
   if (loaded) {
-    console.log('🎉 Poppins fonts loaded successfully!');
+    console.log('🎉 DM Sans fonts loaded successfully!');
   }
+
+  useEffect(() => {
+    if (loaded || error) {
+      ensureLocationAndGpsEnabled({ promptSettingsOnDenied: false }).catch(() => {});
+    }
+  }, [loaded, error]);
 
   // Wait for fonts before rendering — prevents a flash of system font
   if (!loaded && !error) {

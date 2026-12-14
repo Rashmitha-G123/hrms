@@ -56,7 +56,9 @@ export const PERMISSIONS = {
   PROJECT_ASSIGN: 'project.assign',
   PROJECT_VALUE: 'project.value',
   PROJECT_DOCUMENTS: 'project.documents',
+  PROJECT_DETAILS: 'project.details',
   PROJECT_EXPORT: 'project.export',
+  DEPARTMENT_VIEW: 'department.view',
 
   // ── Tasks ──
   TASK_VIEW: 'task.view',
@@ -122,6 +124,11 @@ export const PERMISSIONS = {
   AMC_CREATE: 'amc.create',
   AMC_EDIT: 'amc.edit',
   AMC_DELETE: 'amc.delete',
+
+  // ── HR Config & Dashboard ──
+  SHIFT_VIEW: 'shift.view',
+  ROLE_MANAGE_CUSTOM: 'role.manage_custom',
+  DASHBOARD_VIEW: 'dashboard.view',
 } as const;
 
 export type PermissionKey = typeof PERMISSIONS[keyof typeof PERMISSIONS] | string;

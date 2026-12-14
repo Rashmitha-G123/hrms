@@ -7,6 +7,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { Card } from '../../design-system/components/Card';
 import {
   fetchActivityLogs,
@@ -22,6 +24,7 @@ const ACTIONS = [
 
 export default function ActivityLogsScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [search, setSearch] = useState('');
   const [activeAction, setActiveAction] = useState<'login' | 'check_in' | ''>('');
 
@@ -95,15 +98,15 @@ export default function ActivityLogsScreen() {
 
   return (
     <View style={st.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent={false} />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/settings'))}
+      />
 
       {/* Header */}
       <View style={st.header}>
-        <TouchableOpacity style={st.backBtn} onPress={() => router.canGoBack() ? router.back() : router.replace('/settings')} activeOpacity={0.7}>
-          <Ionicons name="arrow-back" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text style={st.headerTitle}>Activity Logs (Audit Trail)</Text>
-        <View style={{ width: 36 }} />
+        <Text style={st.headerTitle}>Activity Logs</Text>
       </View>
 
       {/* Filters Container */}
@@ -219,25 +222,22 @@ export default function ActivityLogsScreen() {
 }
 
 const st = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
+  container: { flex: 1, backgroundColor: Colors.background },
   header: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    backgroundColor: '#fff',
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 10 : 54,
-    paddingBottom: 14, paddingHorizontal: 16,
-    borderBottomWidth: 1, borderBottomColor: '#E5E7EB',
+    paddingTop: 10,
+    paddingBottom: 6,
+    paddingHorizontal: 16,
   },
-  backBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { fontSize: 16, fontWeight: '700', color: '#111827', letterSpacing: -0.3, flex: 1, textAlign: 'center' },
+  headerTitle: { fontSize: 22, fontWeight: '800', color: Colors.gray900, letterSpacing: -0.3 },
 
-  searchContainer: { backgroundColor: '#fff', padding: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB', ...Shadow.sm },
-  searchBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F9FAFB', borderRadius: 10, borderWidth: 1, borderColor: '#E4E4E7', paddingHorizontal: 12, height: 44, marginBottom: 12 },
-  searchInput: { flex: 1, fontSize: 14, color: '#111827', padding: 0 },
+  searchContainer: { backgroundColor: '#fff', marginHorizontal: 16, marginTop: 6, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: '#ECEBF5', ...Shadow.sm },
+  searchBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F8FAFC', borderRadius: 12, borderWidth: 1, borderColor: '#ECEBF5', paddingHorizontal: 12, height: 42, marginBottom: 10 },
+  searchInput: { flex: 1, fontSize: 14, color: Colors.gray900, padding: 0 },
   actionRow: { flexDirection: 'row', gap: 8 },
-  actionChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: '#E5E7EB', backgroundColor: '#fff' },
-  actionChipActive: { backgroundColor: '#111827', borderColor: '#111827' },
-  actionChipText: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
-  actionChipTextActive: { color: '#fff' },
+  actionChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: '#ECEBF5', backgroundColor: '#F8FAFC' },
+  actionChipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
+  actionChipText: { fontSize: 12, fontWeight: '600', color: Colors.gray600 },
+  actionChipTextActive: { color: '#fff', fontWeight: '700' },
 
   scroll: { flex: 1 },
   scrollContent: { padding: 16 },

@@ -7,6 +7,7 @@ import {
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
 import { useAuth } from '../../context/AuthContext';
 import {
   createLeadApi,
@@ -406,32 +407,23 @@ export default function AddLeadScreen() {
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => router.replace('/(tabs)/leads' as any)}
+      />
 
-      {/* Header matching standard HRMS screens */}
-      <View style={s.header}>
-        <View style={s.headerCircle} />
-        <View style={s.headerRow}>
-          <TouchableOpacity
-            onPress={() => router.replace('/(tabs)/leads' as any)}
-            style={s.backBtn}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="arrow-back" size={22} color={Colors.white} />
-          </TouchableOpacity>
-
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[s.badgeSmall, leadType === 'individual' && { backgroundColor: 'rgba(243,232,255,0.25)', borderColor: '#E9D5FF' }]}>
-              <Text style={s.badgeSmallTxt}>
-                {leadType === 'company' ? 'Corporate' : 'Individual'}
-              </Text>
-            </View>
+      <View style={s.titleHeader}>
+        <View style={s.titleHeaderRow}>
+          <Text style={s.headerTitle}>
+            {isEdit ? 'Edit Lead' : 'Create New Lead'}
+          </Text>
+          <View style={[s.badgeSmall, leadType === 'individual' && { backgroundColor: '#F3EEFF', borderColor: '#DDD6FE' }]}>
+            <Text style={s.badgeSmallTxt}>
+              {leadType === 'company' ? 'Corporate' : 'Individual'}
+            </Text>
           </View>
         </View>
-
-        <Text style={s.headerTitle}>
-          {isEdit ? 'Edit Lead' : 'Create New Lead'}
-        </Text>
         <Text style={s.headerSub}>
           {isEdit
             ? 'Update lead details, pipeline stage, and notes'
@@ -912,55 +904,41 @@ export default function AddLeadScreen() {
 const s = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.background,
   },
-  header: {
-    backgroundColor: Colors.primary,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
+  titleHeader: {
     paddingHorizontal: Spacing[4],
-    paddingBottom: Spacing[4],
-    overflow: 'hidden',
+    paddingTop: 10,
+    paddingBottom: 6,
   },
-  headerCircle: {
-    position: 'absolute',
-    width: 240,
-    height: 240,
-    borderRadius: 120,
-    backgroundColor: 'rgba(96,165,250,0.15)',
-    top: -60,
-    right: -40,
-  },
-  headerRow: {
+  titleHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: Spacing[2],
-  },
-  backBtn: {
-    padding: Spacing[1],
+    gap: 8,
   },
   headerTitle: {
-    fontSize: Typography.fontSize.xl,
+    fontSize: 22,
     fontWeight: '800',
-    color: Colors.white,
-    marginBottom: 4,
+    color: Colors.gray900,
+    marginBottom: 2,
   },
   headerSub: {
-    fontSize: Typography.fontSize.sm,
-    color: 'rgba(255,255,255,0.8)',
+    fontSize: 12.5,
+    color: Colors.gray500,
   },
   badgeSmall: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderRadius: Radius.full,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: '#EDE9FE',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.4)',
+    borderColor: '#DDD6FE',
   },
   badgeSmallTxt: {
     fontSize: 11,
     fontWeight: '700',
-    color: Colors.white,
+    color: '#7C3AED',
   },
   centerLoading: {
     flex: 1,
@@ -969,18 +947,19 @@ const s = StyleSheet.create({
   },
   scroll: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.background,
   },
   scrollContent: {
     padding: Spacing[4],
+    paddingBottom: 110,
   },
   leadTypeContainer: {
     marginBottom: 16,
     backgroundColor: Colors.white,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     padding: Spacing[3],
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   leadTypeHeaderRow: {

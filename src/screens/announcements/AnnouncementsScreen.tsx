@@ -6,6 +6,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { IconBox, Colors, Radius, Spacing, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { useRouter } from 'expo-router';
 import {
   fetchAnnouncements,
@@ -50,15 +52,14 @@ function StatCard({ icon, iconBg, iconColor, label, value, cardWidth }: {
   iconBg: string; iconColor: string; label: string; value: number | string; cardWidth: number;
 }) {
   return (
-    <View style={[st.statCard, { width: cardWidth }]}>
-      <View style={[st.statIconCircle, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon} size={20} color={iconColor} />
-      </View>
-      <View style={st.statContent}>
-        <Text style={st.statLabel}>{label}</Text>
-        <Text style={st.statValue}>{value}</Text>
-      </View>
-    </View>
+    <KpiStatCard
+      label={label}
+      value={value}
+      icon={icon}
+      color={iconColor}
+      bgColor={iconBg}
+      width={cardWidth}
+    />
   );
 }
 
@@ -171,9 +172,9 @@ function AnnouncementCard({ item, cardWidth, onDelete, onAcknowledge, onReact, c
           <ReactionButton emoji="🚀" count={rocketCount} isActive={hasRocketed} onPress={() => onReact(annId, 'rocket')} />
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[
-            st.ackBtnBase, 
+            st.ackBtnBase,
             isAcknowledged ? st.ackBtnDisabled : st.ackBtnActive
           ]}
           onPress={() => onAcknowledge(annId)}
@@ -546,24 +547,11 @@ export default function AnnouncementsScreen() {
 
   return (
     <View style={st.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent={false} />
-
-      {/* Header */}
-      <View style={st.header}>
-        <TouchableOpacity style={st.backBtn} onPress={() => router.canGoBack() ? router.back() : router.replace('/(tabs)')} activeOpacity={0.7}>
-          <Ionicons name="arrow-back" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text style={st.headerTitle}>Announcements</Text>
-        {!isSuperAdmin && (
-          <TouchableOpacity style={st.addHeaderBtn} onPress={() => setShowAddModal(true)} activeOpacity={0.7}>
-            <Ionicons name="add" size={20} color="#111827" />
-          </TouchableOpacity>
-        )}
-      </View>
+      <AppTopHeader showBack={false} />
 
       {loading ? (
         <View style={st.centered}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color="#7C3AED" />
           <Text style={st.loadingText}>Fetching announcements...</Text>
         </View>
       ) : (
@@ -580,25 +568,25 @@ export default function AnnouncementsScreen() {
             ))}
           </View>
 
-          {/* Search & Filters */}
+          {/* Search, Category Filters & Add Announcement CTA (Screenshot 9) */}
           <View style={st.searchContainer}>
             <View style={st.searchBox}>
-              <Ionicons name="search-outline" size={16} color="#6B7280" style={{ marginRight: 8 }} />
+              <Ionicons name="search-outline" size={16} color="#64748B" style={{ marginRight: 8 }} />
               <TextInput
                 style={st.searchInput}
                 placeholder="Search announcements..."
-                placeholderTextColor="#A4A4AD"
+                placeholderTextColor="#94A3B8"
                 value={search}
                 onChangeText={setSearch}
               />
               {search.length > 0 && (
                 <TouchableOpacity onPress={() => setSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <Ionicons name="close-circle" size={16} color="#9CA3AF" />
+                  <Ionicons name="close-circle" size={16} color="#94A3B8" />
                 </TouchableOpacity>
               )}
             </View>
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.filterRow}>
+            <View style={st.filterWrap}>
               {FILTERS.map(f => (
                 <TouchableOpacity
                   key={f}
@@ -609,7 +597,14 @@ export default function AnnouncementsScreen() {
                   <Text style={[st.filterChipText, activeFilter === f && st.filterChipTextActive]}>{f}</Text>
                 </TouchableOpacity>
               ))}
-            </ScrollView>
+            </View>
+
+            {!isSuperAdmin && (
+              <TouchableOpacity style={st.addAnnBtn} onPress={() => setShowAddModal(true)} activeOpacity={0.85}>
+                <Ionicons name="add" size={17} color="#FFFFFF" />
+                <Text style={st.addAnnBtnTxt}>Add Announcement</Text>
+              </TouchableOpacity>
+            )}
           </View>
 
           {/* Announcement Cards */}
@@ -734,32 +729,35 @@ export default function AnnouncementsScreen() {
 }
 
 const st = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F9FAFB' },
-  header: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 10 : 54, paddingBottom: 14, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: '#E5E7EB' },
-  backBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  addHeaderBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { flex: 1, fontSize: 17, fontWeight: '700', color: '#111827', letterSpacing: -0.3 },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
+  header: { flexDirection: 'row', alignItems: 'center' },
+  backBtn: { width: 36, height: 36 },
+  addHeaderBtn: { width: 36, height: 36 },
+  headerTitle: { flex: 1, fontSize: 17 },
   scroll: { flex: 1 },
-  scrollContent: { paddingTop: 18 },
+  scrollContent: { paddingTop: 6 },
 
-  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 16 },
-  statCard: { backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#E5E7EB', padding: 12, flexDirection: 'row', alignItems: 'center', ...(Platform.OS === 'web' ? { boxShadow: '0px 2px 8px rgba(0,0,0,0.06)' } : { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 8, elevation: 2 }) },
-  statIconCircle: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 12, ...IconBox.shadow as any },
+  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 14 },
+  statCard: { backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#ECEBF5', padding: 12, flexDirection: 'row', alignItems: 'center', ...Shadow.sm },
+  statIconCircle: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 11 },
   statContent: { flex: 1 },
-  statLabel: { fontSize: 10, fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', marginBottom: 2 },
-  statValue: { fontSize: 24, fontWeight: '800', color: '#111827' },
+  statLabel: { fontSize: 9, fontWeight: '600', color: '#64748B', textTransform: 'uppercase', marginBottom: 2 },
+  statValue: { fontSize: 20, fontWeight: '700', color: '#0F172A' },
 
-  searchContainer: { backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: '#E5E7EB', padding: 12, marginBottom: 16, ...(Platform.OS === 'web' ? { boxShadow: '0px 2px 8px rgba(0,0,0,0.05)' } : { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 8, elevation: 1 }) },
-  searchBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F9FAFB', borderRadius: 10, borderWidth: 1, borderColor: '#E4E4E7', paddingHorizontal: 12, height: 44, marginBottom: 10 },
-  searchInput: { flex: 1, fontSize: 14, color: '#111827', padding: 0 },
+  searchContainer: { backgroundColor: '#FFFFFF', borderRadius: 18, borderWidth: 1, borderColor: '#ECEBF5', padding: 14, marginBottom: 16, gap: 10, ...Shadow.sm },
+  searchBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F8FAFC', borderRadius: 12, borderWidth: 1, borderColor: '#E2E8F0', paddingHorizontal: 12, height: 44 },
+  searchInput: { flex: 1, fontSize: 13, color: '#0F172A', padding: 0 },
   filterRow: { gap: 8, paddingBottom: 2 },
-  filterChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: '#E5E7EB', backgroundColor: '#fff' },
-  filterChipActive: { backgroundColor: '#111827', borderColor: '#111827' },
-  filterChipText: { fontSize: 12, fontWeight: '600', color: '#6B7280' },
-  filterChipTextActive: { color: '#fff' },
+  filterWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  filterChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' },
+  filterChipActive: { backgroundColor: '#7C3AED', borderColor: '#7C3AED' },
+  filterChipText: { fontSize: 12, fontWeight: '600', color: '#64748B' },
+  filterChipTextActive: { color: '#FFFFFF' },
+  addAnnBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#7C3AED', height: 42, borderRadius: 12 },
+  addAnnBtnTxt: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
 
   cardsGrid: { flexDirection: 'row', flexWrap: 'wrap' },
-  annCard: { backgroundColor: '#fff', borderRadius: 20, borderWidth: 1, borderColor: '#E5E7EB', borderTopWidth: 4, padding: 14 },
+  annCard: { backgroundColor: '#FFFFFF', borderRadius: 18, borderWidth: 1, borderColor: '#ECEBF5', borderTopWidth: 4, padding: 14, ...Shadow.sm },
   annCardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 },
   annBadgeRow: { flexDirection: 'row', gap: 5, flexWrap: 'wrap', flex: 1 },
   badge: { paddingHorizontal: 7, paddingVertical: 3, borderRadius: 999 },

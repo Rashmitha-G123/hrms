@@ -18,8 +18,9 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { useAuth } from '../../context/AuthContext';
 import {
   ClientCompany,
@@ -60,7 +61,7 @@ const QUOTATION_STATUSES = ['Draft', 'Sent', 'Accepted', 'Declined', 'Expired', 
 export default function CompanyDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { hasPermission, hasAnyPermission } = useAuth();
+  const { user, hasPermission, hasAnyPermission } = useAuth();
 
   const canEditCompany = hasPermission('company.edit');
   const canEditProject = hasPermission('project.edit');
@@ -328,47 +329,32 @@ export default function CompanyDetailScreen() {
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => router.replace('/(tabs)/companies' as any)}
+      />
 
-      {/* Header matching Expenses & Attendance modules */}
-      <LinearGradient
-        colors={['#2b7eff', '#2b7eff']}
-        style={s.header}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
-        <View style={s.blob} />
-        <View style={s.headerTop}>
+      <View style={s.pageTitleHeader}>
+        <Text style={s.headerTitle} numberOfLines={1}>
+          Company Details
+        </Text>
+        {canEditCompany && company && (
           <TouchableOpacity
-            onPress={() => router.replace('/(tabs)/companies' as any)}
-            style={s.backBtn}
-            activeOpacity={0.8}
+            style={s.headerAddBtn}
+            onPress={() =>
+              router.push({
+                pathname: '/(tabs)/companies-form',
+                params: { id: company._id, companyData: JSON.stringify(company) },
+              } as any)
+            }
+            activeOpacity={0.85}
           >
-            <Ionicons name="arrow-back" size={20} color={Colors.white} />
+            <Ionicons name="pencil-outline" size={14} color={Colors.primary} />
+            <Text style={s.headerAddBtnTxt}>Edit</Text>
           </TouchableOpacity>
-          <Text style={s.headerTitle} numberOfLines={1}>
-            Company Details
-          </Text>
-          {canEditCompany && company ? (
-            <TouchableOpacity
-              style={s.headerAddBtn}
-              onPress={() =>
-                router.push({
-                  pathname: '/(tabs)/companies-form',
-                  params: { id: company._id, companyData: JSON.stringify(company) },
-                } as any)
-              }
-              activeOpacity={0.85}
-            >
-              <Ionicons name="pencil-outline" size={14} color={Colors.white} />
-              <Text style={s.headerAddBtnTxt}>Edit</Text>
-            </TouchableOpacity>
-          ) : (
-            <View style={{ width: 34 }} />
-          )}
-        </View>
-        <View style={s.curve} />
-      </LinearGradient>
+        )}
+      </View>
 
       {loading ? (
         <View style={s.centered}>
@@ -505,19 +491,15 @@ export default function CompanyDetailScreen() {
                 bgColor: '#FFF5E6',
               },
             ].map((item, i) => (
-              <View key={i} style={[s.statCard, { width: CARD_W }, Shadow.sm]}>
-                <View style={[s.statIconBox, { backgroundColor: item.bgColor }]}>
-                  <Ionicons name={item.icon as any} size={20} color={item.color} />
-                </View>
-                <View style={s.statContent}>
-                  <Text style={s.statLabel} numberOfLines={1}>
-                    {item.label}
-                  </Text>
-                  <Text style={s.statValue} numberOfLines={1}>
-                    {item.value}
-                  </Text>
-                </View>
-              </View>
+              <KpiStatCard
+                key={i}
+                label={item.label}
+                value={item.value}
+                icon={item.icon as any}
+                color={item.color}
+                bgColor={item.bgColor}
+                width={CARD_W}
+              />
             ))}
           </View>
 
@@ -646,33 +628,33 @@ export default function CompanyDetailScreen() {
               {(company?.contactPersonName ||
                 company?.contactPersonEmail ||
                 company?.contactPersonPhone) && (
-                <View style={[s.sectionCard, Shadow.sm]}>
-                  <View style={[s.cardHeaderRow, { marginBottom: 10 }]}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                      <View style={[s.miniIconBox, { backgroundColor: '#E6FAEE' }]}>
-                        <Ionicons name="person-outline" size={16} color="#059669" />
-                      </View>
-                      <Text style={s.cardHeading}>Primary Contact Person</Text>
-                    </View>
-                  </View>
-                  {[
-                    { icon: 'person-circle-outline', label: 'Name', val: company?.contactPersonName },
-                    { icon: 'ribbon-outline', label: 'Designation', val: company?.designation },
-                    { icon: 'mail-outline', label: 'Email', val: company?.contactPersonEmail },
-                    { icon: 'call-outline', label: 'Phone', val: company?.contactPersonPhone },
-                  ]
-                    .filter((r) => !!r.val)
-                    .map((row) => (
-                      <View key={row.label} style={s.infoRow}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                          <Ionicons name={row.icon as any} size={14} color={Colors.gray400} />
-                          <Text style={s.infoLabel}>{row.label}</Text>
+                  <View style={[s.sectionCard, Shadow.sm]}>
+                    <View style={[s.cardHeaderRow, { marginBottom: 10 }]}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <View style={[s.miniIconBox, { backgroundColor: '#E6FAEE' }]}>
+                          <Ionicons name="person-outline" size={16} color="#059669" />
                         </View>
-                        <Text style={s.infoVal}>{row.val}</Text>
+                        <Text style={s.cardHeading}>Primary Contact Person</Text>
                       </View>
-                    ))}
-                </View>
-              )}
+                    </View>
+                    {[
+                      { icon: 'person-circle-outline', label: 'Name', val: company?.contactPersonName },
+                      { icon: 'ribbon-outline', label: 'Designation', val: company?.designation },
+                      { icon: 'mail-outline', label: 'Email', val: company?.contactPersonEmail },
+                      { icon: 'call-outline', label: 'Phone', val: company?.contactPersonPhone },
+                    ]
+                      .filter((r) => !!r.val)
+                      .map((row) => (
+                        <View key={row.label} style={s.infoRow}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                            <Ionicons name={row.icon as any} size={14} color={Colors.gray400} />
+                            <Text style={s.infoLabel}>{row.label}</Text>
+                          </View>
+                          <Text style={s.infoVal}>{row.val}</Text>
+                        </View>
+                      ))}
+                  </View>
+                )}
             </>
           )}
 
@@ -1225,95 +1207,64 @@ export default function CompanyDetailScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
-  header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52,
-    paddingHorizontal: Spacing[4],
-    paddingBottom: 46,
-    overflow: 'hidden',
-  },
-  blob: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    top: -70,
-    right: -40,
-  },
-  headerTop: {
+  root: { flex: 1, backgroundColor: Colors.background },
+  pageTitleHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-  },
-  backBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: Spacing[4],
+    paddingTop: 10,
+    paddingBottom: 6,
   },
   headerTitle: {
-    fontSize: Typography.fontSize.lg,
+    fontSize: 22,
     fontWeight: '800',
-    color: Colors.white,
-    letterSpacing: -0.2,
+    color: Colors.gray900,
+    letterSpacing: -0.3,
     flex: 1,
-    textAlign: 'center',
-    marginHorizontal: 8,
+    marginRight: 8,
   },
   headerAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    gap: 5,
+    backgroundColor: '#F3EEFF',
+    paddingVertical: 7,
+    paddingHorizontal: 14,
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
+    borderColor: '#DDD6FE',
   },
   headerAddBtnTxt: {
     fontSize: Typography.fontSize.xs,
     fontWeight: '700',
-    color: Colors.white,
-  },
-  curve: {
-    position: 'absolute',
-    bottom: -1,
-    left: 0,
-    right: 0,
-    height: 36,
-    backgroundColor: '#F3F4F6',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    color: Colors.primary,
   },
 
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   loadingTxt: { marginTop: 10, fontSize: Typography.fontSize.sm, color: Colors.gray500 },
-  scroll: { flex: 1, marginTop: -24 },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 12 },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: 16, paddingTop: 10 },
 
   heroCard: {
     backgroundColor: Colors.white,
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 14,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   heroTopRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   heroLogo: {
     width: 54,
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#EAF2FF',
+    backgroundColor: '#F3EEFF',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: '#DBEAFE',
+    borderColor: '#DDD6FE',
   },
   heroInitials: { fontSize: 18, fontWeight: '800', color: Colors.primary },
   badgeLine: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 },
@@ -1326,9 +1277,9 @@ const s = StyleSheet.create({
   },
   codeBadgeTxt: { fontSize: 10, fontWeight: '800', color: Colors.gray600 },
   typeBadge: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#F3EEFF',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#DDD6FE',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: Radius.full,
@@ -1345,7 +1296,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   statIconBox: {
     width: 42,
@@ -1357,8 +1308,8 @@ const s = StyleSheet.create({
     ...IconBox.shadow as any,
   },
   statContent: { flex: 1 },
-  statLabel: { fontSize: 10, fontWeight: '600', color: '#45556C', marginBottom: 3 },
-  statValue: { fontSize: 16, fontWeight: '700', color: '#163E57', letterSpacing: -0.3 },
+  statLabel: { fontSize: 10, fontWeight: '600', color: Colors.gray500, marginBottom: 3 },
+  statValue: { fontSize: 16, fontWeight: '800', color: Colors.gray900, letterSpacing: -0.3 },
 
   adminTabRow: {
     flexDirection: 'row',
@@ -1367,7 +1318,7 @@ const s = StyleSheet.create({
     padding: 4,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   adminTabBtn: {

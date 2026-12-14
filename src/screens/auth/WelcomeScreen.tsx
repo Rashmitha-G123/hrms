@@ -16,28 +16,28 @@ const shadow = (color: string, y: number, radius: number, opacity: number, eleva
     : { shadowColor: `rgb(${color})`, shadowOffset: { width: 0, height: y }, shadowOpacity: opacity, shadowRadius: radius, elevation };
 
 const S = {
-  sm: shadow('77,168,218', 2,  6,  0.08, 2),
-  md: shadow('77,168,218', 4,  14, 0.14, 5),
-  lg: shadow('46,134,181', 8,  24, 0.18, 10),
+  sm: shadow('77,168,218', 2, 6, 0.08, 2),
+  md: shadow('77,168,218', 4, 14, 0.14, 5),
+  lg: shadow('46,134,181', 8, 24, 0.18, 10),
 };
 
 const FEATURES: { icon: IoniconName; title: string; desc: string; grad: [string, string] }[] = [
-  { icon: 'calendar-outline',   title: 'Attendance & Leaves', desc: 'Track attendance and manage leave requests', grad: ['#56CCF2', '#4DA8DA'] },
-  { icon: 'chatbubble-outline', title: 'Team Collaboration',  desc: 'Connect and communicate with your team',    grad: ['#F9A8D4', '#EC4899'] },
-  { icon: 'briefcase-outline',  title: 'Projects & Tasks',    desc: 'Organize work and track deadlines',         grad: ['#6EE7B7', '#34D399'] },
-  { icon: 'wallet-outline',     title: 'Payroll & Expenses',  desc: 'Access payslips and expense claims',        grad: ['#FCD34D', '#FBBF24'] },
+  { icon: 'calendar-outline', title: 'Attendance & Leaves', desc: 'Track attendance and manage leave requests', grad: ['#56CCF2', '#4DA8DA'] },
+  { icon: 'chatbubble-outline', title: 'Team Collaboration', desc: 'Connect and communicate with your team', grad: ['#F9A8D4', '#EC4899'] },
+  { icon: 'briefcase-outline', title: 'Projects & Tasks', desc: 'Organize work and track deadlines', grad: ['#6EE7B7', '#34D399'] },
+  { icon: 'wallet-outline', title: 'Payroll & Expenses', desc: 'Access payslips and expense claims', grad: ['#FCD34D', '#FBBF24'] },
 ];
 
 function FeatureCard({ item, index, cardWidth, isSmall }: { item: typeof FEATURES[0]; index: number; cardWidth: number; isSmall: boolean }) {
-  const anim  = useRef(new Animated.Value(0)).current;
+  const anim = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
     Animated.timing(anim, { toValue: 1, duration: 500, delay: 300 + index * 100, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [index]);
 
-  const onPressIn  = () => Animated.spring(scale, { toValue: 0.96, useNativeDriver: Platform.OS !== 'web' }).start();
-  const onPressOut = () => Animated.spring(scale, { toValue: 1,    useNativeDriver: Platform.OS !== 'web' }).start();
+  const onPressIn = () => Animated.spring(scale, { toValue: 0.96, useNativeDriver: Platform.OS !== 'web' }).start();
+  const onPressOut = () => Animated.spring(scale, { toValue: 1, useNativeDriver: Platform.OS !== 'web' }).start();
 
   return (
     <Animated.View style={[styles.card, { width: cardWidth }, {
@@ -59,16 +59,16 @@ function FeatureCard({ item, index, cardWidth, isSmall }: { item: typeof FEATURE
 }
 
 export default function WelcomeScreen() {
-  const router   = useRouter();
+  const router = useRouter();
   const { width, height } = useWindowDimensions();
   const heroAnim = useRef(new Animated.Value(0)).current;
   const btnScale = useRef(new Animated.Value(1)).current;
 
-  const isSmall   = width < 360;
-  const isMedium  = width >= 360 && width < 400;
-  const heroH     = height * (isSmall ? 0.38 : 0.42);
+  const isSmall = width < 360;
+  const isMedium = width >= 360 && width < 400;
+  const heroH = height * (isSmall ? 0.38 : 0.42);
   const cardWidth = (width - (isSmall ? 44 : 52)) / 2;
-  const hPad      = isSmall ? 14 : 20;
+  const hPad = isSmall ? 14 : 20;
   const heroTitle = isSmall ? 22 : isMedium ? 25 : 28;
   const sectionFs = isSmall ? 18 : 22;
 
@@ -76,14 +76,14 @@ export default function WelcomeScreen() {
     Animated.timing(heroAnim, { toValue: 1, duration: 700, useNativeDriver: Platform.OS !== 'web' }).start();
   }, []);
 
-  const onBtnIn  = () => Animated.spring(btnScale, { toValue: 0.97, useNativeDriver: Platform.OS !== 'web' }).start();
-  const onBtnOut = () => Animated.spring(btnScale, { toValue: 1,    useNativeDriver: Platform.OS !== 'web' }).start();
+  const onBtnIn = () => Animated.spring(btnScale, { toValue: 0.97, useNativeDriver: Platform.OS !== 'web' }).start();
+  const onBtnOut = () => Animated.spring(btnScale, { toValue: 1, useNativeDriver: Platform.OS !== 'web' }).start();
 
   return (
     <View style={styles.root}>
       <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
 
-      <LinearGradient colors={['#2b7eff', '#2b7eff']} style={[styles.hero, { height: heroH }]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
+      <LinearGradient colors={['#3B82F6', '#7C3AED']} style={[styles.hero, { height: heroH }]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
         <View style={styles.blob1} />
         <View style={styles.blob2} />
 
@@ -119,7 +119,7 @@ export default function WelcomeScreen() {
           <Text style={[styles.ctaTitle, isSmall && { fontSize: 14 }]}>{'Ready to get started?'}</Text>
           <Animated.View style={{ transform: [{ scale: btnScale }] }}>
             <TouchableOpacity activeOpacity={1} onPressIn={onBtnIn} onPressOut={onBtnOut} onPress={() => router.push('/auth/login' as any)}>
-              <LinearGradient colors={['#2b7eff', '#2b7eff']} style={[styles.ctaBtn, S.md]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
+              <LinearGradient colors={['#7C3AED', '#6D28D9']} style={[styles.ctaBtn, S.md]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}>
                 <Text style={[styles.ctaBtnText, isSmall && { fontSize: 13 }]}>{'Continue to Dashboard'}</Text>
                 <Ionicons name="arrow-forward" size={18} color="#fff" />
               </LinearGradient>
@@ -134,17 +134,17 @@ export default function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
 
-  hero:  { overflow: 'hidden' },
+  hero: { overflow: 'hidden' },
   blob1: { position: 'absolute', width: 320, height: 320, borderRadius: 160, backgroundColor: 'rgba(255,255,255,0.10)', top: -100, right: -80 },
-  blob2: { position: 'absolute', width: 180, height: 180, borderRadius: 90,  backgroundColor: 'rgba(255,255,255,0.07)', bottom: 20, left: -50 },
+  blob2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255,255,255,0.07)', bottom: 20, left: -50 },
 
   heroContent: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 },
 
-  badge:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 999, paddingVertical: 5, paddingHorizontal: 14, marginBottom: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 999, paddingVertical: 5, paddingHorizontal: 14, marginBottom: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
   badgeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#34D399' },
-  badgeText:{ fontSize: 11, fontWeight: '600', color: '#fff', letterSpacing: 0.4 },
+  badgeText: { fontSize: 11, fontWeight: '600', color: '#fff', letterSpacing: 0.4 },
 
   glassCard: {
     width: 170, height: 60, borderRadius: 12,
@@ -154,28 +154,28 @@ const styles = StyleSheet.create({
   },
   logo: { width: '100%', height: '100%' },
 
-  heroTitle:    { fontWeight: '700', color: '#fff', textAlign: 'center', letterSpacing: -0.5, marginBottom: 6 },
+  heroTitle: { fontWeight: '700', color: '#fff', textAlign: 'center', letterSpacing: -0.5, marginBottom: 6 },
   heroSubtitle: { fontSize: 14, fontWeight: '500', color: 'rgba(255,255,255,0.85)', textAlign: 'center', marginBottom: 8 },
 
-  curve: { position: 'absolute', bottom: -1, left: 0, right: 0, height: 36, backgroundColor: '#F3F4F6', borderTopLeftRadius: 32, borderTopRightRadius: 32 },
+  curve: { position: 'absolute', bottom: -1, left: 0, right: 0, height: 36, backgroundColor: '#F7F7FC', borderTopLeftRadius: 32, borderTopRightRadius: 32 },
 
-  sheet:        { flex: 1, marginTop: -32 },
-  sheetContent: { paddingTop: 28, paddingBottom: 40, backgroundColor: '#F3F4F6' },
+  sheet: { flex: 1, marginTop: -32 },
+  sheetContent: { paddingTop: 28, paddingBottom: 40, backgroundColor: '#F7F7FC' },
 
   sectionTitle: { fontWeight: '700', color: '#163E57', marginBottom: 4, letterSpacing: -0.3 },
-  sectionSub:   { fontSize: 13, color: '#5590B5', marginBottom: 20 },
+  sectionSub: { fontSize: 13, color: '#5590B5', marginBottom: 20 },
 
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 24 },
 
-  card:      { backgroundColor: '#fff', borderRadius: 20, ...S.md },
+  card: { backgroundColor: '#fff', borderRadius: 20, ...S.md },
   cardInner: { padding: 16, gap: 10 },
-  iconGrad:  { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  iconGrad: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   cardTitle: { fontSize: 15, fontWeight: '600', color: '#163E57', lineHeight: 20 },
-  cardDesc:  { fontSize: 12, color: '#5590B5', lineHeight: 17 },
+  cardDesc: { fontSize: 12, color: '#5590B5', lineHeight: 17 },
 
-  ctaCard:    { backgroundColor: '#fff', borderRadius: 20, padding: 20, gap: 14, marginBottom: 20 },
-  ctaTitle:   { fontSize: 16, fontWeight: '600', color: '#163E57', textAlign: 'center' },
-  ctaBtn:     { height: 52, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  ctaCard: { backgroundColor: '#fff', borderRadius: 20, padding: 20, gap: 14, marginBottom: 20 },
+  ctaTitle: { fontSize: 16, fontWeight: '600', color: '#163E57', textAlign: 'center' },
+  ctaBtn: { height: 52, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   ctaBtnText: { fontSize: 15, fontWeight: '600', color: '#fff', letterSpacing: 0.2 },
 
   footer: { fontSize: 12, color: '#94A3B8', textAlign: 'center' },

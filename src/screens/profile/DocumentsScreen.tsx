@@ -3,12 +3,15 @@ import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Platform, Status
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { fetchProfile } from '../../services/authService';
 
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export default function DocumentsScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -121,15 +124,12 @@ export default function DocumentsScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/profile'))}
+      />
       <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/profile')}
-          style={styles.backBtn}
-          activeOpacity={0.7}
-        >
-          <Ionicons name="arrow-back" size={22} color={Colors.gray900} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Documents Vault</Text>
       </View>
 
@@ -146,9 +146,9 @@ export default function DocumentsScreen() {
                 <View style={styles.cardHeader}>
                   <View style={[
                     styles.iconContainer,
-                    { backgroundColor: isUploaded ? '#ECF3FF' : 'rgba(142, 142, 147, 0.08)' }
+                    { backgroundColor: isUploaded ? '#F3EEFF' : 'rgba(142, 142, 147, 0.08)' }
                   ]}>
-                    <Ionicons name={doc.icon as any} size={18} color={isUploaded ? '#2B7EFF' : '#8E8E93'} />
+                    <Ionicons name={doc.icon as any} size={18} color={isUploaded ? Colors.primary : '#8E8E93'} />
                   </View>
 
                   <View style={styles.docInfo}>
@@ -190,26 +190,16 @@ export default function DocumentsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFBFD',
+    backgroundColor: Colors.background,
   },
   header: {
-    backgroundColor: Colors.white,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
     paddingHorizontal: Spacing[4],
-    paddingBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: '#E8EDF2',
-    ...Shadow.sm,
-  },
-  backBtn: {
-    marginRight: Spacing[3],
-    padding: 4,
+    paddingTop: 10,
+    paddingBottom: 6,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
     color: Colors.gray900,
   },
   scroll: {

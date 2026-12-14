@@ -7,6 +7,8 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { ProgressBar } from '../../design-system/components/Card';
 import { Badge, statusToVariant } from '../../design-system/components/Badge';
 import {
@@ -507,25 +509,28 @@ const tr = StyleSheet.create({
 
 // ── Dropdown ────────────────────────────────────────────────
 function Dropdown({
-  value, options, open, onToggle, onSelect, alignRight,
+  value, displayLabel, icon, options, open, onToggle, onSelect, alignRight,
 }: {
-  value: string; options: string[]; open: boolean;
+  value: string; displayLabel?: string; icon?: IoniconName; options: string[]; open: boolean;
   onToggle: () => void; onSelect: (o: string) => void; alignRight?: boolean;
 }) {
   return (
-    <View style={dd.wrapper}>
+    <View style={[dd.wrapper, open && { zIndex: 50 }]}>
       <TouchableOpacity style={dd.btn} onPress={onToggle} activeOpacity={0.75}>
-        <Text style={dd.btnText} numberOfLines={1}>{value}</Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={12} color="#A4A4AD" />
+        {icon && <Ionicons name={icon} size={13} color={Colors.gray500} />}
+        <Text style={dd.btnText} numberOfLines={1}>{displayLabel || value}</Text>
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={12} color={Colors.gray500} />
       </TouchableOpacity>
       {open && (
         <View style={[dd.menu, alignRight && dd.menuRight]}>
-          {options.map(o => (
-            <TouchableOpacity key={o} style={dd.item} onPress={() => onSelect(o)} activeOpacity={0.7}>
-              <Text style={[dd.itemText, value === o && dd.itemActive]}>{o}</Text>
-              {value === o && <Ionicons name="checkmark" size={13} color={Colors.primary} />}
-            </TouchableOpacity>
-          ))}
+          <ScrollView nestedScrollEnabled style={{ maxHeight: 210 }}>
+            {options.map(o => (
+              <TouchableOpacity key={o} style={dd.item} onPress={() => onSelect(o)} activeOpacity={0.7}>
+                <Text style={[dd.itemText, value === o && dd.itemActive]} numberOfLines={1}>{o}</Text>
+                {value === o && <Ionicons name="checkmark" size={13} color={Colors.primary} />}
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
         </View>
       )}
     </View>
@@ -533,25 +538,24 @@ function Dropdown({
 }
 
 const dd = StyleSheet.create({
-  wrapper: { position: 'relative', zIndex: 20 },
+  wrapper: { position: 'relative', flex: 1, minWidth: 0, zIndex: 20 },
   btn: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    backgroundColor: '#F9FAFB', borderRadius: Radius.md,
-    paddingHorizontal: 10, paddingVertical: 8,
-    borderWidth: 1, borderColor: '#A4A4AD',
-    minWidth: 95,
+    backgroundColor: '#FFFFFF', borderRadius: 10,
+    paddingHorizontal: 8, paddingVertical: 8,
+    borderWidth: 1, borderColor: '#ECEBF5',
   },
-  btnText: { fontSize: Typography.fontSize.xs, color: '#A4A4AD', fontWeight: '500', flex: 1 },
+  btnText: { fontSize: 11, color: Colors.gray700, fontWeight: '600', flex: 1 },
   menu: {
     position: 'absolute', top: 38, left: 0,
-    minWidth: 140, backgroundColor: Colors.white,
-    borderRadius: Radius.md, borderWidth: 1, borderColor: '#E4E4E7',
+    minWidth: 150, backgroundColor: Colors.white,
+    borderRadius: 12, borderWidth: 1, borderColor: '#ECEBF5',
     zIndex: 9999, elevation: 20,
     ...Shadow.md,
   },
   menuRight: { left: 'auto' as any, right: 0 },
   item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 11 },
-  itemText: { fontSize: Typography.fontSize.sm, color: Colors.gray700 },
+  itemText: { fontSize: Typography.fontSize.sm, color: Colors.gray700, flex: 1 },
   itemActive: { color: Colors.primary, fontWeight: '700' },
 });
 
@@ -942,7 +946,7 @@ export default function TaskScreen() {
         priority: updated.priority.charAt(0).toUpperCase() + updated.priority.slice(1), // format e.g. High
         status: updated.status === 'completed' ? 'done' : (updated.status === 'in-progress' ? 'in_progress' : updated.status),
       };
-      
+
       const res = await updateTaskApi(taskId, payload);
       if (res && res.success) {
         Alert.alert('Success', 'Task updated successfully.');
@@ -1050,12 +1054,12 @@ export default function TaskScreen() {
 
   return (
     <View style={s.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+      <AppTopHeader showBack={false} />
 
-      {/* ── Header ── */}
+      {/* ── Segmented View Switcher Row (Screenshot 6) ── */}
       <View style={s.header}>
         <View style={s.headerTop}>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={s.pageTitle}>
               {userRole === 'superadmin' || userRole === 'hr' || userRole === 'manager' || userRole === 'admin' ? 'All Tasks' : 'My Tasks'}
             </Text>
@@ -1079,7 +1083,7 @@ export default function TaskScreen() {
                 <Ionicons
                   name={icon}
                   size={14}
-                  color={viewMode === mode ? Colors.white : Colors.gray500}
+                  color={viewMode === mode ? Colors.white : '#64748B'}
                 />
                 {!isSmall && (
                   <Text style={[s.segBtnText, viewMode === mode && s.segBtnTextActive]}>
@@ -1108,20 +1112,15 @@ export default function TaskScreen() {
           {/* Stats 2×2 grid */}
           <View style={s.statsGrid}>
             {STAT_CARDS.map(card => (
-              <View key={card.key} style={s.statCard}>
-                <View style={[s.statIcon, { backgroundColor: card.iconBg }]}>
-                  <Ionicons
-                    name={card.icon}
-                    size={22}
-                    color={card.iconColor}
-                  />
-                </View>
-
-                <View style={s.statContent}>
-                  <Text style={s.statLabel}>{card.label}</Text>
-                  <Text style={s.statValue}>{statCounts[card.key]}</Text>
-                </View>
-              </View>
+              <KpiStatCard
+                key={card.key}
+                label={card.label}
+                value={statCounts[card.key]}
+                icon={card.icon}
+                color={card.iconColor}
+                bgColor={card.iconBg}
+                width="48%"
+              />
             ))}
           </View>
 
@@ -1145,17 +1144,25 @@ export default function TaskScreen() {
 
             <View style={s.dropRow}>
               <Dropdown
-                value={priority} options={PRIORITY_OPTIONS} open={showPriDrop}
+                value={priority}
+                displayLabel={priority === 'All' ? 'Priority' : priority}
+                icon="flag-outline"
+                options={PRIORITY_OPTIONS} open={showPriDrop}
                 onToggle={() => { setShowPriDrop(v => !v); setShowStaDrop(false); setShowPrjDrop(false); }}
                 onSelect={o => { setPriority(o); setShowPriDrop(false); }}
               />
               <Dropdown
-                value={status} options={STATUS_OPTIONS} open={showStaDrop}
+                value={status}
+                displayLabel={status === 'All' ? 'Status' : status}
+                icon="filter-outline"
+                options={STATUS_OPTIONS} open={showStaDrop}
                 onToggle={() => { setShowStaDrop(v => !v); setShowPriDrop(false); setShowPrjDrop(false); }}
                 onSelect={o => { setStatus(o); setShowStaDrop(false); }}
               />
               <Dropdown
-                value={project === 'All Projects' ? 'Project' : project.split(' ')[0]}
+                value={project}
+                displayLabel={project}
+                icon="folder-outline"
                 options={selectionProjects.length > 0 ? ['All Projects', ...selectionProjects.map(p => p.name)] : PROJECT_OPTIONS} open={showPrjDrop} alignRight
                 onToggle={() => { setShowPrjDrop(v => !v); setShowPriDrop(false); setShowStaDrop(false); }}
                 onSelect={o => { setProject(o); setShowPrjDrop(false); }}
@@ -1329,29 +1336,29 @@ const st = StyleSheet.create({
 });
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  header: { backgroundColor: Colors.white, paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56, paddingHorizontal: Spacing[4], paddingBottom: Spacing[4], borderBottomWidth: 1, borderBottomColor: Colors.gray100, ...Shadow.sm },
+  container: { flex: 1, backgroundColor: '#F7F7FC' },
+  header: { backgroundColor: '#F7F7FC', paddingTop: 4, paddingHorizontal: Spacing[4], paddingBottom: 8 },
   headerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  pageTitle: { fontSize: Typography.fontSize.xl, fontWeight: '800', color: Colors.gray900 },
-  pageSubtitle: { fontSize: Typography.fontSize.xs, color: Colors.gray500, marginTop: 2 },
-  segmented: { flexDirection: 'row', backgroundColor: Colors.gray100, borderRadius: Radius.lg, padding: 3, flexShrink: 1 },
-  segBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 7, borderRadius: Radius.md },
-  segBtnActive: { backgroundColor: Colors.primary, ...Shadow.sm },
-  segBtnText: { fontSize: Typography.fontSize.xs, fontWeight: '600', color: Colors.gray500 },
+  pageTitle: { fontSize: 18, fontWeight: '700', color: '#0F172A' },
+  pageSubtitle: { fontSize: 11, color: '#64748B', marginTop: 1 },
+  segmented: { flexDirection: 'row', backgroundColor: '#FFFFFF', borderRadius: 12, padding: 3, borderWidth: 1, borderColor: '#ECEBF5', flexShrink: 1 },
+  segBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 9 },
+  segBtnActive: { backgroundColor: '#7C3AED', ...Shadow.sm },
+  segBtnText: { fontSize: 11, fontWeight: '600', color: '#64748B' },
   segBtnTextActive: { color: Colors.white },
   scroll: { flex: 1 },
-  scrollContent: { padding: Spacing[4] },
-  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: Spacing[4] },
-  statCard: { width: '47.5%', backgroundColor: Colors.white, borderRadius: Radius.lg, padding: 12, flexDirection: 'row', alignItems: 'center', ...Shadow.sm },
-  statIcon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 12, ...IconBox.shadow as any },
+  scrollContent: { padding: Spacing[4], paddingTop: 8 },
+  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 14 },
+  statCard: { width: '48%', backgroundColor: '#FFFFFF', borderRadius: 16, padding: 12, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#ECEBF5', ...Shadow.sm },
+  statIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
   statContent: { flex: 1 },
-  statLabel: { fontSize: 10, fontWeight: '600', color: '#45556C', marginBottom: 2 },
-  statValue: { fontSize: 24, fontWeight: '800', color: Colors.gray900 },
-  filterBar: { backgroundColor: Colors.white, borderRadius: Radius.lg, padding: Spacing[3], marginBottom: Spacing[4], gap: 10, ...Shadow.sm, zIndex: 10 },
-  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F9FAFB', borderRadius: Radius.md, paddingHorizontal: 12, paddingVertical: 9, borderColor: '#E4E4E7', borderWidth: 1 },
-  searchInput: { flex: 1, fontSize: Typography.fontSize.sm, color: Colors.gray900, padding: 0 },
-  dropRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, zIndex: 10 },
-  addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: Colors.primary, borderRadius: Radius.md, paddingVertical: 10, ...Shadow.sm },
+  statLabel: { fontSize: 9, fontWeight: '600', color: '#64748B', textTransform: 'uppercase', marginBottom: 2 },
+  statValue: { fontSize: 20, fontWeight: '700', color: '#0F172A' },
+  filterBar: { backgroundColor: '#FFFFFF', borderRadius: 18, padding: 14, marginBottom: 14, gap: 10, borderWidth: 1, borderColor: '#ECEBF5', ...Shadow.sm, zIndex: 10 },
+  searchBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F8FAFC', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9, borderColor: '#E2E8F0', borderWidth: 1 },
+  searchInput: { flex: 1, fontSize: Typography.fontSize.sm, color: '#0F172A', padding: 0 },
+  dropRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', gap: 6, zIndex: 10 },
+  addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#7C3AED', borderRadius: 12, paddingVertical: 11, ...Shadow.sm },
   addBtnText: { fontSize: Typography.fontSize.sm, fontWeight: '700', color: Colors.white },
   gridContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   empty: { alignItems: 'center', paddingVertical: 56, gap: 12 },

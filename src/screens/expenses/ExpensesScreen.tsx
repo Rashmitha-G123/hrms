@@ -10,6 +10,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import {
   fetchMyExpenses,
   fetchAllExpenses,
@@ -730,40 +732,15 @@ export default function ExpensesScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
-      {/* ── Modern App Header ── */}
-      <LinearGradient colors={['#2b7eff', '#2b7eff']} style={styles.header} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-        <View style={styles.blob} />
-        <View style={styles.headerTop}>
-          <TouchableOpacity
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
-            style={styles.backBtn}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="arrow-back" size={20} color={Colors.white} />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>Expense Management</Text>
-          {canSubmit && (
-            <TouchableOpacity
-              style={styles.headerAddBtn}
-              onPress={() => setShowModal(true)}
-              activeOpacity={0.85}
-            >
-              <Ionicons name="add" size={17} color={Colors.white} />
-              <Text style={styles.headerAddBtnTxt}>Claim</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-        <View style={styles.curve} />
-      </LinearGradient>
+      {/* ── Top Greeting Header ── */}
+      <AppTopHeader showBack={false} />
 
       {/* ── Scrollable Body ── */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#7C3AED" />}
       >
         {/* ── Admin Switch: Employee Requests vs My Claims (Admin / Privileged Only) ── */}
         {canViewAll && (
@@ -800,84 +777,90 @@ export default function ExpensesScreen() {
           </View>
         )}
 
-        {/* ── Stats Grid (Matching Dashboard & Attendance 2x2 layout) ── */}
+        {/* ── Stats Grid (Matching Screenshot 3 2x2 layout) ── */}
         <View style={styles.statsGrid}>
           {stats.map((item, i) => {
             const isSelected = statusFilter === item.filter;
             return (
-              <TouchableOpacity
+              <KpiStatCard
                 key={i}
-                style={[
-                  styles.statCard,
-                  { width: CARD_W },
-                  Shadow.sm,
-                  isSelected && styles.statCardSelected,
-                ]}
+                label={item.label}
+                value={item.value}
+                icon={item.icon as any}
+                color={item.color}
+                bgColor={item.bgColor}
+                width={CARD_W}
+                selected={isSelected}
+                showChevron
                 onPress={() => setStatusFilter(isSelected && item.filter !== 'all' ? 'all' : item.filter)}
-                activeOpacity={0.82}
-              >
-                <View style={[styles.statIconBox, { backgroundColor: item.bgColor }]}>
-                  <Ionicons name={item.icon as any} size={20} color={item.color} />
-                </View>
-                <View style={styles.statContent}>
-                  <Text style={styles.statLabel} numberOfLines={1}>{item.label}</Text>
-                  <Text style={styles.statValue} numberOfLines={1}>{item.value}</Text>
-                </View>
-              </TouchableOpacity>
+              />
             );
           })}
         </View>
 
-        {/* ── Search Input ── */}
-        <View style={[styles.searchBox, Shadow.sm]}>
-          <Ionicons name="search-outline" size={18} color="#94A3B8" />
-          <TextInput
-            style={styles.searchInput}
-            placeholder={
-              isAdmin && adminTab === 'requests'
-                ? 'Search by employee, title, category...'
-                : 'Search claims by title or category...'
-            }
-            placeholderTextColor="#94A3B8"
-            value={search}
-            onChangeText={setSearch}
-          />
-          {search.length > 0 && (
-            <TouchableOpacity onPress={() => setSearch('')}>
-              <Ionicons name="close-circle" size={18} color="#94A3B8" />
+        {/* ── Search & Add Action Card (Screenshot 3) ── */}
+        <View style={[styles.toolbarCard, Shadow.sm]}>
+          <View style={styles.searchBox}>
+            <Ionicons name="search-outline" size={18} color="#94A3B8" />
+            <TextInput
+              style={styles.searchInput}
+              placeholder={
+                isAdmin && adminTab === 'requests'
+                  ? 'Search by employee, title, category...'
+                  : 'Search expenses...'
+              }
+              placeholderTextColor="#94A3B8"
+              value={search}
+              onChangeText={setSearch}
+            />
+            {search.length > 0 && (
+              <TouchableOpacity onPress={() => setSearch('')}>
+                <Ionicons name="close-circle" size={18} color="#94A3B8" />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {canSubmit && (
+            <TouchableOpacity
+              style={styles.addExpenseBtn}
+              onPress={() => setShowModal(true)}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="add" size={17} color="#FFFFFF" />
+              <Text style={styles.addExpenseBtnTxt}>Add Expense</Text>
             </TouchableOpacity>
           )}
-        </View>
 
-        {/* ── Category Filter Chips ── */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll} contentContainerStyle={styles.categoryScrollContent}>
-          <TouchableOpacity
-            style={[styles.catChip, !selectedCategory && styles.catChipActive]}
-            onPress={() => setSelectedCategory(null)}
-            activeOpacity={0.8}
-          >
-            <Text style={[styles.catChipText, !selectedCategory && styles.catChipTextActive]}>All Categories</Text>
-          </TouchableOpacity>
-          {EXPENSE_CATEGORIES.map(cat => {
-            const active = selectedCategory?.toLowerCase() === cat.label.toLowerCase();
-            return (
-              <TouchableOpacity
-                key={cat.label}
-                style={[styles.catChip, active && styles.catChipActive]}
-                onPress={() => setSelectedCategory(active ? null : cat.label)}
-                activeOpacity={0.8}
-              >
-                <Ionicons
-                  name={cat.iconName}
-                  size={13}
-                  color={active ? '#fff' : cat.color}
-                  style={{ marginRight: 5 }}
-                />
-                <Text style={[styles.catChipText, active && styles.catChipTextActive]}>{cat.label}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+          {/* ── Category Filter Chips ── */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll} contentContainerStyle={styles.categoryScrollContent}>
+            <TouchableOpacity
+              style={[styles.catChip, !selectedCategory && styles.catChipActive]}
+              onPress={() => setSelectedCategory(null)}
+              activeOpacity={0.8}
+            >
+              <Text style={[styles.catChipText, !selectedCategory && styles.catChipTextActive]}>All Categories</Text>
+            </TouchableOpacity>
+            {EXPENSE_CATEGORIES.map(cat => {
+              const active = selectedCategory?.toLowerCase() === cat.label.toLowerCase();
+              return (
+                <TouchableOpacity
+                  key={cat.label}
+                  style={[styles.catChip, active && styles.catChipActive]}
+                  onPress={() => setSelectedCategory(active ? null : cat.label)}
+                  activeOpacity={0.8}
+                >
+                  <Ionicons
+                    name={cat.iconName}
+                    size={13}
+                    color={active ? '#fff' : cat.color}
+                    style={{ marginRight: 5 }}
+                  />
+                  <Text style={[styles.catChipText, active && styles.catChipTextActive]}>{cat.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        </View>
 
         {/* ── Expense Items List Header ── */}
         <View style={styles.listHeaderRow}>
@@ -1050,9 +1033,9 @@ export default function ExpensesScreen() {
                 <Text style={styles.modalSub}>
                   {isAdmin && selectedExpense
                     ? (() => {
-                        const empInfo = resolveEmployeeInfo(selectedExpense);
-                        return `Claim by ${empInfo.name} ${empInfo.id ? `(${empInfo.id})` : ''}`;
-                      })()
+                      const empInfo = resolveEmployeeInfo(selectedExpense);
+                      return `Claim by ${empInfo.name} ${empInfo.id ? `(${empInfo.id})` : ''}`;
+                    })()
                     : 'Expense reimbursement request'}
                 </Text>
               </View>
@@ -1358,7 +1341,7 @@ export default function ExpensesScreen() {
                 .map(emp => {
                   const isCurrent = assigningExpenseId
                     ? expenseEmpMap[assigningExpenseId]?.employeeId === emp.employeeId ||
-                      expenseEmpMap[assigningExpenseId]?._id === emp._id
+                    expenseEmpMap[assigningExpenseId]?._id === emp._id
                     : selectedEmployee?._id === emp._id;
                   return (
                     <TouchableOpacity
@@ -1704,86 +1687,33 @@ export default function ExpensesScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
 
-  // Header
-  header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52,
-    paddingHorizontal: Spacing[4],
-    paddingBottom: 46,
-    overflow: 'hidden',
-  },
-  blob: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    top: -70,
-    right: -40,
-  },
-  headerTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  backBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerTitle: {
-    fontSize: Typography.fontSize.lg,
-    fontWeight: '800',
-    color: Colors.white,
-    letterSpacing: -0.2,
-  },
-  headerAddBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  headerAddBtnTxt: {
-    fontSize: Typography.fontSize.xs,
-    fontWeight: '700',
-    color: Colors.white,
-  },
-  curve: {
-    position: 'absolute',
-    bottom: -1,
-    left: 0,
-    right: 0,
-    height: 36,
-    backgroundColor: '#F3F4F6',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-  },
+  header: { padding: 0 },
+  blob: { position: 'absolute', width: 220, height: 220 },
+  headerTop: { flexDirection: 'row' },
+  backBtn: { width: 34, height: 34 },
+  headerTitle: { fontSize: 18 },
+  headerAddBtn: { flexDirection: 'row' },
+  headerAddBtnTxt: { fontSize: 12 },
+  curve: { height: 0 },
 
   // Scroll Container
-  scroll: { flex: 1, marginTop: -24 },
+  scroll: { flex: 1 },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingTop: 6,
   },
 
   // Admin Tab Switch (Requests vs My Claims)
   adminTabRow: {
     flexDirection: 'row',
-    backgroundColor: Colors.white,
-    borderRadius: Radius.lg,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
     padding: 4,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   adminTabBtn: {
@@ -1793,22 +1723,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 9,
-    borderRadius: Radius.md,
+    borderRadius: 11,
   },
   adminTabBtnActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: '#7C3AED',
   },
   adminTabTxt: {
     fontSize: 12,
     fontWeight: '600',
-    color: Colors.gray600,
+    color: '#64748B',
   },
   adminTabTxtActive: {
-    color: Colors.white,
+    color: '#FFFFFF',
     fontWeight: '700',
   },
 
-  // Stats Grid (Matching Dashboard & Attendance 2x2 layout)
+  // Stats Grid (Matching Screenshot 3 2x2 layout)
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1816,65 +1746,97 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   statCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   statCardSelected: {
-    borderColor: Colors.primary,
-    backgroundColor: '#F0F7FF',
+    borderColor: '#7C3AED',
+    backgroundColor: '#F5F3FF',
   },
   statIconBox: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
-    ...IconBox.shadow as any,
   },
   statContent: {
     flex: 1,
   },
   statLabel: {
-    fontSize: 10,
+    fontSize: 9,
     fontWeight: '600',
-    color: '#45556C',
-    marginBottom: 3,
+    color: '#64748B',
+    textTransform: 'uppercase',
+    marginBottom: 2,
   },
   statValue: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#163E57',
+    color: '#0F172A',
     letterSpacing: -0.3,
+  },
+  statChevron: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 4,
+  },
+
+  // Toolbar Card (Screenshot 3)
+  toolbarCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    marginBottom: 14,
+    gap: 10,
+  },
+  addExpenseBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: '#7C3AED',
+    height: 42,
+    borderRadius: 12,
+  },
+  addExpenseBtnTxt: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
 
   // Search Box
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: '#F8FAFC',
     borderRadius: 12,
     paddingHorizontal: 12,
     height: 44,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
-    marginBottom: 10,
+    borderColor: '#E2E8F0',
     gap: 8,
   },
   searchInput: {
     flex: 1,
     fontSize: Typography.fontSize.sm,
-    color: Colors.gray900,
+    color: '#0F172A',
   },
 
   // Category Filter Chips
   categoryScroll: {
-    marginBottom: 14,
+    marginBottom: 0,
   },
   categoryScrollContent: {
     gap: 8,
@@ -1882,21 +1844,21 @@ const styles = StyleSheet.create({
   catChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#E2E8F0',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radius.full,
   },
   catChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: '#7C3AED',
+    borderColor: '#7C3AED',
   },
   catChipText: {
     fontSize: 11,
     fontWeight: '600',
-    color: Colors.gray600,
+    color: '#64748B',
   },
   catChipTextActive: {
     color: Colors.white,

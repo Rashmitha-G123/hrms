@@ -1,77 +1,77 @@
 // Genmindz HRMS — Design Tokens
 export const Colors = {
-  // Primary Brand — smooth sky blue
-  primary: '#2b7eff',
-  primary1: '#4DA8DA',
-  primaryLight: '#82C4E8',
-  primaryDark: '#2E86B5',
-  primaryGradientStart: '#56CCF2',
-  primaryGradientEnd: '#4DA8DA',
+  // Primary Brand — modern violet matching web app
+  primary: '#7C3AED',
+  primary1: '#8B5CF6',
+  primaryLight: '#DDD6FE',
+  primaryDark: '#6D28D9',
+  primaryGradientStart: '#7C3AED',
+  primaryGradientEnd: '#8B5CF6',
 
-  // Accent — soft cyan
-  accent: '#56CCF2',
-  accentLight: '#B3E8F8',
+  // Accent — soft indigo-lavender
+  accent: '#6366F1',
+  accentLight: '#EDE9FE',
 
   // Semantic
-  success: '#34D399',
-  successLight: '#D1FAE5',
+  success: '#10B981',
+  successLight: '#ECFDF5',
   successDark: '#059669',
 
-  warning: '#FBBF24',
-  warningLight: '#FEF3C7',
+  warning: '#F59E0B',
+  warningLight: '#FFFBEB',
   warningDark: '#D97706',
 
-  danger: '#F87171',
-  dangerLight: '#FEE2E2',
+  danger: '#EF4444',
+  dangerLight: '#FEF2F2',
   dangerDark: '#DC2626',
 
-  info: '#56CCF2',
-  infoLight: '#E8F7FD',
+  info: '#3B82F6',
+  infoLight: '#EFF6FF',
 
-  // Neutrals — light blue-tinted whites
+  // Neutrals — crisp cool slates
   white: '#FFFFFF',
-  black: '#1A2A3A',
-  gray50:  '#F0F8FF',
-  gray100: '#E1F0FA',
-  gray200: '#C8E4F5',
-  gray300: '#A0C8E8',
-  gray400: '#78AECF',
-  gray500: '#5590B5',
-  gray600: '#3A7399',
-  gray700: '#255878',
-  gray800: '#163E57',
-  gray900: '#0D2638',
+  black: '#0F172A',
+  gray50: '#F8FAFC',
+  gray100: '#F1F5F9',
+  gray200: '#E2E8F0',
+  gray300: '#CBD5E1',
+  gray400: '#94A3B8',
+  gray500: '#64748B',
+  gray600: '#475569',
+  gray700: '#334155',
+  gray800: '#1E293B',
+  gray900: '#0F172A',
 
   // Background
-  background: '#F3F4F6',
+  background: '#F7F7FC',
   cardBg: '#FFFFFF',
 
   // kept for compat
-  dark: '#1B4F72',
-  darkCard: '#1F618D',
-  darkBorder: '#2E86C1',
+  dark: '#1E1B4B',
+  darkCard: '#312E81',
+  darkBorder: '#4338CA',
 
   // Special
-  checkIn: '#34D399',
-  checkOut: '#F87171',
-  overlay: 'rgba(77,168,218,0.4)',
-  overlayLight: 'rgba(77,168,218,0.08)',
+  checkIn: '#10B981',
+  checkOut: '#EF4444',
+  overlay: 'rgba(124,58,237,0.28)',
+  overlayLight: '#F3EEFF',
 
   // Status
-  active: '#34D399',
-  pending: '#FBBF24',
-  rejected: '#F87171',
-  approved: '#34D399',
-  draft: '#78AECF',
+  active: '#10B981',
+  pending: '#F59E0B',
+  rejected: '#EF4444',
+  approved: '#10B981',
+  draft: '#94A3B8',
 };
 
 export const Typography = {
   fontFamily: {
-    regular: 'Poppins_400Regular',
-    medium: 'Poppins_500Medium',
-    semiBold: 'Poppins_600SemiBold',
-    bold: 'Poppins_700Bold',
-    extraBold: 'Poppins_800ExtraBold',
+    regular: 'DMSans_400Regular',
+    medium: 'DMSans_500Medium',
+    semiBold: 'DMSans_600SemiBold',
+    bold: 'DMSans_700Bold',
+    extraBold: 'DMSans_800ExtraBold',
   },
   fontSize: {
     xs: 11,
@@ -120,14 +120,14 @@ import { Platform } from 'react-native';
 
 export const Shadow = {
   sm: Platform.OS === 'web'
-    ? { boxShadow: '0px 2px 6px rgba(77,168,218,0.08)' }
-    : { shadowColor: '#4DA8DA', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 2 },
+    ? { boxShadow: '0px 2px 8px rgba(15, 23, 42, 0.04)' }
+    : { shadowColor: '#0F172A', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 8, elevation: 2 },
   md: Platform.OS === 'web'
-    ? { boxShadow: '0px 4px 14px rgba(77,168,218,0.14)' }
-    : { shadowColor: '#4DA8DA', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.14, shadowRadius: 14, elevation: 5 },
+    ? { boxShadow: '0px 6px 18px rgba(124, 58, 237, 0.08)' }
+    : { shadowColor: '#7C3AED', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 14, elevation: 4 },
   lg: Platform.OS === 'web'
-    ? { boxShadow: '0px 8px 24px rgba(46,134,181,0.18)' }
-    : { shadowColor: '#2E86B5', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.18, shadowRadius: 24, elevation: 10 },
+    ? { boxShadow: '0px 10px 26px rgba(124, 58, 237, 0.14)' }
+    : { shadowColor: '#7C3AED', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.14, shadowRadius: 20, elevation: 8 },
 };
 
 export const BOTTOM_NAV_HEIGHT = 68;
@@ -150,17 +150,17 @@ export const IconBox = {
 
 // Icon color palette — matches Quick Actions reference
 export const IconColors = {
-  checkIn:       '#34D399',
-  leave:         '#FBBF24',
-  expense:       '#4DA8DA',
-  directory:     '#56CCF2',
-  payroll:       '#F87171',
-  chat:          '#2E86B5',
-  addLead:       '#34D399',
+  checkIn: '#34D399',
+  leave: '#FBBF24',
+  expense: '#4DA8DA',
+  directory: '#56CCF2',
+  payroll: '#F87171',
+  chat: '#2E86B5',
+  addLead: '#34D399',
   announcements: '#FF4D6D',
-  tasks:         '#4DA8DA',
-  projects:      '#2E86B5',
-  profile:       '#56CCF2',
-  settings:      '#78AECF',
+  tasks: '#4DA8DA',
+  projects: '#2E86B5',
+  profile: '#56CCF2',
+  settings: '#78AECF',
   notifications: '#F87171',
 } as const;

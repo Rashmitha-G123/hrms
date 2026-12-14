@@ -9,6 +9,8 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { useAuth } from '../../context/AuthContext';
 
 const { width: SCREEN_W } = Dimensions.get('window');
@@ -502,19 +504,23 @@ export default function LeadsScreen() {
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} translucent />
+      <AppTopHeader showBack={false} />
 
-      {/* Modern HRMS Header */}
-      <View style={s.header}>
-        <View style={s.headerCircle} />
-        <View style={s.headerRow}>
-          <TouchableOpacity
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
-            style={s.backBtn}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="arrow-back" size={22} color={Colors.white} />
-          </TouchableOpacity>
+      {/* Main Scrollable Body */}
+      <ScrollView
+        style={s.scroll}
+        contentContainerStyle={s.scrollContent}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#7C3AED" />}
+      >
+        {/* Page Header Row */}
+        <View style={s.pageHeaderRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.headerTitle}>Lead Management</Text>
+            <Text style={s.headerSub}>
+              {leads.length} total leads • {businessType === 'real_estate' ? 'Real Estate Mode' : 'Corporate Mode'}
+            </Text>
+          </View>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             {hasPermission('lead.assign') && (
@@ -528,10 +534,10 @@ export default function LeadsScreen() {
               >
                 <Ionicons
                   name={selectionMode ? 'close' : 'checkbox-outline'}
-                  size={15}
-                  color={selectionMode ? Colors.primary : Colors.white}
+                  size={14}
+                  color={selectionMode ? '#FFFFFF' : '#475569'}
                 />
-                <Text style={[s.headerBtnTxt, selectionMode && { color: Colors.primary }]}>
+                <Text style={[s.headerBtnTxt, selectionMode && { color: '#FFFFFF' }]}>
                   {selectionMode ? 'Cancel' : 'Select'}
                 </Text>
               </TouchableOpacity>
@@ -539,56 +545,35 @@ export default function LeadsScreen() {
 
             {hasPermission('lead.create') && (
               <TouchableOpacity
-                style={s.headerBtn}
+                style={s.addLeadPill}
                 onPress={() => router.push({ pathname: '/(tabs)/leads-form', params: { id: '', leadId: '', leadData: '' } } as any)}
                 activeOpacity={0.85}
               >
-                <Ionicons name="add" size={16} color={Colors.white} />
-                <Text style={s.headerBtnTxt}>Add</Text>
+                <Ionicons name="add" size={16} color="#FFFFFF" />
+                <Text style={s.addLeadPillTxt}>Add</Text>
               </TouchableOpacity>
             )}
           </View>
         </View>
-
-        <Text style={s.headerTitle}>Lead Management</Text>
-        <Text style={s.headerSub}>
-          {leads.length} total leads • {businessType === 'real_estate' ? 'Real Estate Mode' : 'Corporate Mode'}
-        </Text>
-      </View>
-
-      {/* Main Scrollable Body */}
-      <ScrollView
-        style={s.scroll}
-        contentContainerStyle={s.scrollContent}
-        showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
-      >
-        {/* ── Stats 2x2 Grid (Exact same layout as Dashboard, Expenses & Attendance) ── */}
+        {/* ── Stats 2x2 Grid ── */}
         <View style={s.statsGrid}>
           {statsCardsData.map((item, i) => {
             const isSelected = activeTab.toLowerCase() === item.filter.toLowerCase();
             return (
-              <TouchableOpacity
+              <KpiStatCard
                 key={i}
-                style={[
-                  s.statCard,
-                  { width: CARD_W },
-                  Shadow.sm,
-                  isSelected && s.statCardSelected,
-                ]}
+                label={item.label}
+                value={item.value}
+                icon={item.icon as any}
+                color={item.color}
+                bgColor={item.bgColor}
+                width={CARD_W}
+                selected={isSelected}
+                showChevron
                 onPress={() => {
                   setActiveTab(isSelected && item.filter !== 'All' ? 'All' : item.filter);
                 }}
-                activeOpacity={0.82}
-              >
-                <View style={[s.statIconBox, { backgroundColor: item.bgColor }]}>
-                  <Ionicons name={item.icon as any} size={20} color={item.color} />
-                </View>
-                <View style={s.statContent}>
-                  <Text style={s.statLabel} numberOfLines={1}>{item.label}</Text>
-                  <Text style={s.statValue} numberOfLines={1}>{item.value}</Text>
-                </View>
-              </TouchableOpacity>
+              />
             );
           })}
         </View>
@@ -1592,33 +1577,56 @@ const s = StyleSheet.create({
     marginBottom: 8,
   },
   backBtn: { padding: 4 },
+  pageHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+    gap: 10,
+  },
   headerBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     borderRadius: Radius.full,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 7,
     gap: 4,
   },
   headerBtnActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: '#7C3AED',
+    borderColor: '#7C3AED',
   },
   headerBtnTxt: {
-    fontSize: Typography.fontSize.xs,
-    color: Colors.white,
+    fontSize: 12,
+    color: '#475569',
+    fontWeight: '600',
+  },
+  addLeadPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#7C3AED',
+    borderRadius: Radius.full,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+    gap: 4,
+  },
+  addLeadPillTxt: {
+    fontSize: 12,
+    color: '#FFFFFF',
     fontWeight: '700',
   },
   headerTitle: {
-    fontSize: Typography.fontSize.xl,
-    fontWeight: '800',
-    color: Colors.white,
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0F172A',
     marginBottom: 2,
   },
   headerSub: {
-    fontSize: Typography.fontSize.sm,
-    color: 'rgba(255,255,255,0.7)',
-    marginBottom: Spacing[3],
+    fontSize: 11,
+    color: '#64748B',
   },
   // ── Stats 2x2 Grid (Matching Dashboard & Expenses) ───────────────
   statsGrid: {
@@ -1628,63 +1636,63 @@ const s = StyleSheet.create({
     marginBottom: 14,
   },
   statCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   statCardSelected: {
-    borderColor: Colors.primary,
-    backgroundColor: '#F0F7FF',
+    borderColor: '#7C3AED',
+    backgroundColor: '#F5F3FF',
   },
   statIconBox: {
-    width: 42,
-    height: 42,
+    width: 40,
+    height: 40,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
-    ...IconBox.shadow as any,
   },
   statContent: {
     flex: 1,
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '600',
-    color: '#45556C',
-    marginBottom: 3,
+    color: '#64748B',
+    textTransform: 'uppercase',
+    marginBottom: 2,
   },
   statValue: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: '700',
-    color: '#163E57',
+    color: '#0F172A',
     letterSpacing: -0.3,
   },
 
-  // ── Search Box (Matching Expenses & Tasks) ────────────────────────
+  // ── Search Box ────────────────────────
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 13,
     paddingHorizontal: 12,
     height: 44,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     marginBottom: 12,
     gap: 8,
   },
   searchInput: {
     flex: 1,
     fontSize: Typography.fontSize.sm,
-    color: Colors.gray900,
+    color: '#0F172A',
   },
 
-  // ── Filter Chips (Matching Expenses categoryScroll) ──────────────
+  // ── Filter Chips ──────────────
   categoryScroll: {
     marginBottom: 14,
   },
@@ -1694,21 +1702,21 @@ const s = StyleSheet.create({
   catChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#E2E8F0',
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: Radius.full,
   },
   catChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
+    backgroundColor: '#7C3AED',
+    borderColor: '#7C3AED',
   },
   catChipText: {
     fontSize: 12,
     fontWeight: '600',
-    color: Colors.gray600,
+    color: '#64748B',
   },
   catChipTextActive: {
     color: Colors.white,
@@ -1726,7 +1734,7 @@ const s = StyleSheet.create({
   listSectionTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1E293B',
+    color: '#0F172A',
     letterSpacing: -0.2,
   },
   listCountText: {
@@ -1735,8 +1743,8 @@ const s = StyleSheet.create({
     fontWeight: '500',
   },
 
-  scroll: { flex: 1, backgroundColor: '#F8FAFC' },
-  scrollContent: { padding: Spacing[4] },
+  scroll: { flex: 1, backgroundColor: '#F7F7FC' },
+  scrollContent: { padding: Spacing[4], paddingTop: 6 },
   centered: { paddingVertical: 50, alignItems: 'center' },
   loadingTxt: { marginTop: 10, fontSize: Typography.fontSize.sm, color: Colors.gray500 },
   emptyBox: { paddingVertical: 60, alignItems: 'center', paddingHorizontal: 30 },

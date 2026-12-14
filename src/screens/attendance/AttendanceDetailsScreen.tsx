@@ -15,6 +15,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
 import {
   fetchEmployeeAttendance,
   updateOvertimeStatus,
@@ -99,7 +100,7 @@ export function getDayStatusTheme(status?: string, isFuture?: boolean) {
 export default function AttendanceDetailsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { role } = useAuth();
+  const { user, role } = useAuth();
   const params = useLocalSearchParams<{
     id: string;
     name?: string;
@@ -390,28 +391,11 @@ export default function AttendanceDetailsScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent={false} />
+      <AppTopHeader user={user} showBack onBack={() => router.back()} />
 
       {/* Header */}
-      <View
-        style={[
-          styles.header,
-          {
-            paddingTop:
-              Platform.OS === 'android'
-                ? (StatusBar.currentHeight || 24) + 12
-                : Math.max(insets.top, 20) + 12,
-          },
-        ]}
-      >
+      <View style={styles.header}>
         <View style={styles.headerTop}>
-          <TouchableOpacity
-            style={styles.backBtn}
-            onPress={() => router.back()}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="arrow-back" size={20} color="#0F172A" />
-          </TouchableOpacity>
           <View style={styles.headerTitles}>
             <Text style={styles.headerTitle} numberOfLines={1}>
               {employeeInfo.name}
@@ -998,14 +982,18 @@ export default function AttendanceDetailsScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.background,
   },
   header: {
     backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    marginHorizontal: 16,
+    marginTop: 10,
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingTop: 12,
     paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
   },
   headerTop: {
     flexDirection: 'row',

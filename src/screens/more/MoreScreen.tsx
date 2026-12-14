@@ -14,6 +14,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
 import { useAuth } from '../../context/AuthContext';
 
 interface ModuleItem {
@@ -35,7 +36,7 @@ const ALL_MODULES: ModuleItem[] = [
     label: 'Home',
     subtitle: 'Dashboard overview, stats & shortcut feed',
     icon: 'home-outline',
-    color: '#2563EB',
+    color: '#7C3AED',
     route: '/(tabs)',
     category: 'Core',
     origin: 'Footer',
@@ -124,7 +125,7 @@ const ALL_MODULES: ModuleItem[] = [
     subtitle: 'Staff directory, team contacts & department hierarchy',
     icon: 'people-outline',
     color: '#F59E0B',
-    route: '/employees',
+    route: '/(tabs)/employees',
     module: 'employees',
     category: 'People',
     origin: 'Quick Action',
@@ -135,7 +136,7 @@ const ALL_MODULES: ModuleItem[] = [
     subtitle: 'Client project deliverables, stages & milestones',
     icon: 'briefcase-outline',
     color: '#0EA5E9',
-    route: '/projects',
+    route: '/(tabs)/projects',
     module: 'projects',
     category: 'Work',
     origin: 'Quick Action',
@@ -178,7 +179,7 @@ const ALL_MODULES: ModuleItem[] = [
 export default function MoreScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { canViewModule } = useAuth();
+  const { user, canViewModule } = useAuth();
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const { width: windowWidth } = useWindowDimensions();
@@ -257,20 +258,10 @@ export default function MoreScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" translucent={false} />
+      <AppTopHeader user={user} showBack={false} />
 
       {/* Header */}
-      <View
-        style={[
-          styles.header,
-          {
-            paddingTop:
-              Platform.OS === 'android'
-                ? (StatusBar.currentHeight || 24) + 16
-                : Math.max(insets.top, 20) + 16,
-          },
-        ]}
-      >
+      <View style={styles.header}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
             <Text style={styles.headerTitle}>All Modules</Text>
@@ -364,14 +355,15 @@ export default function MoreScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.background,
   },
   header: {
     backgroundColor: '#fff',
     paddingHorizontal: 16,
+    paddingTop: 12,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: '#ECEBF5',
   },
   headerRow: {
     flexDirection: 'row',

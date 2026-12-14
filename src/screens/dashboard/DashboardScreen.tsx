@@ -8,12 +8,15 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { checkInApi, checkOutApi, fetchTodayStatus, fetchIpLocation, CheckLocationPayload } from '../../services/attendanceService';
+import { getNativeGpsCoords, reverseGeocodeCoords } from '../../services/locationService';
 import Svg, { Circle } from 'react-native-svg';
 import { fetchProfile, getCachedUser } from '../../services/authService';
 import { fetchTasks, pauseAllTimersApi } from '../../services/taskService';
 import { fetchAnnouncements } from '../../services/announcementService';
 import { fetchRecentNotificationsApi, markNotificationReadApi, markAllNotificationsReadApi } from '../../services/notificationService';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { Avatar } from '../../design-system/components/Avatar';
 import { Badge, statusToVariant } from '../../design-system/components/Badge';
 import { ProgressBar } from '../../design-system/components/Card';
@@ -28,8 +31,8 @@ const ALL_QUICK_ACTIONS = [
   { icon: 'checkmark-circle-outline' as const, label: 'Tasks', color: '#3B82F6', route: '/(tabs)/tasks', module: 'tasks' },
   { icon: 'person-add-outline' as const, label: 'Leads', color: '#34D399', route: '/(tabs)/leads', module: 'leads' },
   { icon: 'wallet-outline' as const, label: 'Expenses', color: '#8B5CF6', route: '/(tabs)/expenses', module: 'expenses' },
-  { icon: 'people-outline' as const, label: 'Employees', color: '#F59E0B', route: '/employees', module: 'employees' },
-  { icon: 'briefcase-outline' as const, label: 'Projects', color: '#0EA5E9', route: '/projects', module: 'projects' },
+  { icon: 'people-outline' as const, label: 'Employees', color: '#F59E0B', route: '/(tabs)/employees', module: 'employees' },
+  { icon: 'briefcase-outline' as const, label: 'Projects', color: '#0EA5E9', route: '/(tabs)/projects', module: 'projects' },
   { icon: 'cash-outline' as const, label: 'Payroll', color: '#10B981', route: '/payroll', module: 'payroll' },
   { icon: 'chatbubbles-outline' as const, label: 'Chat', color: '#6366F1', route: '/(tabs)/chat', module: 'chat' },
   { icon: 'business-outline' as const, label: 'Companies', color: '#0284C7', route: '/(tabs)/companies', module: 'companies' },
@@ -150,7 +153,36 @@ const formatTimeDisplay = (timeStr: string | null) => {
   }
 };
 
-async function detectLocationWithFallback(): Promise<{ location: string; latitude?: number; longitude?: number; locationSource: 'gps' | 'ip' | 'manual' }> {
+async function detectLocationWithFallback(forcePrompt = false): Promise<{ location: string; latitude?: number; longitude?: number; locationSource: 'gps' | 'ip' | 'manual' }> {
+  // On native Android/iOS, use expo-location (checks foreground permission & prompts GPS enable if off)
+  if (Platform.OS !== 'web') {
+    const gpsCoords = await getNativeGpsCoords({ forcePrompt });
+    if (gpsCoords) {
+      const shortAddress = await reverseGeocodeCoords(gpsCoords.latitude, gpsCoords.longitude);
+      return {
+        location: shortAddress,
+        latitude: gpsCoords.latitude,
+        longitude: gpsCoords.longitude,
+        locationSource: 'gps',
+      };
+    }
+
+    try {
+      const ipLoc = await fetchIpLocation();
+      if (ipLoc && ipLoc.location) {
+        return {
+          location: ipLoc.location.address,
+          latitude: ipLoc.location.latitude,
+          longitude: ipLoc.location.longitude,
+          locationSource: 'ip',
+        };
+      }
+    } catch {
+      // fall back below
+    }
+    return { location: 'Home Office', locationSource: 'manual' };
+  }
+
   return new Promise((resolve) => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       fetchIpLocation()
@@ -176,29 +208,13 @@ async function detectLocationWithFallback(): Promise<{ location: string; latitud
       async (position) => {
         try {
           const { latitude, longitude } = position.coords;
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`, {
-            headers: {
-              'User-Agent': 'HRMSMobileApp/1.0'
-            }
+          const shortAddress = await reverseGeocodeCoords(latitude, longitude);
+          resolve({
+            location: shortAddress,
+            latitude,
+            longitude,
+            locationSource: 'gps'
           });
-          if (res.ok) {
-            const data = await res.json();
-            const address = data.display_name || data.address?.city || data.address?.town || data.address?.suburb || 'Office';
-            const shortAddress = address.split(',').slice(0, 3).join(',').trim();
-            resolve({
-              location: shortAddress || `Coords: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`,
-              latitude,
-              longitude,
-              locationSource: 'gps'
-            });
-          } else {
-            resolve({
-              location: `Coords: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`,
-              latitude,
-              longitude,
-              locationSource: 'gps'
-            });
-          }
         } catch (err) {
           resolve({
             location: `Coords: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`,
@@ -501,54 +517,12 @@ export default function DashboardScreen() {
 
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
-      {/* ── Header ── */}
-      <LinearGradient colors={['#2b7eff', '#2b7eff', '#2b7eff']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.header}>
-        {/* decorative circles */}
-        <View style={s.hCircle1} />
-        <View style={s.hCircle2} />
-        <View style={s.hRow}>
-          <View style={s.hLeft}>
-            <Text style={s.hGreeting}>{getGreeting()} 👋</Text>
-            <Text style={s.hName}>{firstName}</Text>
-            <Text style={s.hRole}>{designation}</Text>
-          </View>
-          <View style={s.hRight}>
-            <TouchableOpacity style={s.notifBtn} onPress={() => router.push('/notifications')}>
-              <Ionicons name="notifications-outline" size={22} color="#fff" />
-              {unreadCount > 0 && (
-                <View style={s.notifDot}><Text style={s.notifDotTxt}>{unreadCount}</Text></View>
-              )}
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => router.push('/profile')} style={s.avatarWrap}>
-              <Avatar name={name} initials={initials} size={42} />
-              <View style={s.avatarOnline} />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Attendance strip inside header */}
-        {/* <View style={s.attStrip}>
-          <View style={s.attSlot}>
-            <Ionicons name="log-in-outline" size={14} color="rgba(255,255,255,0.7)" />
-            <Text style={s.attSlotLabel}>CHECK IN</Text>
-            <Text style={s.attSlotVal}>{today.checkIn}</Text>
-          </View>
-          <View style={s.attDivider} />
-          <View style={s.attSlot}>
-            <Ionicons name="time-outline" size={14} color="rgba(255,255,255,0.7)" />
-            <Text style={s.attSlotLabel}>WORKING</Text>
-            <Text style={s.attSlotVal}>{elapsedTime.slice(0, 5)}</Text>
-          </View>
-          <View style={s.attDivider} />
-          <View style={s.attSlot}>
-            <Ionicons name="log-out-outline" size={14} color="rgba(255,255,255,0.7)" />
-            <Text style={s.attSlotLabel}>CHECK OUT</Text>
-            <Text style={[s.attSlotVal, { color: '#FCD34D' }]}>{checkOutTime}</Text>
-          </View>
-        </View> */}
-      </LinearGradient>
+      {/* ── Top Greeting Header matching App Design ── */}
+      <AppTopHeader
+        showBack={false}
+        showSettings={false}
+        unreadOverride={unreadCount}
+      />
 
       {/* ── Body ── */}
       <ScrollView
@@ -556,27 +530,25 @@ export default function DashboardScreen() {
         style={s.scroll}
         contentContainerStyle={s.scrollContent}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#7C3AED" />}
       >
-
-        {/* Stats Grid (Existing) */}
+        {/* Stats Grid */}
         <View style={s.sectionRow}>
           <Text style={s.sectionTitle}>Overview</Text>
-          {/* <TouchableOpacity><Text style={s.seeAll}>See All</Text></TouchableOpacity> */}
         </View>
         <View style={s.statsGrid}>
           {stats.map((item, i) => (
-            <TouchableOpacity key={i} style={[s.statCard, { width: CARD_W }]} onPress={() => router.push(item.route as any)} activeOpacity={0.82}>
-              <View style={[s.statIconBox, { backgroundColor: item.bgColor }]}>
-                <Ionicons name={item.icon} size={20} color={item.color} />
-              </View>
-              {/* <Text style={s.statValue}>{item.value}</Text>
-              <Text style={s.statLabel} numberOfLines={1}>{item.label}</Text> */}
-              <View style={{ flex: 1 }}>
-                <Text style={s.statLabel}>{item.label}</Text>
-                <Text style={s.statValue}>{item.value}</Text>
-              </View>
-            </TouchableOpacity>
+            <KpiStatCard
+              key={i}
+              label={item.label}
+              value={item.value}
+              icon={item.icon}
+              color={item.color}
+              bgColor={item.bgColor}
+              width={CARD_W}
+              showChevron
+              onPress={() => router.push(item.route as any)}
+            />
           ))}
         </View>
 
@@ -584,8 +556,8 @@ export default function DashboardScreen() {
         <View style={s.quickActionsCard}>
           <View style={s.cardTitleRow}>
             <View style={s.cardTitleLeft}>
-              <View style={[s.cardIconCircle, { backgroundColor: '#E8F4FF' }]}>
-                <Ionicons name="flash-outline" size={18} color="#2563EB" />
+              <View style={[s.cardIconCircle, { backgroundColor: '#F3EEFF' }]}>
+                <Ionicons name="flash-outline" size={18} color="#7C3AED" />
               </View>
               <View>
                 <Text style={s.cardTitle}>Quick Actions</Text>
@@ -619,17 +591,27 @@ export default function DashboardScreen() {
         {/* ── CARD 2: UPGRADED ATTENDANCE CARD WITH RADIAL TIMER & BUTTON ── */}
         {canViewModule('attendance') && profile?.role !== 'admin' && profile?.role !== 'superadmin' && (
           <View style={s.attendanceCard}>
-            {/* <View style={s.cardTitleRow}>
+            <View style={s.cardTitleRow}>
               <View style={s.cardTitleLeft}>
-                <View style={[s.cardIconCircle, { backgroundColor: '#FEF3C7' }]}>
-                  <Ionicons name="cafe-outline" size={18} color="#D97706" />
+                <View style={[s.cardIconCircle, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="time-outline" size={18} color="#10B981" />
                 </View>
                 <View>
                   <Text style={s.cardTitle}>Attendance</Text>
-                  <Text style={s.cardSubtitle}>THURSDAY, JUN 25</Text>
+                  <Text style={s.cardSubtitle}>
+                    {new Date().toLocaleDateString('en-US', {
+                      weekday: 'short',
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
+                  </Text>
                 </View>
               </View>
-            </View> */}
+              <TouchableOpacity onPress={onRefresh} style={s.cardHeaderAction} activeOpacity={0.7}>
+                <Ionicons name="refresh-outline" size={19} color="#64748B" />
+              </TouchableOpacity>
+            </View>
 
             <View style={s.radialContainer}>
               <TouchableOpacity
@@ -639,7 +621,6 @@ export default function DashboardScreen() {
               >
                 {/* SVG Ring Progress */}
                 <Svg width={155} height={155} style={s.svgRing}>
-                  {/* Background Circle */}
                   <Circle
                     cx={77.5}
                     cy={77.5}
@@ -648,7 +629,6 @@ export default function DashboardScreen() {
                     strokeWidth={6}
                     fill="none"
                   />
-                  {/* Foreground Progress Circle */}
                   {(checkedIn || isShiftCompleted) && (
                     <Circle
                       cx={77.5}
@@ -668,7 +648,7 @@ export default function DashboardScreen() {
                 <View style={s.radialInner}>
                   <View style={s.radialTopRow}>
                     <Ionicons name="time-outline" size={13} color={(checkedIn || isShiftCompleted) ? '#10B981' : '#8E9AA8'} />
-                    <Text style={s.radialLabel}>{(checkedIn || isShiftCompleted) ? 'ELAPSED' : 'READY'}</Text>
+                    <Text style={s.radialLabel}>{(checkedIn || isShiftCompleted) ? 'WORKING TIME' : 'READY'}</Text>
                   </View>
                   <Text style={[s.radialTime, (checkedIn || isShiftCompleted) && s.radialTimeActive]}>
                     {(checkedIn || isShiftCompleted) ? elapsedTime.slice(0, 5) : '00:00'}
@@ -679,74 +659,78 @@ export default function DashboardScreen() {
                 </View>
               </TouchableOpacity>
 
-              <View style={[s.radialBadge, (!checkedIn && !isShiftCompleted) && s.radialBadgeInactive, isShiftCompleted && { backgroundColor: '#D1FAE5' }]}>
+              <View style={[s.radialBadge, (!checkedIn && !isShiftCompleted) && s.radialBadgeInactive, isShiftCompleted && { backgroundColor: '#ECFDF5' }]}>
                 <Text style={(checkedIn || isShiftCompleted) ? s.radialBadgeText : s.radialBadgeTextInactive}>
-                  {checkedIn ? 'CURRENTLY' : isShiftCompleted ? 'SHIFT' : 'READY TO'}
-                </Text>
-                <Text style={(checkedIn || isShiftCompleted) ? s.radialBadgeText : s.radialBadgeTextInactive}>
-                  {checkedIn ? 'WORKING' : isShiftCompleted ? 'COMPLETED' : 'START'}
+                  {checkedIn ? '• Currently Working' : isShiftCompleted ? '• Shift Completed' : 'Ready to Start'}
                 </Text>
               </View>
             </View>
 
             <View style={s.attGrid}>
-              <View style={s.attBox}>
-                <Text style={s.attLabel}>CHECK IN</Text>
-                <Text style={s.attValue}>{checkInTime}</Text>
+              <View style={[s.attBox, s.attBoxIn]}>
+                <View style={[s.attMiniIcon, { backgroundColor: '#10B981' }]}>
+                  <Ionicons name="log-in-outline" size={13} color="#FFFFFF" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.attLabel}>CHECK IN</Text>
+                  <Text style={s.attValue}>{checkInTime}</Text>
+                </View>
               </View>
-              <View style={s.attBox}>
-                <Text style={s.attLabel}>CHECK OUT</Text>
-                <Text style={s.attValue}>{checkOutTime}</Text>
+              <View style={[s.attBox, s.attBoxOut]}>
+                <View style={[s.attMiniIcon, { backgroundColor: '#F59E0B' }]}>
+                  <Ionicons name="log-out-outline" size={13} color="#FFFFFF" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={s.attLabel}>CHECK OUT</Text>
+                  <Text style={s.attValue}>{checkOutTime}</Text>
+                </View>
               </View>
             </View>
 
-            <View style={s.locRow}>
-              <Ionicons name="location-outline" size={14} color="#D97706" />
-              <Text style={s.locText}>{detectedLocation} • Auto-detected</Text>
-            </View>
+            <TouchableOpacity
+              style={s.locPill}
+              activeOpacity={0.75}
+              onPress={async () => {
+                setDetectedLocation('Detecting location...');
+                const locRes = await detectLocationWithFallback(true);
+                setDetectedLocation(locRes.location);
+                setDetectedLocObj(locRes);
+              }}
+            >
+              <Ionicons name="location-outline" size={15} color="#10B981" />
+              <Text style={s.locText} numberOfLines={1}>{detectedLocation} • Auto-detected</Text>
+              <Ionicons name="chevron-forward" size={14} color="#94A3B8" />
+            </TouchableOpacity>
 
             {/* Explicit Check In / Check Out Button */}
-            <View style={s.buttonContainer}>
-              <TouchableOpacity
-                style={[
-                  s.attCardBtn,
-                  { backgroundColor: checkedIn ? '#F87171' : isShiftCompleted ? '#9CA3AF' : '#34D399' }
-                ]}
-                onPress={handleToggleCheck}
-                activeOpacity={isShiftCompleted ? 1 : 0.85}
-                disabled={isShiftCompleted || actionLoading}
+            <TouchableOpacity
+              onPress={handleToggleCheck}
+              activeOpacity={isShiftCompleted ? 1 : 0.85}
+              disabled={isShiftCompleted || actionLoading}
+              style={{ marginTop: 10 }}
+            >
+              <LinearGradient
+                colors={
+                  checkedIn
+                    ? ['#F43F5E', '#E11D48']
+                    : isShiftCompleted
+                      ? ['#94A3B8', '#64748B']
+                      : ['#10B981', '#059669']
+                }
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={s.attFullBtn}
               >
-                <Ionicons name={checkedIn ? 'log-out-outline' : isShiftCompleted ? 'checkmark-circle-outline' : 'log-in-outline'} size={16} color="#fff" />
+                <Ionicons
+                  name={checkedIn ? 'log-out-outline' : isShiftCompleted ? 'checkmark-circle-outline' : 'log-in-outline'}
+                  size={17}
+                  color="#fff"
+                />
                 <Text style={s.attCardBtnTxt}>
                   {checkedIn ? 'Check Out' : isShiftCompleted ? `Shift Completed • ${elapsedH}h ${elapsedM}m` : 'Check In'}
                 </Text>
-              </TouchableOpacity>
-            </View>
-
-            {/* Existing Week row nested within attendance card */}
-            {/* <Text style={s.attCardWeekTitle}>This Week</Text>
-            <View style={s.attCardWeekRow}>
-              {WEEK_DAYS.map((day, i) => {
-                const status = i === 0 ? 'active' : i === 5 || i === 6 ? 'weekend' : i === 4 ? 'absent' : 'present';
-                const color = status === 'present' ? '#34D399' : status === 'active' ? '#4DA8DA' : status === 'absent' ? '#F87171' : '#D1D5DB';
-                return (
-                  <View key={i} style={s.attCardDay}>
-                    <Text style={s.attCardDayLabel}>{day}</Text>
-                    <View style={[s.attCardDayDot, { backgroundColor: color }]}>
-                      {status === 'active' && <View style={s.attCardDayPulse} />}
-                    </View>
-                  </View>
-                );
-              })}
-            </View>
-            <View style={s.attCardLegend}>
-              {([['Present', '#34D399'], ['Active', '#4DA8DA'], ['Absent', '#F87171'], ['Weekend', '#D1D5DB']] as [string, string][]).map(([label, color]) => (
-                <View key={label} style={s.legendItem}>
-                  <View style={[s.legendDot, { backgroundColor: color }]} />
-                  <Text style={s.legendTxt}>{label}</Text>
-                </View>
-              ))}
-            </View> */}
+              </LinearGradient>
+            </TouchableOpacity>
           </View>
         )}
 
@@ -754,17 +738,17 @@ export default function DashboardScreen() {
         <View style={s.notificationsCard}>
           <View style={s.cardTitleRow}>
             <View style={s.cardTitleLeft}>
-              <View style={[s.cardIconCircle, { backgroundColor: '#DBEAFE' }]}>
-                <Ionicons name="notifications" size={18} color="#2563EB" />
-                {unreadCount > 0 && <View style={s.cardBellBadge} />}
+              <View style={[s.cardIconCircle, { backgroundColor: '#7C3AED' }]}>
+                <Ionicons name="notifications-outline" size={18} color="#FFFFFF" />
               </View>
               <View>
-                <Text style={s.cardTitle}>Recent Activity</Text>
+                <Text style={s.cardTitle}>Notifications</Text>
                 <Text style={s.cardSubtitle}>{unreadCount} unread messages</Text>
               </View>
             </View>
-            <TouchableOpacity onPress={() => router.push('/notifications')} style={s.cardHeaderAction} activeOpacity={0.7}>
-              <Ionicons name="chevron-forward-outline" size={20} color={Colors.gray500} />
+            <TouchableOpacity onPress={() => router.push('/notifications')} style={s.viewAllPill} activeOpacity={0.7}>
+              <Text style={s.viewAllTxt}>View All</Text>
+              <Ionicons name="chevron-forward" size={13} color="#7C3AED" />
             </TouchableOpacity>
           </View>
 
@@ -887,64 +871,53 @@ export default function DashboardScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
+  root: { flex: 1, backgroundColor: '#F7F7FC' },
 
-  // Header
-  header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 10 : 54,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    overflow: 'hidden',
-  },
-  hCircle1: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.06)', top: -60, right: -40 },
-  hCircle2: { position: 'absolute', width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(255,255,255,0.05)', bottom: -20, left: -20 },
-  hRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 18 },
+  // Unused legacy header styles kept minimal
+  header: { paddingTop: 12, paddingHorizontal: 16, paddingBottom: 12 },
+  hCircle1: { position: 'absolute', width: 220, height: 220 },
+  hCircle2: { position: 'absolute', width: 140, height: 140 },
+  hRow: { flexDirection: 'row' },
   hLeft: { flex: 1 },
-  hGreeting: { fontSize: 12, color: 'rgba(255,255,255,0.7)', fontWeight: '500', marginBottom: 3 },
-  hName: { fontSize: 22, fontWeight: '800', color: '#fff', letterSpacing: -0.4 },
-  hRole: { fontSize: 11, color: 'rgba(255,255,255,0.6)', marginTop: 2 },
-  hRight: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 2 },
-  notifBtn: { width: 42, height: 42, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
-  notifDot: { position: 'absolute', top: -1, right: -1, minWidth: 15, height: 15, borderRadius: 8, backgroundColor: '#F87171', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3, borderWidth: 1.5, borderColor: '#4DA8DA' },
-  notifDotTxt: { fontSize: 8, color: '#fff', fontWeight: '800' },
+  hGreeting: { fontSize: 12 },
+  hName: { fontSize: 22 },
+  hRole: { fontSize: 11 },
+  hRight: { flexDirection: 'row' },
+  notifBtn: { width: 42, height: 42 },
+  notifDot: { position: 'absolute' },
+  notifDotTxt: { fontSize: 8 },
   avatarWrap: { position: 'relative' },
-  avatarOnline: { position: 'absolute', bottom: 1, right: 1, width: 10, height: 10, borderRadius: 5, backgroundColor: '#34D399', borderWidth: 2, borderColor: '#4DA8DA' },
-
-  // Attendance strip
-  attStrip: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.13)', borderRadius: 14, padding: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.15)' },
-  attSlot: { flex: 1, alignItems: 'center', gap: 3 },
-  attSlotLabel: { fontSize: 9, color: 'rgba(255,255,255,0.6)', fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', marginTop: 2 },
-  attSlotVal: { fontSize: 13, fontWeight: '800', color: '#fff', letterSpacing: -0.2 },
-  attDivider: { width: 1, backgroundColor: 'rgba(255,255,255,0.2)', marginVertical: 2 },
+  avatarOnline: { position: 'absolute' },
+  attStrip: { flexDirection: 'row' },
+  attSlot: { flex: 1 },
+  attSlotLabel: { fontSize: 9 },
+  attSlotVal: { fontSize: 13 },
+  attDivider: { width: 1 },
 
   // Scroll
   scroll: { flex: 1 },
-  scrollContent: { paddingHorizontal: 16, paddingTop: 20, backgroundColor: '#F3F4F6', gap: 16 },
+  scrollContent: { paddingHorizontal: 16, paddingTop: 8, backgroundColor: '#F7F7FC', gap: 14 },
 
   // Section
-  sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2, marginTop: 4 },
-  sectionTitle: { fontSize: 15, fontWeight: '700', color: '#163E57', letterSpacing: -0.2 },
-  seeAll: { fontSize: 12, color: Colors.primary, fontWeight: '600' },
-
-  // Quick Actions
-  qaRow: { paddingBottom: 4, gap: 8 },
-  qaItem: { alignItems: 'center', width: 90 },
-  qaCircle: { width: 46, height: 46, borderRadius: 12, backgroundColor: IconBox.bg, alignItems: 'center', justifyContent: 'center', marginBottom: 6, ...IconBox.shadow as any },
-  qaLabel: { fontSize: 12, color: '#3A7399', fontWeight: '600', textAlign: 'center' },
+  sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: -4 },
+  sectionTitle: { fontSize: 15, fontWeight: '700', color: '#0F172A', letterSpacing: -0.2 },
+  seeAll: { fontSize: 12, color: '#7C3AED', fontWeight: '600' },
 
   // Stats Grid
-  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 4 },
+  statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   statCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    padding: 14,
+    padding: 13,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  statIconBox: { width: IconBox.sizeSmall, height: IconBox.sizeSmall, borderRadius: 8, backgroundColor: IconBox.bg, alignItems: 'center', justifyContent: 'center', marginRight: 14, ...IconBox.shadow as any },
-  statValue: { fontSize: 22, fontWeight: '600', color: '#163E57', letterSpacing: -0.5, lineHeight: 30 },
-  statLabel: { fontSize: 11, color: '#45556C', marginTop: 3, fontWeight: '500' },
+  statIconBox: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 11 },
+  statValue: { fontSize: 20, fontWeight: '700', color: '#0F172A', letterSpacing: -0.4, lineHeight: 26 },
+  statLabel: { fontSize: 10, color: '#64748B', marginBottom: 2, fontWeight: '600', textTransform: 'uppercase' },
 
   // Profile Card
   profileCard: {
@@ -1087,40 +1060,52 @@ const s = StyleSheet.create({
 
   // Attendance Card
   attendanceCard: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 6,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   cardTitleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 14,
   },
   cardTitleLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 11,
   },
   cardIconCircle: {
-    width: 36,
-    height: 36,
+    width: 38,
+    height: 38,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
   },
   cardTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: Colors.gray900,
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#0F172A',
   },
   cardSubtitle: {
-    fontSize: 10,
-    color: Colors.gray400,
-    fontWeight: '600',
+    fontSize: 11,
+    color: '#64748B',
+    fontWeight: '400',
     marginTop: 1,
+  },
+  viewAllPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+  },
+  viewAllTxt: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#7C3AED',
   },
   radialContainer: {
     alignItems: 'center',
@@ -1215,58 +1200,73 @@ const s = StyleSheet.create({
   attGrid: {
     flexDirection: 'row',
     gap: 10,
-    marginTop: 10,
-    marginBottom: 8,
+    marginTop: 16,
+    marginBottom: 10,
   },
   attBox: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
-    borderRadius: 12,
+    borderRadius: 14,
     paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingHorizontal: 11,
     borderWidth: 1,
-    borderColor: '#EFF2F6',
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: 9,
+  },
+  attBoxIn: {
+    backgroundColor: '#ECFDF5',
+    borderColor: '#D1FAE5',
+  },
+  attBoxOut: {
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FEF3C7',
+  },
+  attMiniIcon: {
+    width: 26,
+    height: 26,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   attLabel: {
-    fontSize: 8,
-    fontWeight: '800',
-    color: Colors.gray400,
-    letterSpacing: 0.5,
-    marginBottom: 3,
+    fontSize: 9,
+    fontWeight: '700',
+    color: '#64748B',
+    letterSpacing: 0.4,
+    marginBottom: 1,
   },
   attValue: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
-    color: Colors.gray900,
+    color: '#0F172A',
   },
-  locRow: {
+  locPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  locText: {
+    flex: 1,
+    fontSize: 11,
+    color: '#475569',
+    fontWeight: '500',
+  },
+  attFullBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingTop: 8,
-    // borderTopWidth: 1,
-    // borderColor: '#F1F5F9',
-    marginBottom: 8,
+    gap: 7,
+    height: 46,
+    borderRadius: 13,
   },
-  locText: {
-    fontSize: 10,
-    color: Colors.gray500,
-    fontWeight: '500',
-  },
-  attCardWeekTitle: { fontSize: 13, fontWeight: '700', color: '#163E57', marginBottom: 10, borderTopWidth: 1, borderColor: '#F1F5F9', paddingTop: 14 },
-  attCardWeekRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 },
-  attCardDay: { alignItems: 'center', gap: 6 },
-  attCardDayLabel: { fontSize: 11, color: '#5590B5', fontWeight: '600' },
-  attCardDayDot: { width: 28, height: 28, borderRadius: 14, position: 'relative' },
-  attCardDayPulse: { position: 'absolute', top: -3, left: -3, right: -3, bottom: -3, borderRadius: 18, borderWidth: 2, borderColor: '#4DA8DA60' },
-  attCardLegend: { flexDirection: 'row', justifyContent: 'space-around' },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  legendDot: { width: 7, height: 7, borderRadius: 4 },
-  legendTxt: { fontSize: 11, color: '#5590B5' },
   attCardBtn: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: 6, paddingHorizontal: 24, paddingVertical: 8, borderRadius: 999, marginBottom: 12, ...Shadow.sm },
-  attCardBtnTxt: { fontSize: 12, fontWeight: '700', color: '#fff' },
+  attCardBtnTxt: { fontSize: 14, fontWeight: '700', color: '#fff' },
 
   buttonContainer: {
     borderTopWidth: 1,
@@ -1277,9 +1277,11 @@ const s = StyleSheet.create({
 
   // Notifications Card
   notificationsCard: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     padding: 16,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   cardBellBadge: {
@@ -1361,9 +1363,11 @@ const s = StyleSheet.create({
 
   // Announcements Card
   announcementsCard: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     padding: 16,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
   annList: {
@@ -1465,12 +1469,12 @@ const s = StyleSheet.create({
     fontWeight: '600',
   },
   quickActionsCard: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     padding: 14,
     paddingBottom: 14,
     borderWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: '#ECEBF5',
     ...Shadow.sm,
   },
 

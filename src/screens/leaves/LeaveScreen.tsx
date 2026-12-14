@@ -8,6 +8,8 @@ import Svg, { Circle } from 'react-native-svg';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { SectionHeader } from '../../design-system/components/Card';
 import { Badge, statusToVariant } from '../../design-system/components/Badge';
 import { fetchMyLeaveHistoryApi } from '../../services/leaveService';
@@ -68,6 +70,7 @@ function fmt(dateStr: string) {
 // ── Main Screen ───────────────────────────────────────────────────────────────
 export default function LeaveScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [filter, setFilter] = useState<typeof FILTERS[number]>('all');
   const [leaves, setLeaves] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -153,10 +156,10 @@ export default function LeaveScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader user={user} showBack onBack={() => router.back()} />
 
       {/* ── Header ── */}
-      <LinearGradient colors={['#56CCF2', '#4DA8DA', '#2E86B5']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.header}>
+      <LinearGradient colors={['#3B82F6', '#7C3AED']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.header}>
         {/* decorative blobs */}
         <View style={styles.blobTopRight} />
         <View style={styles.blobBottomLeft} />
@@ -317,11 +320,10 @@ const styles = StyleSheet.create({
 
   // Header
   header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight ?? 24) + 12 : 58,
-    paddingHorizontal: 20,
-    paddingBottom: 22,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    marginHorizontal: 16,
+    marginTop: 10,
+    padding: 16,
+    borderRadius: 20,
     overflow: 'hidden',
   },
   blobTopRight: {

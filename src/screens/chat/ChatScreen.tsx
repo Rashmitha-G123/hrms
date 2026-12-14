@@ -7,11 +7,13 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius, Shadow } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { fetchConversations } from '../../services/chatService';
 import { fetchProfile } from '../../services/authService';
 
-const PRIMARY = '#3B82F6';
-const PRIMARY_LIGHT = '#EFF6FF';
+const PRIMARY = '#7C3AED';
+const PRIMARY_LIGHT = '#F3EEFF';
 
 type ChatItem = {
   id: string;
@@ -165,6 +167,7 @@ const normalizeConversation = (item: any, currentUserId: string = ''): ChatItem 
 
 export default function ChatScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState<'user' | 'project'>('user');
   const headerAnim = useRef(new Animated.Value(0)).current;
@@ -233,7 +236,7 @@ export default function ChatScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader user={user} showBack={false} />
 
       {/* Main Panel */}
       <View style={styles.main}>
@@ -338,14 +341,17 @@ export default function ChatScreen() {
 const ptop = Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52;
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#FAFAFA' },
-  main: { flex: 1, backgroundColor: '#FAFAFA' },
+  root: { flex: 1, backgroundColor: Colors.background },
+  main: { flex: 1, backgroundColor: Colors.background },
   header: {
     backgroundColor: '#fff',
-    paddingTop: ptop,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1, borderBottomColor: '#F1F5F9',
+    marginHorizontal: 16,
+    marginTop: 10,
+    borderRadius: 18,
+    paddingTop: 14,
+    paddingHorizontal: 14,
+    paddingBottom: 10,
+    borderWidth: 1, borderColor: '#ECEBF5',
     ...Shadow.sm,
     zIndex: 10,
   },

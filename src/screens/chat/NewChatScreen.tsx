@@ -6,12 +6,15 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { Avatar } from '../../design-system/components/Avatar';
 import { getOrCreateDirectChat } from '../../services/chatService';
 import { fetchEmployeesSelectionApi } from '../../services/employeeService';
 
 export default function NewChatScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [employees, setEmployees] = useState<any[]>([]);
   const [loadingEmployees, setLoadingEmployees] = useState(true);
@@ -71,20 +74,18 @@ export default function NewChatScreen() {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader
+        user={user}
+        showBack
+        onBack={() => {
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.replace('/(tabs)/chat');
+          }
+        }}
+      />
       <View style={styles.header}>
-        <TouchableOpacity 
-          onPress={() => {
-            if (router.canGoBack()) {
-              router.back();
-            } else {
-              router.replace('/(tabs)/chat');
-            }
-          }} 
-          style={styles.backBtn}
-        >
-          <Ionicons name="arrow-back" size={22} color={Colors.white} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>New Message</Text>
       </View>
 
@@ -118,15 +119,13 @@ export default function NewChatScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#FAFAFA' },
+  root: { flex: 1, backgroundColor: Colors.background },
   header: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    backgroundColor: Colors.primary,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
-    paddingHorizontal: Spacing[4], paddingBottom: Spacing[3],
+    paddingHorizontal: Spacing[4],
+    paddingTop: 10,
+    paddingBottom: 6,
   },
-  backBtn: { padding: 4 },
-  headerTitle: { fontSize: Typography.fontSize.xl, fontWeight: '700', color: Colors.white },
+  headerTitle: { fontSize: 22, fontWeight: '800', color: Colors.gray900 },
   list: { padding: Spacing[4] },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
   info: { flex: 1 },

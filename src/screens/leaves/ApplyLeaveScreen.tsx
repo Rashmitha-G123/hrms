@@ -6,6 +6,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Typography, Spacing, Radius } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
 import { Input } from '../../design-system/components/Input';
 import { Button } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
@@ -168,154 +169,158 @@ export default function ApplyLeaveScreen() {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
-      <View style={styles.header}>
-        <TouchableOpacity 
-          onPress={() => {
-            if (router.canGoBack()) {
-              router.back();
-            } else {
-              router.replace('/(tabs)/leaves');
-            }
-          }} 
-          style={styles.backBtn}
-        >
-          <Ionicons name="arrow-back" size={22} color={Colors.gray900} />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Apply for Leave</Text>
-      </View>
+      <AppTopHeader
+        showBack={true}
+        onBack={() => {
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.replace('/(tabs)/leaves');
+          }
+        }}
+      />
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-
-        <Text style={styles.sectionLabel}>Leave Type</Text>
-        <View style={styles.typesGrid}>
-          {leaveTypesList.map((lt, i) => (
-            <TouchableOpacity
-              key={i}
-              style={[styles.typeCard, selectedType === i && styles.typeCardActive]}
-              onPress={() => setSelectedType(i)}
-            >
-              <View
-                style={[
-                  styles.typeIconBox,
-                  selectedType === i && styles.typeIconBoxActive,
-                ]}
-              >
-                <Ionicons
-                  name={lt.iconName}
-                  size={18}
-                  color={selectedType === i ? Colors.white : Colors.primary}
-                />
-              </View>
-
-              <View style={styles.typeContent}>
-                <Text
-                  style={[
-                    styles.typeLabel,
-                    selectedType === i && styles.typeLabelActive,
-                  ]}
-                  numberOfLines={2}
-                >
-                  {lt.label}
-                </Text>
-
-                <Text
-                  style={[
-                    styles.typeBalance,
-                    selectedType === i && { color: 'rgba(255,255,255,0.8)' },
-                  ]}
-                >
-                  {lt.balance} days left
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        <Text style={styles.sectionLabel}>Date Range</Text>
-        <View style={[styles.dateRow, isSmall && styles.dateRowSmall]}>
-          <View style={styles.dateBox}>
-            <Text style={styles.dateLabel}>From</Text>
-            <Input
-              value={fromDate} onChangeText={setFromDate} placeholder="YYYY-MM-DD"
-              leftIcon={<Ionicons name="calendar-outline" size={18} color={'#A4A4AD'} />}
-              style={{ marginBottom: 0 }}
-            />
-          </View>
-          {!isSmall && (
-            <View style={styles.dateSeparator}>
-              <Ionicons name="arrow-forward" size={18} color={'#A4A4AD'} />
-            </View>
-          )}
-          <View style={styles.dateBox}>
-            <Text style={styles.dateLabel}>To</Text>
-            <Input
-              value={toDate} onChangeText={setToDate} placeholder="YYYY-MM-DD"
-              leftIcon={<Ionicons name="calendar-outline" size={18} color={'#A4A4AD'} />}
-              style={{ marginBottom: 0 }}
-            />
-          </View>
-        </View>
-
-        <Card style={styles.durationCard}>
-          <View style={styles.durationRow}>
-            <View style={styles.durationIconBox}>
-              <Ionicons name="time-outline" size={20} color={Colors.primary} />
-            </View>
-            <View style={styles.durationInfo}>
-              <Text style={styles.durationLabel}>Duration</Text>
-              <Text style={styles.durationValue}>3 Working Days</Text>
-            </View>
-            <TouchableOpacity
-              style={[styles.halfDayBtn, halfDay && styles.halfDayBtnActive]}
-              onPress={() => setHalfDay(!halfDay)}
-            >
-              {halfDay && <Ionicons name="checkmark" size={12} color={Colors.white} />}
-              <Text style={[styles.halfDayText, halfDay && { color: Colors.white }]}>
-                {halfDay ? 'Half Day' : 'Half Day?'}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </Card>
-
-        <Text style={styles.sectionLabel}>Reason</Text>
-        <Input
-          value={reason} onChangeText={setReason}
-          placeholder="Please provide a reason for your leave request..."
-          multiline numberOfLines={2}
-          leftIcon={<Ionicons name="pencil-outline" size={18} color={'#A4A4AD'} />}
-        />
-
-        <Text style={styles.sectionLabel}>Approver</Text>
-        <Card>
-          <View style={styles.approverRow}>
-            <View style={styles.approverAvatar}>
-              <Text style={styles.approverInitials}>RS</Text>
+        <View style={styles.formCard}>
+          <View style={styles.formHeaderRow}>
+            <View style={styles.formHeaderIcon}>
+              <Ionicons name="calendar-outline" size={20} color="#7C3AED" />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.approverName}>Rahul Sharma</Text>
-              <Text style={styles.approverRole}>Engineering Manager</Text>
+              <Text style={styles.headerTitle}>Apply for Leave</Text>
+              <Text style={styles.headerSub}>Fill in the details to submit your leave request</Text>
             </View>
-            <Ionicons name="checkmark-circle" size={24} color={Colors.success} />
           </View>
-        </Card>
 
-        <View style={styles.policyNote}>
-          <Ionicons name="information-circle-outline" size={18} color={Colors.info} />
-          <Text style={styles.policyText}>
-            Leave requests must be submitted at least 2 working days in advance. Emergency leaves require manager approval.
-          </Text>
-        </View>
+          <Text style={styles.sectionLabel}>Leave Type</Text>
+          <View style={styles.typesGrid}>
+            {leaveTypesList.map((lt, i) => (
+              <TouchableOpacity
+                key={i}
+                style={[styles.typeCard, selectedType === i && styles.typeCardActive]}
+                onPress={() => setSelectedType(i)}
+              >
+                <View
+                  style={[
+                    styles.typeIconBox,
+                    selectedType === i && styles.typeIconBoxActive,
+                  ]}
+                >
+                  <Ionicons
+                    name={lt.iconName}
+                    size={18}
+                    color={selectedType === i ? Colors.white : Colors.primary}
+                  />
+                </View>
 
-        <View style={styles.submitBtnWrap}>
-          <Button
-            title="Submit"
-            onPress={handleSubmit}
-            loading={loading}
-            size="lg"
-            style={styles.submitBtn}
+                <View style={styles.typeContent}>
+                  <Text
+                    style={[
+                      styles.typeLabel,
+                      selectedType === i && styles.typeLabelActive,
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {lt.label}
+                  </Text>
+
+                  <Text
+                    style={[
+                      styles.typeBalance,
+                      selectedType === i && { color: 'rgba(255,255,255,0.8)' },
+                    ]}
+                  >
+                    {lt.balance} days left
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <Text style={styles.sectionLabel}>Date Range</Text>
+          <View style={[styles.dateRow, isSmall && styles.dateRowSmall]}>
+            <View style={styles.dateBox}>
+              <Text style={styles.dateLabel}>From</Text>
+              <Input
+                value={fromDate} onChangeText={setFromDate} placeholder="YYYY-MM-DD"
+                leftIcon={<Ionicons name="calendar-outline" size={18} color={'#A4A4AD'} />}
+                style={{ marginBottom: 0 }}
+              />
+            </View>
+            {!isSmall && (
+              <View style={styles.dateSeparator}>
+                <Ionicons name="arrow-forward" size={18} color={'#A4A4AD'} />
+              </View>
+            )}
+            <View style={styles.dateBox}>
+              <Text style={styles.dateLabel}>To</Text>
+              <Input
+                value={toDate} onChangeText={setToDate} placeholder="YYYY-MM-DD"
+                leftIcon={<Ionicons name="calendar-outline" size={18} color={'#A4A4AD'} />}
+                style={{ marginBottom: 0 }}
+              />
+            </View>
+          </View>
+
+          <Card style={styles.durationCard}>
+            <View style={styles.durationRow}>
+              <View style={styles.durationIconBox}>
+                <Ionicons name="time-outline" size={20} color={Colors.primary} />
+              </View>
+              <View style={styles.durationInfo}>
+                <Text style={styles.durationLabel}>Duration</Text>
+                <Text style={styles.durationValue}>3 Working Days</Text>
+              </View>
+              <TouchableOpacity
+                style={[styles.halfDayBtn, halfDay && styles.halfDayBtnActive]}
+                onPress={() => setHalfDay(!halfDay)}
+              >
+                {halfDay && <Ionicons name="checkmark" size={12} color={Colors.white} />}
+                <Text style={[styles.halfDayText, halfDay && { color: Colors.white }]}>
+                  {halfDay ? 'Half Day' : 'Half Day?'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </Card>
+
+          <Text style={styles.sectionLabel}>Reason</Text>
+          <Input
+            value={reason} onChangeText={setReason}
+            placeholder="Please provide a reason for your leave request..."
+            multiline numberOfLines={2}
+            leftIcon={<Ionicons name="pencil-outline" size={18} color={'#A4A4AD'} />}
           />
+
+          <Text style={styles.sectionLabel}>Approver</Text>
+          <Card>
+            <View style={styles.approverRow}>
+              <View style={styles.approverAvatar}>
+                <Text style={styles.approverInitials}>RS</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.approverName}>Rahul Sharma</Text>
+                <Text style={styles.approverRole}>Engineering Manager</Text>
+              </View>
+              <Ionicons name="checkmark-circle" size={24} color={Colors.success} />
+            </View>
+          </Card>
+
+          <View style={styles.policyNote}>
+            <Ionicons name="information-circle-outline" size={18} color={Colors.info} />
+            <Text style={styles.policyText}>
+              Leave requests must be submitted at least 2 working days in advance. Emergency leaves require manager approval.
+            </Text>
+          </View>
+
+          <View style={styles.submitBtnWrap}>
+            <Button
+              title="Apply Leave"
+              onPress={handleSubmit}
+              loading={loading}
+              size="lg"
+              style={styles.submitBtn}
+            />
+          </View>
         </View>
         <View style={{ height: 40 }} />
       </ScrollView>
@@ -324,18 +329,34 @@ export default function ApplyLeaveScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fafafa' },
-  header: {
-    backgroundColor: Colors.white,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
-    paddingHorizontal: Spacing[4], paddingBottom: 16,
-    flexDirection: 'row', alignItems: 'center',
-    borderBottomWidth: 1, borderBottomColor: Colors.gray100,
-  },
+  container: { flex: 1, backgroundColor: '#F7F7FC' },
+  header: { padding: 0 },
   backBtn: { marginRight: 16, padding: 4 },
-  headerTitle: { fontSize: Typography.fontSize.md, fontWeight: '700', color: Colors.gray900 },
+  formCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+  },
+  formHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 16,
+  },
+  formHeaderIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: '#F3EEFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: { fontSize: 17, fontWeight: '700', color: '#0F172A' },
+  headerSub: { fontSize: 11, color: '#64748B', marginTop: 2 },
   scroll: { flex: 1 },
-  scrollContent: { padding: Spacing[4] },
+  scrollContent: { padding: 16, paddingTop: 6 },
   sectionLabel: { fontSize: Typography.fontSize.sm, fontWeight: '700', color: Colors.gray700, marginBottom: 10, marginTop: 4 },
   typesGrid: {
     flexDirection: 'row',

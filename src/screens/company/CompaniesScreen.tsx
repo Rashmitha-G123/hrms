@@ -18,8 +18,9 @@ import {
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius, Shadow, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { KpiStatCard } from '../../design-system/components/KpiStatCard';
 import { useAuth } from '../../context/AuthContext';
 import {
   ClientCompany,
@@ -59,7 +60,7 @@ const getProjectStatusBadge = (status?: string) => {
 
 export default function CompaniesScreen() {
   const router = useRouter();
-  const { hasPermission, hasAnyPermission } = useAuth();
+  const { user, hasPermission, hasAnyPermission } = useAuth();
 
   const canViewCompany = hasAnyPermission(['company.view', 'company.overview']);
   const canCreateCompany = hasPermission('company.create');
@@ -306,56 +307,7 @@ export default function CompaniesScreen() {
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
     <View style={s.root}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
-
-      {/* Header matching Expenses & Attendance */}
-      <LinearGradient
-        colors={['#2b7eff', '#2b7eff']}
-        style={s.header}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
-        <View style={s.blob} />
-        <View style={s.headerTop}>
-          <TouchableOpacity
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
-            style={s.backBtn}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="arrow-back" size={20} color={Colors.white} />
-          </TouchableOpacity>
-
-          <Text style={s.headerTitle} numberOfLines={1}>
-            Companies
-          </Text>
-
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            {canViewCompany && (
-              <TouchableOpacity
-                style={s.headerAddBtn}
-                onPress={() => setExportModalVisible(true)}
-                activeOpacity={0.8}
-              >
-                <Ionicons name="download-outline" size={14} color={Colors.white} />
-              </TouchableOpacity>
-            )}
-
-            {canCreateCompany && (
-              <TouchableOpacity
-                style={s.headerAddBtn}
-                onPress={() =>
-                  router.push({ pathname: '/(tabs)/companies-form', params: { id: '', companyData: '' } } as any)
-                }
-                activeOpacity={0.85}
-              >
-                <Ionicons name="add" size={16} color={Colors.white} />
-                <Text style={s.headerAddBtnTxt}>Add</Text>
-              </TouchableOpacity>
-            )}
-          </View>
-        </View>
-        <View style={s.curve} />
-      </LinearGradient>
+      <AppTopHeader user={user} showBack={false} />
 
       <ScrollView
         style={s.scroll}
@@ -370,14 +322,15 @@ export default function CompaniesScreen() {
           {clientStatsCards.map((item, i) => {
             const isSelected = i === 2 && typeFilter === 'Company';
             return (
-              <TouchableOpacity
+              <KpiStatCard
                 key={i}
-                style={[
-                  s.statCard,
-                  { width: CARD_W },
-                  Shadow.sm,
-                  isSelected && s.statCardSelected,
-                ]}
+                label={item.label}
+                value={item.value}
+                icon={item.icon as any}
+                color={item.color}
+                bgColor={item.bgColor}
+                width={CARD_W}
+                selected={isSelected}
                 onPress={() => {
                   if (i === 2) {
                     setTypeFilter(typeFilter === 'Company' ? 'All' : 'Company');
@@ -385,66 +338,99 @@ export default function CompaniesScreen() {
                     setTypeFilter('All');
                   }
                 }}
-                activeOpacity={0.82}
-              >
-                <View style={[s.statIconBox, { backgroundColor: item.bgColor }]}>
-                  <Ionicons name={item.icon as any} size={20} color={item.color} />
-                </View>
-                <View style={s.statContent}>
-                  <Text style={s.statLabel} numberOfLines={1}>
-                    {item.label}
-                  </Text>
-                  <Text style={s.statValue} numberOfLines={1}>
-                    {item.value}
-                  </Text>
-                </View>
-              </TouchableOpacity>
+              />
             );
           })}
         </View>
 
-        {/* Search Input */}
-        <View style={[s.searchBox, Shadow.sm]}>
-          <Ionicons name="search-outline" size={18} color="#94A3B8" />
-          <TextInput
-            style={s.searchInput}
-            placeholder="Search by name, company ID or email..."
-            placeholderTextColor="#94A3B8"
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            returnKeyType="search"
-            onSubmitEditing={() => loadCompanies(1, false)}
-          />
-          {searchQuery.length > 0 && (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <Ionicons name="close-circle" size={18} color="#94A3B8" />
-            </TouchableOpacity>
-          )}
-        </View>
+        {/* White Company Management Card matching reference */}
+        <View style={[s.mgmtCard, Shadow.sm]}>
+          <View style={s.mgmtHeader}>
+            <View style={s.mgmtIconBox}>
+              <Ionicons name="business-outline" size={20} color={Colors.primary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={s.mgmtTitle}>Company Management</Text>
+              <Text style={s.mgmtSub}>Manage your companies and their projects</Text>
+            </View>
+          </View>
 
-        {/* Type Filter Chips */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={s.categoryScroll}
-          contentContainerStyle={s.categoryScrollContent}
-        >
-          {(['All', 'Company', 'Individual'] as const).map((tab) => {
-            const active = typeFilter === tab;
-            return (
+          <View style={s.searchBox}>
+            <Ionicons name="search-outline" size={18} color="#94A3B8" />
+            <TextInput
+              style={s.searchInput}
+              placeholder="Search companies..."
+              placeholderTextColor="#94A3B8"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              returnKeyType="search"
+              onSubmitEditing={() => loadCompanies(1, false)}
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery('')}>
+                <Ionicons name="close-circle" size={18} color="#94A3B8" />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {canViewCompany && (
+            <View style={s.exportRow}>
               <TouchableOpacity
-                key={tab}
-                style={[s.catChip, active && s.catChipActive]}
-                onPress={() => setTypeFilter(tab)}
+                style={s.exportMiniBtn}
+                onPress={() => handleExport('csv')}
                 activeOpacity={0.8}
               >
-                <Text style={[s.catChipText, active && s.catChipTextActive]}>
-                  {tab === 'All' ? 'All Types' : tab}
-                </Text>
+                <Ionicons name="download-outline" size={14} color={Colors.gray700} />
+                <Text style={s.exportMiniTxt}>CSV</Text>
               </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+              <TouchableOpacity
+                style={s.exportMiniBtn}
+                onPress={() => handleExport('xlsx')}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="download-outline" size={14} color={Colors.gray700} />
+                <Text style={s.exportMiniTxt}>EXCEL</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
+          {canCreateCompany && (
+            <TouchableOpacity
+              style={s.addCompanyCta}
+              onPress={() =>
+                router.push({ pathname: '/(tabs)/companies-form', params: { id: '', companyData: '' } } as any)
+              }
+              activeOpacity={0.85}
+            >
+              <Ionicons name="add" size={18} color={Colors.white} />
+              <Text style={s.addCompanyCtaTxt}>ADD COMPANY</Text>
+            </TouchableOpacity>
+          )}
+
+          {/* Type Filter Chips */}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={s.categoryScroll}
+            contentContainerStyle={s.categoryScrollContent}
+          >
+            {(['All', 'Company', 'Individual'] as const).map((tab) => {
+              const active = typeFilter === tab;
+              return (
+                <TouchableOpacity
+                  key={tab}
+                  style={[s.catChip, active && s.catChipActive]}
+                  onPress={() => setTypeFilter(tab)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[s.catChipText, active && s.catChipTextActive]}>
+                    {tab === 'All' ? 'All Types' : tab}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        </View>
 
         {/* List Header */}
         <View style={s.listHeaderRow}>
@@ -977,70 +963,8 @@ export default function CompaniesScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F3F4F6' },
-  header: {
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 8 : 52,
-    paddingHorizontal: Spacing[4],
-    paddingBottom: 46,
-    overflow: 'hidden',
-  },
-  blob: {
-    position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: 'rgba(255,255,255,0.10)',
-    top: -70,
-    right: -40,
-  },
-  headerTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  backBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerTitle: {
-    fontSize: Typography.fontSize.lg,
-    fontWeight: '800',
-    color: Colors.white,
-    letterSpacing: -0.2,
-    flex: 1,
-    marginLeft: 12,
-  },
-  headerAddBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    paddingVertical: 6,
-    paddingHorizontal: 11,
-    borderRadius: Radius.full,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  headerAddBtnTxt: {
-    fontSize: Typography.fontSize.xs,
-    fontWeight: '700',
-    color: Colors.white,
-  },
-  curve: {
-    position: 'absolute',
-    bottom: -1,
-    left: 0,
-    right: 0,
-    height: 36,
-    backgroundColor: '#F3F4F6',
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-  },
-  scroll: { flex: 1, marginTop: -24 },
+  root: { flex: 1, backgroundColor: Colors.background },
+  scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 16, paddingTop: 12 },
 
   // Stats 2x2 Grid
@@ -1057,11 +981,11 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
   },
   statCardSelected: {
     borderColor: Colors.primary,
-    backgroundColor: '#F0F7FF',
+    backgroundColor: '#F3EEFF',
   },
   statIconBox: {
     width: 42,
@@ -1076,25 +1000,58 @@ const s = StyleSheet.create({
   statLabel: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#45556C',
+    color: Colors.gray500,
+    textTransform: 'uppercase',
     marginBottom: 3,
   },
   statValue: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#163E57',
+    fontSize: 18,
+    fontWeight: '800',
+    color: Colors.gray900,
     letterSpacing: -0.3,
   },
 
+  mgmtCard: {
+    backgroundColor: Colors.white,
+    borderRadius: 18,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    marginBottom: 14,
+  },
+  mgmtHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginBottom: 12,
+  },
+  mgmtIconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: '#F3EEFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mgmtTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: Colors.gray900,
+  },
+  mgmtSub: {
+    fontSize: 11.5,
+    color: Colors.gray500,
+    marginTop: 1,
+  },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: '#F8FAFC',
     borderRadius: 12,
     paddingHorizontal: 12,
-    height: 44,
+    height: 42,
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     marginBottom: 10,
     gap: 8,
   },
@@ -1103,15 +1060,53 @@ const s = StyleSheet.create({
     fontSize: Typography.fontSize.sm,
     color: Colors.gray900,
   },
+  exportRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 10,
+  },
+  exportMiniBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingVertical: 9,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#ECEBF5',
+    backgroundColor: Colors.white,
+  },
+  exportMiniTxt: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: Colors.gray700,
+  },
+  addCompanyCta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: Colors.primary,
+    marginBottom: 10,
+  },
+  addCompanyCtaTxt: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: Colors.white,
+    letterSpacing: 0.4,
+  },
 
-  categoryScroll: { marginBottom: 14 },
+  categoryScroll: { marginBottom: 2 },
   categoryScrollContent: { gap: 8 },
   catChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#E4E4E7',
+    borderColor: '#ECEBF5',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radius.full,

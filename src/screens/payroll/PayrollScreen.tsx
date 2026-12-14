@@ -5,13 +5,17 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Typography, Spacing, Radius, IconBox } from '../../design-system/tokens';
+import { AppTopHeader } from '../../design-system/components/AppTopHeader';
+import { useAuth } from '../../context/AuthContext';
 import { Card, SectionHeader, Divider } from '../../design-system/components/Card';
 import { Badge } from '../../design-system/components/Badge';
 import { fetchProfile } from '../../services/authService';
 
 export default function PayrollScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -45,13 +49,15 @@ export default function PayrollScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="transparent" translucent />
+      <AppTopHeader user={user} showBack onBack={() => router.back()} />
 
-      <View style={styles.header}>
+      <LinearGradient
+        colors={['#3B82F6', '#7C3AED']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.header}
+      >
         <View style={styles.headerCircle} />
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color={Colors.white} />
-        </TouchableOpacity>
         <Text style={styles.headerTitle}>Payroll & Compensation</Text>
         <Text style={styles.headerSub}>Salary structure & payslip records</Text>
 
@@ -83,7 +89,7 @@ export default function PayrollScreen() {
             </View>
           </View>
         </View>
-      </View>
+      </LinearGradient>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {loading ? (
@@ -148,19 +154,20 @@ export default function PayrollScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.white },
+  container: { flex: 1, backgroundColor: Colors.background },
   header: {
-    backgroundColor: Colors.primary,
-    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 12 : 56,
-    paddingHorizontal: Spacing[4], paddingBottom: Spacing[5], overflow: 'hidden',
+    marginHorizontal: Spacing[4],
+    marginTop: 10,
+    borderRadius: 20,
+    padding: Spacing[4],
+    overflow: 'hidden',
   },
   headerCircle: {
-    position: 'absolute', width: 280, height: 280, borderRadius: 140,
-    backgroundColor: 'rgba(96,165,250,0.15)', top: -80, right: -60,
+    position: 'absolute', width: 220, height: 220, borderRadius: 110,
+    backgroundColor: 'rgba(255,255,255,0.12)', top: -80, right: -60,
   },
-  backBtn: { marginBottom: 8 },
-  headerTitle: { fontSize: Typography.fontSize.xl, fontWeight: '800', color: Colors.white, marginBottom: 4 },
-  headerSub: { fontSize: Typography.fontSize.sm, color: 'rgba(255,255,255,0.7)', marginBottom: Spacing[4] },
+  headerTitle: { fontSize: Typography.fontSize.lg, fontWeight: '800', color: Colors.white, marginBottom: 2 },
+  headerSub: { fontSize: Typography.fontSize.xs, color: 'rgba(255,255,255,0.85)', marginBottom: Spacing[3] },
 
   salaryCard: {
     backgroundColor: 'rgba(255,255,255,0.15)',
